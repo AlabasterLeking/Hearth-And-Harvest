@@ -14,13 +14,13 @@
   "loader": "neoforge:separate_transforms",
   "perspectives": {
     "fixed": {
-      "parent": "hearthandharvest:item/vintage/2d_pickled_beetroots_aged"
+      "parent": "hearthandharvest:item/2d_pickled_beetroots"
     },
     "ground": {
-      "parent": "hearthandharvest:item/vintage/2d_pickled_beetroots_aged"
+      "parent": "hearthandharvest:item/2d_pickled_beetroots"
     },
     "gui": {
-      "parent": "hearthandharvest:item/vintage/2d_pickled_beetroots_aged"
+      "parent": "hearthandharvest:item/2d_pickled_beetroots"
     }
   },
   "textures": {

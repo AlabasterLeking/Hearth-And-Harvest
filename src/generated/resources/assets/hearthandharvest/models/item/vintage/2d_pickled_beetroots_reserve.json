@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "hearthandharvest:item/pickled_beetroots",
-    "layer1": "hearthandharvest:item/vintage/jar_reserve"
-  }
-}

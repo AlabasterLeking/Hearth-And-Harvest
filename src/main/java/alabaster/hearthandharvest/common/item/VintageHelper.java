@@ -82,6 +82,15 @@ public final class VintageHelper {
         return stage == null ? null : style.modelFor(stage);
     }
 
+    @Nullable
+    public static ResourceLocation markTexture(ItemStack stack) {
+        VintageStyle style = getStyle(stack);
+        if (style == null || style.mark().isEmpty()) return null;
+
+        String stage = overlayStage(stack);
+        return stage == null ? null : style.markFor(stage);
+    }
+
     public static float durationFactor(ItemStack stack) {
         return 1.0F + DURATION_BONUS_PER_VINTAGE * getVintage(stack);
     }

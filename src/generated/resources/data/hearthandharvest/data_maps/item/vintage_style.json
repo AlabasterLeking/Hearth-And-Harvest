@@ -1,68 +1,85 @@
 {
   "values": {
     "hearthandharvest:beer": {
+      "mark": "hearthandharvest:item/vintage/beer",
       "overlay": "bottle"
     },
     "hearthandharvest:blueberry_wine": {
+      "mark": "hearthandharvest:item/vintage/blueberry_wine",
       "overlay": "bottle"
     },
     "hearthandharvest:cheese_wheel": {
       "draw_model": false
     },
     "hearthandharvest:cherry_wine": {
+      "mark": "hearthandharvest:item/vintage/cherry_wine",
       "overlay": "bottle"
     },
     "hearthandharvest:glow_berry_wine": {
+      "mark": "hearthandharvest:item/vintage/glow_berry_wine",
       "overlay": "bottle"
     },
     "hearthandharvest:goat_cheese_wheel": {
       "draw_model": false
     },
     "hearthandharvest:green_grape_wine": {
+      "mark": "hearthandharvest:item/vintage/green_grape_wine",
       "overlay": "bottle"
     },
     "hearthandharvest:hard_cider": {
+      "mark": "hearthandharvest:item/vintage/hard_cider",
       "overlay": "bottle"
     },
     "hearthandharvest:mead": {
+      "mark": "hearthandharvest:item/vintage/mead",
       "overlay": "bottle"
     },
     "hearthandharvest:melon_wine": {
+      "mark": "hearthandharvest:item/vintage/melon_wine",
       "overlay": "bottle"
     },
     "hearthandharvest:moonshine": {
       "overlay": "bottle"
     },
     "hearthandharvest:pickled_beetroots": {
+      "mark": "hearthandharvest:item/vintage/jar",
       "overlay": "jar",
       "show_fresh": true
     },
     "hearthandharvest:pickled_cabbage": {
+      "mark": "hearthandharvest:item/vintage/jar",
       "overlay": "jar",
       "show_fresh": true
     },
     "hearthandharvest:pickled_carrots": {
+      "mark": "hearthandharvest:item/vintage/jar",
       "overlay": "jar",
       "show_fresh": true
     },
     "hearthandharvest:pickled_onions": {
+      "mark": "hearthandharvest:item/vintage/jar",
       "overlay": "jar",
       "show_fresh": true
     },
     "hearthandharvest:pickled_potatoes": {
+      "mark": "hearthandharvest:item/vintage/jar",
       "overlay": "jar",
       "show_fresh": true
     },
     "hearthandharvest:raspberry_wine": {
+      "mark": "hearthandharvest:item/vintage/raspberry_wine",
       "overlay": "bottle"
     },
     "hearthandharvest:red_grape_wine": {
+      "mark": "hearthandharvest:item/vintage/red_grape_wine",
       "overlay": "bottle"
     },
     "hearthandharvest:root_beer": {
+      "mark": "hearthandharvest:item/vintage/root_beer",
       "overlay": "bottle"
     },
     "hearthandharvest:sweet_berry_wine": {
+      "mark": "hearthandharvest:item/vintage/sweet_berry_wine",
       "overlay": "bottle"
     }
   }

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "type": "hearthandharvest:vintage",
+      "base": {
+        "item": "hearthandharvest:goat_cheese_slice"
+      },
+      "vintage": 2
+    }
+  },
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "result": {
+    "components": {
+      "hearthandharvest:vintage": 2
+    },
+    "count": 1,
+    "id": "hearthandharvest:goat_cheese_wheel"
+  }
+}

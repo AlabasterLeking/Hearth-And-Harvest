@@ -14,13 +14,13 @@
   "loader": "neoforge:separate_transforms",
   "perspectives": {
     "fixed": {
-      "parent": "hearthandharvest:item/vintage/2d_beer_reserve"
+      "parent": "hearthandharvest:item/2d_beer"
     },
     "ground": {
-      "parent": "hearthandharvest:item/vintage/2d_beer_reserve"
+      "parent": "hearthandharvest:item/2d_beer"
     },
     "gui": {
-      "parent": "hearthandharvest:item/vintage/2d_beer_reserve"
+      "parent": "hearthandharvest:item/2d_beer"
     }
   },
   "textures": {

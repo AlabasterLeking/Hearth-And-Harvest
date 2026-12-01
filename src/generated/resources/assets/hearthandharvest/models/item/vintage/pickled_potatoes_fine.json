@@ -14,13 +14,13 @@
   "loader": "neoforge:separate_transforms",
   "perspectives": {
     "fixed": {
-      "parent": "hearthandharvest:item/vintage/2d_pickled_potatoes_fine"
+      "parent": "hearthandharvest:item/2d_pickled_potatoes"
     },
     "ground": {
-      "parent": "hearthandharvest:item/vintage/2d_pickled_potatoes_fine"
+      "parent": "hearthandharvest:item/2d_pickled_potatoes"
     },
     "gui": {
-      "parent": "hearthandharvest:item/vintage/2d_pickled_potatoes_fine"
+      "parent": "hearthandharvest:item/2d_pickled_potatoes"
     }
   },
   "textures": {

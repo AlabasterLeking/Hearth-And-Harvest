@@ -14,13 +14,13 @@
   "loader": "neoforge:separate_transforms",
   "perspectives": {
     "fixed": {
-      "parent": "hearthandharvest:item/vintage/2d_red_grape_wine_aged"
+      "parent": "hearthandharvest:item/2d_red_grape_wine"
     },
     "ground": {
-      "parent": "hearthandharvest:item/vintage/2d_red_grape_wine_aged"
+      "parent": "hearthandharvest:item/2d_red_grape_wine"
     },
     "gui": {
-      "parent": "hearthandharvest:item/vintage/2d_red_grape_wine_aged"
+      "parent": "hearthandharvest:item/2d_red_grape_wine"
     }
   },
   "textures": {

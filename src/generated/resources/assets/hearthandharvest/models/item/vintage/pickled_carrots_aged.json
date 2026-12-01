@@ -14,13 +14,13 @@
   "loader": "neoforge:separate_transforms",
   "perspectives": {
     "fixed": {
-      "parent": "hearthandharvest:item/vintage/2d_pickled_carrots_aged"
+      "parent": "hearthandharvest:item/2d_pickled_carrots"
     },
     "ground": {
-      "parent": "hearthandharvest:item/vintage/2d_pickled_carrots_aged"
+      "parent": "hearthandharvest:item/2d_pickled_carrots"
     },
     "gui": {
-      "parent": "hearthandharvest:item/vintage/2d_pickled_carrots_aged"
+      "parent": "hearthandharvest:item/2d_pickled_carrots"
     }
   },
   "textures": {

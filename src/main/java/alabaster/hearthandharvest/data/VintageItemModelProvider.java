@@ -52,16 +52,13 @@ public class VintageItemModelProvider implements DataProvider {
         futures.add(save(cache, name, root));
 
         if (freshOverlay) {
-            futures.add(save(cache, "2d_" + name, flat(name, "item/vintage/" + overlay + "_fresh")));
+            futures.add(save(cache, "2d_" + name, flat(name, null)));
         }
 
         for (int vintage = 1; vintage <= VintageHelper.MAX_VINTAGE; vintage++) {
             String stage = VintageHelper.STAGE_NAMES[vintage - 1];
-            String flatPath = "vintage/2d_" + name + "_" + stage;
-
-            futures.add(save(cache, flatPath, flat(name, "item/vintage/" + overlay + "_" + stage)));
             futures.add(save(cache, "vintage/" + name + "_" + stage,
-                    separateTransforms(name, baseModel, stage, overlay, "item/" + flatPath)));
+                    separateTransforms(name, baseModel, stage, overlay, "item/2d_" + name)));
         }
         return futures;
     }

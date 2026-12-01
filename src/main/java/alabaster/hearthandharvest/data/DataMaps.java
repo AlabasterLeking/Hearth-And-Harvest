@@ -9,6 +9,9 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.data.DataMapProvider;
 import java.util.function.Supplier;
 import java.util.List;
+import alabaster.hearthandharvest.HearthAndHarvest;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import alabaster.hearthandharvest.common.data.VintageStyle;
 import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
@@ -120,19 +123,25 @@ public class DataMaps extends DataMapProvider
 
         var vintage = builder(HHDataMaps.VINTAGE_STYLE);
         for (Supplier<Item> item : List.of(
-                HHModItems.MEAD, HHModItems.HARD_CIDER, HHModItems.ROOT_BEER, HHModItems.BEER, HHModItems.MOONSHINE,
+                HHModItems.MEAD, HHModItems.HARD_CIDER, HHModItems.ROOT_BEER, HHModItems.BEER,
                 HHModItems.BLUEBERRY_WINE, HHModItems.CHERRY_WINE, HHModItems.RASPBERRY_WINE,
                 HHModItems.RED_GRAPE_WINE, HHModItems.GREEN_GRAPE_WINE, HHModItems.SWEET_BERRY_WINE,
                 HHModItems.GLOW_BERRY_WINE, HHModItems.MELON_WINE)) {
-            vintage.add(item.get().asItem().builtInRegistryHolder(), bottle, false);
+            String name = BuiltInRegistries.ITEM.getKey(item.get().asItem()).getPath();
+            vintage.add(item.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/" + name)), false);
         }
+        vintage.add(HHModItems.MOONSHINE.get().asItem().builtInRegistryHolder(), bottle, false);
         for (Supplier<Item> item : List.of(
                 HHModItems.PICKLED_BEETROOTS, HHModItems.PICKLED_CABBAGE, HHModItems.PICKLED_CARROTS,
                 HHModItems.PICKLED_ONIONS, HHModItems.PICKLED_POTATOES)) {
-            vintage.add(item.get().asItem().builtInRegistryHolder(), jar, false);
+            vintage.add(item.get().asItem().builtInRegistryHolder(), jar.withMark(mark("item/vintage/jar")), false);
         }
         for (Supplier<Item> item : List.of(HHModItems.CHEESE_WHEEL, HHModItems.GOAT_CHEESE_WHEEL)) {
             vintage.add(item.get().asItem().builtInRegistryHolder(), cheese, false);
         }
+    }
+
+    private static ResourceLocation mark(String path) {
+        return ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, path);
     }
 }

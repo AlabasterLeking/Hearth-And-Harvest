@@ -51,7 +51,7 @@ public class HHDataMaps {
             ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "vintage_style"),
             Registries.ITEM,
             VintageStyle.CODEC
-    ).build();
+    ).synced(VintageStyle.CODEC, false).build();
 
     private static volatile Map<Item, Fluid> BOTTLE_TO_FLUID = Map.of();
 

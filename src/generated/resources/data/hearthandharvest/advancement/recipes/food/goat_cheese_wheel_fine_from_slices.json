@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_slice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hearthandharvest:goat_cheese_slice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "hearthandharvest:goat_cheese_wheel_fine_from_slices"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_slice"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "hearthandharvest:goat_cheese_wheel_fine_from_slices"
+    ]
+  }
+}

@@ -206,7 +206,7 @@ public class CaskBlockEntity extends SyncedBlockEntity implements MenuProvider, 
 
     protected boolean canCook(CaskRecipe recipe) {
         if (hasInput()) {
-            ItemStack resultStack = recipe.getResultItem(this.level.registryAccess());
+            ItemStack resultStack = assembleResult(recipe);
             if (resultStack.isEmpty()) {
                 return false;
             } else {
@@ -272,7 +272,7 @@ public class CaskBlockEntity extends SyncedBlockEntity implements MenuProvider, 
             return false;
         }
 
-        ItemStack resultStack = recipe.value().getResultItem(this.level.registryAccess());
+        ItemStack resultStack = assembleResult(recipe.value());
         int slot = findOutputSlot(resultStack);
         if (slot >= 0) {
             ItemStack stored = inventory.getStackInSlot(slot);
@@ -372,6 +372,24 @@ public class CaskBlockEntity extends SyncedBlockEntity implements MenuProvider, 
         for (int slot = FIRST_OUTPUT_SLOT; slot < INVENTORY_SIZE; ++slot) {
             ItemStack stored = inventory.getStackInSlot(slot);
             if (!stored.isEmpty()) return stored;
+        }
+        return ItemStack.EMPTY;
+    }
+
+    private ItemStack assembleResult(CaskRecipe recipe) {
+        ItemStack result = recipe.getResultItem(this.level.registryAccess());
+        if (result.isEmpty() || recipe.getIngredients().size() != 1) return result;
+        ItemStack input = firstInput();
+        if (input.isEmpty()) return result;
+        ItemStack out = input.transmuteCopy(result.getItem(), result.getCount());
+        out.applyComponents(result.getComponentsPatch());
+        return out;
+    }
+
+    private ItemStack firstInput() {
+        for (int i = 0; i < INPUT_SLOTS; ++i) {
+            ItemStack stack = inventory.getStackInSlot(i);
+            if (!stack.isEmpty()) return stack;
         }
         return ItemStack.EMPTY;
     }
