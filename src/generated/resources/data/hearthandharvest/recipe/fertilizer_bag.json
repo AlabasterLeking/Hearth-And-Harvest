@@ -3,6 +3,9 @@
   "category": "equipment",
   "ingredients": [
     {
+      "item": "farmersdelight:canvas"
+    },
+    {
       "item": "minecraft:bone_meal"
     },
     {
@@ -21,6 +24,9 @@
     ]
   ],
   "result": {
+    "components": {
+      "hearthandharvest:fertilizer_charges": 4
+    },
     "count": 1,
     "id": "hearthandharvest:fertilizer_bag"
   }

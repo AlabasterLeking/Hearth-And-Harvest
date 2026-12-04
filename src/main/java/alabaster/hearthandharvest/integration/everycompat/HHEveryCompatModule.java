@@ -37,6 +37,7 @@ import static net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodChildKeys.TRAP
 public class HHEveryCompatModule extends EveryCompatModule {
 
     private static final String HH = "hearthandharvest";
+    private static final String FD_CABINET = "farmersdelight:cabinet";
 
     public final SimpleEntrySet<WoodType, HalfCabinetBlock> halfCabinets;
     public final SimpleEntrySet<WoodType, BottleRackBlock> bottleRacks;
@@ -76,6 +77,10 @@ public class HHEveryCompatModule extends EveryCompatModule {
                 .addTexture(
                         ResourceLocation.fromNamespaceAndPath(HH, "block/oak_cabinet_side"),
                         FarmersDelightModule.CUSTOM_PALETTE)
+                .addModelTransform(m -> m
+                        .replaceWithTextureFromChild(HH + ":block/oak_cabinet_front", FD_CABINET, s -> s.contains("front") && !s.contains("open"))
+                        .replaceWithTextureFromChild(HH + ":block/oak_cabinet_front_open", FD_CABINET, s -> s.contains("front_open"))
+                        .replaceWithTextureFromChild(HH + ":block/oak_cabinet_side", FD_CABINET, s -> s.contains("cabinet_side")))
                 .build();
         addEntry(halfCabinets);
 
@@ -99,6 +104,8 @@ public class HHEveryCompatModule extends EveryCompatModule {
                 .addTexture(
                         ResourceLocation.fromNamespaceAndPath(HH, "block/oak_cabinet_side"),
                         FarmersDelightModule.CUSTOM_PALETTE)
+                .addModelTransform(m -> m
+                        .replaceWithTextureFromChild(HH + ":block/oak_cabinet_side", FD_CABINET, s -> s.contains("cabinet_side")))
                 .build();
         addEntry(bottleRacks);
     }

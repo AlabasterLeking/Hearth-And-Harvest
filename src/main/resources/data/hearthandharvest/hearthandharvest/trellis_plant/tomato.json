@@ -1,0 +1,33 @@
+{
+  "planting_item": {
+    "item": "farmersdelight:tomato_seeds"
+  },
+  "max_age": 3,
+  "growth_chance": 0.2,
+  "spread": {
+    "pattern": "climbing",
+    "chance": 0.142857,
+    "max_height": 3
+  },
+  "soil": "#c:villager_farmlands",
+  "harvest": {
+    "item": "farmersdelight:tomato",
+    "count": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 2
+    },
+    "sound": "farmersdelight:block.tomatoes.pick_tomatoes",
+    "bonus": [
+      {
+        "item": "farmersdelight:rotten_tomato",
+        "chance": 0.05
+      }
+    ]
+  },
+  "shear_drop": {
+    "id": "farmersdelight:tomato_seeds"
+  },
+  "bonemealable": true,
+  "crow_edible": true
+}

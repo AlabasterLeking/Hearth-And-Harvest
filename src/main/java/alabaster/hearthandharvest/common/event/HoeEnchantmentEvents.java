@@ -12,39 +12,34 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
 
 @EventBusSubscriber(modid = "hearthandharvest")
 public class HoeEnchantmentEvents {
-
-    private static final Map<Block, BlockState> TILL_MAP = Map.of(
-            Blocks.GRASS_BLOCK, Blocks.FARMLAND.defaultBlockState(),
-            Blocks.DIRT, Blocks.FARMLAND.defaultBlockState(),
-            Blocks.COARSE_DIRT, Blocks.DIRT.defaultBlockState(),
-            Blocks.ROOTED_DIRT, Blocks.DIRT.defaultBlockState(),
-            Blocks.DIRT_PATH, Blocks.DIRT.defaultBlockState()
-    );
 
     @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
@@ -58,16 +53,16 @@ public class HoeEnchantmentEvents {
         BlockState centerState = level.getBlockState(center);
 
         int tillingLevel = getLevel(hoe, HHModEnchantments.TILLING, level);
+        Direction face = event.getFace() == null ? Direction.UP : event.getFace();
         if (tillingLevel > 0
                 && player.isShiftKeyDown()
-                && TILL_MAP.containsKey(centerState.getBlock())
-                && level.getBlockState(center.above()).isAir()) {
+                && centerState.getToolModifiedState(tillContext(player, event.getHand(), center, face), ItemAbilities.HOE_TILL, true) != null) {
             int r = tillingLevel;
             boolean tilledAny = false;
             for (int dx = -r; dx <= r; dx++) {
                 for (int dz = -r; dz <= r; dz++) {
                     if (dx == 0 && dz == 0) continue;
-                    if (tryTill(level, center.offset(dx, 0, dz), player, hoe, event.getFace())) tilledAny = true;
+                    if (tryTill(level, center.offset(dx, 0, dz), player, event.getHand(), face)) tilledAny = true;
                 }
             }
             if (tilledAny) {
@@ -77,7 +72,7 @@ public class HoeEnchantmentEvents {
         }
 
         int harvestingLevel = getLevel(hoe, HHModEnchantments.HARVESTING, level);
-        if (harvestingLevel > 0 && player.isShiftKeyDown() && isFullyGrownCrop(centerState)) {
+        if (harvestingLevel > 0 && player.isShiftKeyDown() && isFullyGrownCrop(level, center, centerState)) {
             int r = harvestingLevel;
 
             Set<BlockPos> visited = new HashSet<>();
@@ -98,7 +93,7 @@ public class HoeEnchantmentEvents {
                             || Math.abs(neighbor.getY() - center.getY()) > r
                             || Math.abs(neighbor.getZ() - center.getZ()) > r) continue;
                     BlockState state = level.getBlockState(neighbor);
-                    if (!isFullyGrownCrop(state)) continue;
+                    if (!isFullyGrownCrop(level, neighbor, state)) continue;
                     harvestCrop(level, neighbor, state, player, hoe);
                     harvested++;
                     queue.add(neighbor);
@@ -113,15 +108,18 @@ public class HoeEnchantmentEvents {
         }
     }
 
-    private static boolean tryTill(Level level, BlockPos pos, Player player, ItemStack hoe, Direction face) {
-        BlockState state = level.getBlockState(pos);
-        BlockState result = TILL_MAP.get(state.getBlock());
-        if (result == null || !level.getBlockState(pos.above()).isAir()) return false;
-        if (!player.mayUseItemAt(pos, face == null ? Direction.UP : face, hoe)) return false;
+    private static boolean tryTill(Level level, BlockPos pos, Player player, InteractionHand hand, Direction face) {
+        if (!player.mayUseItemAt(pos, face, player.getItemInHand(hand))) return false;
+        BlockState result = level.getBlockState(pos).getToolModifiedState(tillContext(player, hand, pos, face), ItemAbilities.HOE_TILL, false);
+        if (result == null) return false;
         level.setBlock(pos, result, Block.UPDATE_ALL);
         level.playSound(null, pos, SoundEvents.HOE_TILL, SoundSource.BLOCKS, 1.0f, 1.0f);
-        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player));
+        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, result));
         return true;
+    }
+
+    private static UseOnContext tillContext(Player player, InteractionHand hand, BlockPos pos, Direction face) {
+        return new UseOnContext(player, hand, new BlockHitResult(Vec3.atCenterOf(pos), face, pos, false));
     }
 
     private static void harvestCrop(Level level, BlockPos pos, BlockState state, Player player, ItemStack tool) {
@@ -136,8 +134,8 @@ public class HoeEnchantmentEvents {
             FarmersHatEvents.dropXp((ServerLevel) level, pos);
     }
 
-    private static boolean isFullyGrownCrop(BlockState state) {
-        if (state.getBlock() instanceof IHarvestable h) return h.isHarvestReady(state);
+    private static boolean isFullyGrownCrop(Level level, BlockPos pos, BlockState state) {
+        if (state.getBlock() instanceof IHarvestable h) return h.isHarvestReady(state, level, pos);
         return state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state);
     }
 

@@ -1,7 +1,5 @@
 {
   "values": [
-    "hearthandharvest:spool",
-    "hearthandharvest:rope_coil",
     "hearthandharvest:tree_tapper",
     "hearthandharvest:cask",
     "hearthandharvest:stomping_basin",
@@ -50,6 +48,8 @@
     "hearthandharvest:red_mushroom_crate",
     "hearthandharvest:warped_fungus_crate",
     "hearthandharvest:crimson_fungus_crate",
+    "hearthandharvest:spool",
+    "hearthandharvest:rope_coil",
     "hearthandharvest:corn_stalk",
     "hearthandharvest:stick_brush",
     {

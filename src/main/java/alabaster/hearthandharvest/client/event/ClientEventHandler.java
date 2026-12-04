@@ -8,8 +8,6 @@ import alabaster.hearthandharvest.client.particle.FeatherParticle;
 import alabaster.hearthandharvest.client.particle.FliesParticle;
 import alabaster.hearthandharvest.client.recipebook.RecipeCategories;
 import alabaster.hearthandharvest.client.renderer.*;
-import alabaster.hearthandharvest.common.block.trellis.TrellisBlock;
-import alabaster.hearthandharvest.common.block.trellis.TrellisPlant;
 import alabaster.hearthandharvest.common.entity.crow.CrowModel;
 import alabaster.hearthandharvest.common.entity.crow.CrowOnShoulderLayer;
 import alabaster.hearthandharvest.common.entity.crow.CrowRenderer;
@@ -54,13 +52,11 @@ public class ClientEventHandler {
     @SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
         event.register((state, level, pos, tintIndex) -> {
-            if (tintIndex != 0) return -1;
-            if (state.getValue(TrellisBlock.PLANT) != TrellisPlant.VINE) return -1;
-            if (level != null && pos != null) {
-                return BiomeColors.getAverageFoliageColor(level, pos);
-            }
-            return FoliageColor.getDefaultColor();
-        }, HHModBlocks.TRELLIS.get());
+            boolean inWorld = level != null && pos != null;
+            if (tintIndex == 0) return inWorld ? BiomeColors.getAverageFoliageColor(level, pos) : FoliageColor.getDefaultColor();
+            if (tintIndex == 1) return inWorld ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor();
+            return -1;
+        }, HHModBlocks.TRELLIS.get(), HHModBlocks.CROP_TRELLIS.get()); // TEMP: CROP_TRELLIS only until legacy trellises are gone
 
         event.register((state, level, pos, tintIndex) -> {
             if (tintIndex != 0) return -1;
@@ -180,6 +176,8 @@ public class ClientEventHandler {
                 HHModItems.CRATE.get()
         );
 
+        event.registerItem(new WateringCanClientExtensions(), HHModItems.WATERING_CAN.get());
+
         event.registerItem(
                 new IClientItemExtensions() {
                     @Override
@@ -292,8 +290,11 @@ public class ClientEventHandler {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            ItemProperties.register(HHModItems.WATERING_CAN.get(), ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "pouring"),
+                    (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && ItemStack.isSameItem(entity.getUseItem(), stack) ? 1.0F : 0.0F);
             EntityRenderers.register(HHModEntities.CROW.get(), CrowRenderer::new);
             EntityRenderers.register(HHModEntities.MANURE_PROJECTILE.get(), ThrownItemRenderer::new);
+            EntityRenderers.register(HHModEntities.MANURE_PILE.get(), ManurePileRenderer::new);
             EntityRenderers.register(HHModEntities.THROWN_PITCHFORK.get(), ThrownPitchforkRenderer::new);
             EntityRenderers.register(HHModEntities.THROWN_CLEAVER.get(), ThrownCleaverRenderer::new);
             EntityRenderers.register(HHModEntities.THROWN_HORSESHOE.get(), ThrownHorseshoeRenderer::new);
@@ -304,6 +305,7 @@ public class ClientEventHandler {
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(CrowModel.LAYER_LOCATION, CrowModel::createBodyLayer);
         event.registerLayerDefinition(ThrownPitchforkModel.LAYER_LOCATION, ThrownPitchforkModel::createBodyLayer);
+        event.registerLayerDefinition(ManurePileModel.LAYER_LOCATION, ManurePileModel::createBodyLayer);
     }
 
     @SubscribeEvent

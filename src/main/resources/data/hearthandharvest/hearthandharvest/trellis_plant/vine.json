@@ -1,0 +1,12 @@
+{
+  "planting_item": {
+    "item": "minecraft:vine"
+  },
+  "spread": {
+    "pattern": "creeping",
+    "chance": 0.2
+  },
+  "shear_drop": {
+    "id": "minecraft:vine"
+  }
+}

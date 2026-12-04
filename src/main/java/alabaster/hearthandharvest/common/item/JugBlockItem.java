@@ -44,6 +44,8 @@ public class JugBlockItem extends BlockItem {
 
     public static final int JUG_CAPACITY = 8000;
 
+    // TEMP: jugs used to store their fluid as raw NBT under "FluidTank". Everything named legacy in here reads that old format
+    // and strips it the next time the jug's fluid gets set, so it can go once old jugs have been converted.
     private static final String LEGACY_TANK_KEY = "FluidTank";
 
     public JugBlockItem(Block block, Properties properties) {
@@ -54,7 +56,7 @@ public class JugBlockItem extends BlockItem {
         SimpleFluidContent content = stack.get(HHModDataComponents.JUG_FLUID.get());
         if (content != null) return content.copy();
         if (registries == null) return FluidStack.EMPTY;
-        return readLegacyFluid(stack, registries);
+        return readLegacyFluid(stack, registries); // TEMP: old jug format
     }
 
     public static void setFluid(ItemStack stack, FluidStack fluid) {
@@ -63,7 +65,7 @@ public class JugBlockItem extends BlockItem {
         } else {
             stack.set(HHModDataComponents.JUG_FLUID.get(), SimpleFluidContent.copyOf(fluid));
         }
-        stripLegacyTank(stack);
+        stripLegacyTank(stack); // TEMP: old jug format
     }
 
     public static FluidTank readTank(ItemStack stack, @Nullable HolderLookup.Provider registries) {

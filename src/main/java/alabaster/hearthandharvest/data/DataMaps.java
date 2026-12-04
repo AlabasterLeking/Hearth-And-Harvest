@@ -7,14 +7,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.data.DataMapProvider;
-import java.util.function.Supplier;
-import java.util.List;
 import alabaster.hearthandharvest.HearthAndHarvest;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import alabaster.hearthandharvest.common.data.VintageStyle;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
+import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
@@ -28,6 +26,8 @@ public class DataMaps extends DataMapProvider
 
     @Override
     protected void gather() {
+
+        // Composter
         builder(NeoForgeDataMaps.COMPOSTABLES)
                 // 30% chance
                 .add(HHModItems.CORN_HUSK.get().asItem().builtInRegistryHolder(), new Compostable(0.3F), false)
@@ -87,6 +87,43 @@ public class DataMaps extends DataMapProvider
                 .add(HHModItems.CHOCOLATE_CAKE.get().asItem().builtInRegistryHolder(), new Compostable(1.0F), false)
         ;
 
+        // Furnace Fuels
+        builder(NeoForgeDataMaps.FURNACE_FUELS)
+                // Half-Cabinets
+                .add(HHModItems.OAK_HALF_CABINET.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.SPRUCE_HALF_CABINET.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.BIRCH_HALF_CABINET.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.JUNGLE_HALF_CABINET.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.ACACIA_HALF_CABINET.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.DARK_OAK_HALF_CABINET.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.MANGROVE_HALF_CABINET.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.CHERRY_HALF_CABINET.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.BAMBOO_HALF_CABINET.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+
+                // Bottle Racks
+                .add(HHModItems.OAK_BOTTLE_RACK.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.SPRUCE_BOTTLE_RACK.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.BIRCH_BOTTLE_RACK.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.JUNGLE_BOTTLE_RACK.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.ACACIA_BOTTLE_RACK.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.DARK_OAK_BOTTLE_RACK.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.MANGROVE_BOTTLE_RACK.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.CHERRY_BOTTLE_RACK.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.BAMBOO_BOTTLE_RACK.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+
+                // Crabbers Delight Compat
+                .add(mark("palm_half_cabinet"), new FurnaceFuel(300), false, new ModLoadedCondition("crabbersdelight"))
+                .add(mark("palm_bottle_rack"), new FurnaceFuel(300), false, new ModLoadedCondition("crabbersdelight"))
+
+                // Blocks
+                .add(HHModItems.MULCH.get().asItem().builtInRegistryHolder(), new FurnaceFuel(1000), false)
+                .add(HHModItems.STICK_BRUSH.get().asItem().builtInRegistryHolder(), new FurnaceFuel(1000), false)
+                .add(HHModItems.MANURE_BLOCK.get().asItem().builtInRegistryHolder(), new FurnaceFuel(1000), false)
+                .add(HHModItems.CORN_HUSK_BUNDLE.get().asItem().builtInRegistryHolder(), new FurnaceFuel(4000), false)
+                .add(HHModItems.CHARCOAL_BLOCK.get().asItem().builtInRegistryHolder(), new FurnaceFuel(16000), false)
+        ;
+
+        // Fluids to Bottles
         builder(HHDataMaps.FLUID_BOTTLE)
                 .add(HHModFluids.GOAT_MILK.source().get().builtInRegistryHolder(), HHModItems.GOAT_MILK_BOTTLE.get().asItem(), false)
                 .add(NeoForgeMod.MILK.value().builtInRegistryHolder(), ModItems.MILK_BOTTLE.get().asItem(), false)
@@ -117,31 +154,40 @@ public class DataMaps extends DataMapProvider
                 .add(HHModFluids.MELON_WINE.source().get().builtInRegistryHolder(), HHModItems.MELON_WINE.get().asItem(), false)
         ;
 
+        // Vintage Data
         VintageStyle bottle = new VintageStyle(true, false, "bottle", true);
         VintageStyle jar = new VintageStyle(true, true, "jar", true);
         VintageStyle cheese = new VintageStyle(true, false, VintageStyle.NO_OVERLAY, false);
+        builder(HHDataMaps.VINTAGE_STYLE)
+                // Bottles
+                .add(HHModItems.MEAD.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/mead")), false)
+                .add(HHModItems.HARD_CIDER.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/hard_cider")), false)
+                .add(HHModItems.ROOT_BEER.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/root_beer")), false)
+                .add(HHModItems.BEER.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/beer")), false)
+                .add(HHModItems.BLUEBERRY_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/blueberry_wine")), false)
+                .add(HHModItems.CHERRY_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/cherry_wine")), false)
+                .add(HHModItems.RASPBERRY_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/raspberry_wine")), false)
+                .add(HHModItems.RED_GRAPE_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/red_grape_wine")), false)
+                .add(HHModItems.GREEN_GRAPE_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/green_grape_wine")), false)
+                .add(HHModItems.SWEET_BERRY_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/sweet_berry_wine")), false)
+                .add(HHModItems.GLOW_BERRY_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/glow_berry_wine")), false)
+                .add(HHModItems.MELON_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/melon_wine")), false)
+                .add(HHModItems.MOONSHINE.get().asItem().builtInRegistryHolder(), bottle, false)
 
-        var vintage = builder(HHDataMaps.VINTAGE_STYLE);
-        for (Supplier<Item> item : List.of(
-                HHModItems.MEAD, HHModItems.HARD_CIDER, HHModItems.ROOT_BEER, HHModItems.BEER,
-                HHModItems.BLUEBERRY_WINE, HHModItems.CHERRY_WINE, HHModItems.RASPBERRY_WINE,
-                HHModItems.RED_GRAPE_WINE, HHModItems.GREEN_GRAPE_WINE, HHModItems.SWEET_BERRY_WINE,
-                HHModItems.GLOW_BERRY_WINE, HHModItems.MELON_WINE)) {
-            String name = BuiltInRegistries.ITEM.getKey(item.get().asItem()).getPath();
-            vintage.add(item.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/" + name)), false);
-        }
-        vintage.add(HHModItems.MOONSHINE.get().asItem().builtInRegistryHolder(), bottle, false);
-        for (Supplier<Item> item : List.of(
-                HHModItems.PICKLED_BEETROOTS, HHModItems.PICKLED_CABBAGE, HHModItems.PICKLED_CARROTS,
-                HHModItems.PICKLED_ONIONS, HHModItems.PICKLED_POTATOES)) {
-            vintage.add(item.get().asItem().builtInRegistryHolder(), jar.withMark(mark("item/vintage/jar")), false);
-        }
-        for (Supplier<Item> item : List.of(HHModItems.CHEESE_WHEEL, HHModItems.GOAT_CHEESE_WHEEL)) {
-            vintage.add(item.get().asItem().builtInRegistryHolder(), cheese, false);
-        }
+                // Jars
+                .add(HHModItems.PICKLED_BEETROOTS.get().asItem().builtInRegistryHolder(), jar.withMark(mark("item/vintage/jar")), false)
+                .add(HHModItems.PICKLED_CABBAGE.get().asItem().builtInRegistryHolder(), jar.withMark(mark("item/vintage/jar")), false)
+                .add(HHModItems.PICKLED_CARROTS.get().asItem().builtInRegistryHolder(), jar.withMark(mark("item/vintage/jar")), false)
+                .add(HHModItems.PICKLED_ONIONS.get().asItem().builtInRegistryHolder(), jar.withMark(mark("item/vintage/jar")), false)
+                .add(HHModItems.PICKLED_POTATOES.get().asItem().builtInRegistryHolder(), jar.withMark(mark("item/vintage/jar")), false)
+
+                // Cheese
+                .add(HHModItems.CHEESE_WHEEL.get().asItem().builtInRegistryHolder(), cheese, false)
+                .add(HHModItems.GOAT_CHEESE_WHEEL.get().asItem().builtInRegistryHolder(), cheese, false)
+        ;
     }
 
     private static ResourceLocation mark(String path) {
         return ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, path);
     }
-}
+}

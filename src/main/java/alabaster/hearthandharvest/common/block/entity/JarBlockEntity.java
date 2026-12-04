@@ -17,13 +17,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
 
-public class JarBlockEntity extends BlockEntity {
+public class JarBlockEntity extends HHSyncedBlockEntity {
 
     private static final int[][] ROTATION_PERMUTATIONS = {
             {0, 1, 2, 3},
@@ -168,24 +167,13 @@ public class JarBlockEntity extends BlockEntity {
             if (slotsTag.contains(key, Tag.TAG_COMPOUND)) {
                 slots[i] = ItemStack.parseOptional(registries, slotsTag.getCompound(key));
             } else if (slotsTag.contains(key, Tag.TAG_STRING)) {
+                // TEMP: really old jars saved each slot as just an item id string
                 ResourceLocation rl = ResourceLocation.tryParse(slotsTag.getString(key));
                 if (rl == null) continue;
                 Item item = BuiltInRegistries.ITEM.get(rl);
                 if (item != Items.AIR) slots[i] = new ItemStack(item);
             }
         }
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = new CompoundTag();
-        saveAdditional(tag, registries);
-        return tag;
-    }
-
-    @Override
-    public ClientboundBlockEntityDataPacket getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override

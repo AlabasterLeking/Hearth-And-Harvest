@@ -7,6 +7,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.Map;
 
 public class HHRegistryAliases {
+    // TEMP: old ids that got renamed, so items and blocks in existing worlds turn into the new ones instead of vanishing.
+    // Each one can go once worlds from before that rename aren't really around anymore.
     private static final Map<String, String> RENAMES = Map.of(
             "elote", "street_corn",
             "cheddar_cheese_wheel", "cheese_wheel",

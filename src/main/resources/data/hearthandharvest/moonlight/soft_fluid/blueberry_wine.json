@@ -1,0 +1,22 @@
+{
+  "still_texture": "hearthandharvest:block/fluid/blueberry_wine_still",
+  "flowing_texture": "hearthandharvest:block/fluid/blueberry_wine_flow",
+  "tint_method": "no_tint",
+  "translation_key": "fluid_type.hearthandharvest.blueberry_wine",
+  "containers": [
+    {
+      "empty": "minecraft:glass_bottle",
+      "filled": [
+        "hearthandharvest:blueberry_wine"
+      ],
+      "capacity": 4
+    }
+  ],
+  "food": {
+    "item": "hearthandharvest:blueberry_wine",
+    "divider": 1
+  },
+  "preserved_components_from_item": [
+    "hearthandharvest:vintage"
+  ]
+}

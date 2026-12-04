@@ -2,7 +2,6 @@ package alabaster.hearthandharvest.common.item;
 
 import alabaster.hearthandharvest.common.block.CrateBlock;
 import alabaster.hearthandharvest.common.block.entity.CrateBlockEntity;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -15,12 +14,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.DirectionalPlaceContext;
 import net.minecraft.world.level.Level;
@@ -28,7 +29,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SlabType;
-import net.neoforged.fml.loading.FMLEnvironment;
+
+import javax.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -81,11 +83,7 @@ public class CrateBlockItem extends BlockItem {
                 }
             }
 
-            topContents = NonNullList.withSize(CrateBlockEntity.SLOTS_PER_HALF, ItemStack.EMPTY);
-            CustomData itemData = context.getItemInHand().get(DataComponents.BLOCK_ENTITY_DATA);
-            if (itemData != null) {
-                ContainerHelper.loadAllItems(itemData.copyTag(), topContents, level.registryAccess());
-            }
+            topContents = getContents(context.getItemInHand(), level.registryAccess());
         }
 
         InteractionResult result = super.place(context);
@@ -108,39 +106,45 @@ public class CrateBlockItem extends BlockItem {
         return result;
     }
 
+    public static NonNullList<ItemStack> getContents(ItemStack stack, @Nullable HolderLookup.Provider registries) {
+        NonNullList<ItemStack> items = NonNullList.withSize(CrateBlockEntity.SLOTS_PER_HALF, ItemStack.EMPTY);
+        ItemContainerContents contents = stack.get(DataComponents.CONTAINER);
+        if (contents != null) {
+            contents.copyInto(items);
+            return items;
+        }
+        // TEMP: crates from before the container component stored their items as block entity data
+        CustomData legacy = stack.get(DataComponents.BLOCK_ENTITY_DATA);
+        if (legacy != null && registries != null && legacy.contains("Items")) {
+            ContainerHelper.loadAllItems(legacy.copyTag(), items, registries);
+        }
+        return items;
+    }
+
+    // TEMP: converts old block entity data crates to the container component once they're in a player's inventory
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        if (level.isClientSide || stack.has(DataComponents.CONTAINER)) return;
+        CustomData legacy = stack.get(DataComponents.BLOCK_ENTITY_DATA);
+        if (legacy == null || !legacy.contains("Items")) return;
+        stack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(getContents(stack, level.registryAccess())));
+        stack.remove(DataComponents.BLOCK_ENTITY_DATA);
+    }
+
     @Override
     public Component getName(ItemStack stack) {
-        CustomData data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
-        if (data == null) return super.getName(stack);
-        if (!FMLEnvironment.dist.isClient()) return super.getName(stack);
-
-        NonNullList<ItemStack> items = NonNullList.withSize(CrateBlockEntity.TOTAL_SLOTS, ItemStack.EMPTY);
-
-        HolderLookup.Provider registries;
-        try {
-            Minecraft mc = Minecraft.getInstance();
-            if (mc == null || mc.level == null) return super.getName(stack);
-            registries = mc.level.registryAccess();
-        } catch (Exception t) {
-            return super.getName(stack);
-        }
-
-        ContainerHelper.loadAllItems(data.copyTag(), items, registries);
+        ItemContainerContents contents = stack.get(DataComponents.CONTAINER);
+        if (contents == null) return super.getName(stack);
 
         ItemStack first = ItemStack.EMPTY;
-        ResourceLocation firstKey = null;
-        for (int i = 0; i < CrateBlockEntity.SLOTS_PER_HALF; i++) {
-            ItemStack s = items.get(i);
-            if (!s.isEmpty()) { first = s; firstKey = BuiltInRegistries.ITEM.getKey(s.getItem()); break; }
+        for (ItemStack s : contents.nonEmptyItems()) {
+            if (first.isEmpty()) {
+                first = s;
+            } else if (!s.is(first.getItem())) {
+                return Component.translatable("block.hearthandharvest.crate.mixed");
+            }
         }
         if (first.isEmpty()) return super.getName(stack);
-
-        for (int i = 0; i < CrateBlockEntity.SLOTS_PER_HALF; i++) {
-            ItemStack s = items.get(i);
-            if (s.isEmpty()) continue;
-            if (!BuiltInRegistries.ITEM.getKey(s.getItem()).equals(firstKey))
-                return Component.translatable("block.hearthandharvest.crate.mixed");
-        }
 
         return Component.translatable("block.hearthandharvest.crate.named", first.getHoverName());
     }
@@ -149,14 +153,7 @@ public class CrateBlockItem extends BlockItem {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, context, tooltip, flag);
 
-        CustomData data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
-        if (data == null) return;
-
-        HolderLookup.Provider registries = context.registries();
-        if (registries == null) return;
-
-        NonNullList<ItemStack> items = NonNullList.withSize(CrateBlockEntity.TOTAL_SLOTS, ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(data.copyTag(), items, registries);
+        NonNullList<ItemStack> items = getContents(stack, context.registries());
 
         LinkedHashMap<ResourceLocation, ItemStack> representatives = new LinkedHashMap<>();
         LinkedHashMap<ResourceLocation, Integer> grouped = new LinkedHashMap<>();

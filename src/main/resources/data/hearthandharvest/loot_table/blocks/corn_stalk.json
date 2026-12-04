@@ -42,17 +42,16 @@
             },
             {
               "type": "minecraft:item",
-              "name": "hearthandharvest:corn_kernels",
-              "functions": [
+              "conditions": [
                 {
-                  "function": "minecraft:set_count",
-                  "count": {
-                    "type": "minecraft:uniform",
-                    "min": 1,
-                    "max": 2
+                  "condition": "minecraft:block_state_property",
+                  "block": "hearthandharvest:corn_stalk",
+                  "properties": {
+                    "section": "bottom"
                   }
                 }
-              ]
+              ],
+              "name": "hearthandharvest:corn_kernels"
             }
           ]
         }

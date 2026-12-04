@@ -177,7 +177,7 @@ public class HHFoodValues {
             .nutrition(1).saturationModifier(0.2f)
             .alwaysEdible()
             .effect(() -> new MobEffectInstance(HHModEffects.DRUNK, MEDIUM_DURATION, 1), 1.0F) // Starts at Drunk II
-            .effect(() -> new MobEffectInstance(MobEffects.SATURATION, MEDIUM_DURATION, 1), 1.0F)
+            .effect(() -> new MobEffectInstance(MobEffects.SATURATION, 1, 1), 1.0F)
             .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, SHORT_DURATION, 1), 1.0F)
             .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SHORT_DURATION, 1), 1.0F) // Penalty baked in
             .build();
@@ -192,7 +192,7 @@ public class HHFoodValues {
     public static final FoodProperties GLOW_BERRY_JAM = jam(MobEffects.NIGHT_VISION, SHORT_DURATION);
     public static final FoodProperties MELON_JAM = jam(MobEffects.SATURATION, 1);
     public static final FoodProperties PEANUT_BUTTER = new FoodProperties.Builder()
-            .nutrition(4).saturationModifier(0.5f).fast()
+            .nutrition(4).saturationModifier(0.5f)
             .effect(() -> new MobEffectInstance(MobEffects.DAMAGE_BOOST, BRIEF_DURATION, 0), 1.0F).build();
 
     // Pickled Foods (per serving)
@@ -229,11 +229,11 @@ public class HHFoodValues {
             .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, SHORT_DURATION, 0), 1.0F)
             .fast().build();
     public static final FoodProperties ROASTED_PEANUTS = new FoodProperties.Builder()
-            .nutrition(4).saturationModifier(0.5f).fast().build();
+            .nutrition(4).saturationModifier(0.5f).build();
     public static final FoodProperties POPCORN = new FoodProperties.Builder()
             .nutrition(3).saturationModifier(0.3f).fast().build();
     public static final FoodProperties CANDY_CORN = new FoodProperties.Builder()
-            .nutrition(4).saturationModifier(0.6f).fast().build();
+            .nutrition(2).saturationModifier(0.3f).fast().build();
     public static final FoodProperties MARSHMALLOW_STICK = new FoodProperties.Builder()
             .nutrition(2).saturationModifier(0.3f).alwaysEdible().fast().usingConvertsTo(Items.STICK).build();
     public static final FoodProperties ROASTED_MARSHMALLOW_STICK = new FoodProperties.Builder()
@@ -270,7 +270,7 @@ public class HHFoodValues {
     public static final FoodProperties CARROT_CAKE_SLICE = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.3f).build();
     public static final FoodProperties CHOCOLATE_CAKE_SLICE = new FoodProperties.Builder()
-            .nutrition(6).saturationModifier(0.3f).build();
+            .nutrition(4).saturationModifier(0.3f).build();
     public static final FoodProperties WAFFLE = new FoodProperties.Builder()
             .nutrition(6).saturationModifier(0.3f).build();
     public static final FoodProperties PANCAKE = new FoodProperties.Builder()
@@ -310,9 +310,9 @@ public class HHFoodValues {
     public static final FoodProperties HOT_DOG = new FoodProperties.Builder()
             .nutrition(10).saturationModifier(0.7f).build();
     public static final FoodProperties UNCOOKED_CORN_ON_THE_COB = new FoodProperties.Builder()
-            .nutrition(6).saturationModifier(0.6f).build();
+            .nutrition(4).saturationModifier(0.4f).build();
     public static final FoodProperties COOKED_CORN_ON_THE_COB = new FoodProperties.Builder()
-            .nutrition(8).saturationModifier(0.8f).build();
+            .nutrition(6).saturationModifier(0.6f).build();
     public static final FoodProperties TORTILLA = new FoodProperties.Builder()
             .nutrition(5).saturationModifier(0.6f).build();
     public static final FoodProperties TACO = new FoodProperties.Builder()
@@ -341,7 +341,7 @@ public class HHFoodValues {
     public static final FoodProperties STREET_CORN = new FoodProperties.Builder()
             .nutrition(10).saturationModifier(0.8f)
             .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, SHORT_DURATION, 1), 1.0F)
-            .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, MEDIUM_DURATION, 1), 1.0F)
+            .effect(() -> new MobEffectInstance(MobEffects.DIG_SPEED, MEDIUM_DURATION, 0), 1.0F)
             .build();
     public static final FoodProperties TAMALE = new FoodProperties.Builder()
             .effect(() -> new MobEffectInstance(ModEffects.NOURISHMENT, MEDIUM_DURATION, 1), 1.0F)

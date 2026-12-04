@@ -1,6 +1,7 @@
 package alabaster.hearthandharvest.client.renderer;
 
 import alabaster.hearthandharvest.common.block.entity.CrateBlockEntity;
+import alabaster.hearthandharvest.common.item.CrateBlockItem;
 import alabaster.hearthandharvest.common.registry.HHModBlocks;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -10,12 +11,12 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
+
+import java.util.List;
 
 public class CrateItemRenderer extends BlockEntityWithoutLevelRenderer {
 
@@ -47,19 +48,16 @@ public class CrateItemRenderer extends BlockEntityWithoutLevelRenderer {
                 mc.getEntityRenderDispatcher(),
                 models,
                 mc.font
-                ));
+        ));
     }
 
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext ctx, PoseStack pose, MultiBufferSource buf, int light, int overlay) {
         Minecraft mc = Minecraft.getInstance();
 
-        CustomData data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
-        if (data != null && mc.level != null) {
-            dummyEntity.loadItemsFromTag(data.copyTag(), mc.level.registryAccess());
-        } else {
-            dummyEntity.clearContent();
-        }
+        dummyEntity.clearContent();
+        List<ItemStack> contents = CrateBlockItem.getContents(stack, mc.level == null ? null : mc.level.registryAccess());
+        for (int i = 0; i < contents.size(); i++) dummyEntity.getItems().set(i, contents.get(i));
 
         BlockState renderState = dummyEntity.getBlockState();
 

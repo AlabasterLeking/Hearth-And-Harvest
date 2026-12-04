@@ -2,7 +2,7 @@ package alabaster.hearthandharvest.common.registry;
 
 import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.block.*;
-import alabaster.hearthandharvest.common.block.trellis.CropTrellisBlock;
+import alabaster.hearthandharvest.common.block.trellis.LegacyCropTrellisBlock;
 import alabaster.hearthandharvest.common.block.trellis.TrellisBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffects;
@@ -40,6 +40,8 @@ public class HHModBlocks {
 
     public static final Supplier<Block> COUNTER = BLOCKS.register("counter",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.BRICKS)));
+    public static final Supplier<Block> PREP_TABLE = BLOCKS.register("prep_table",
+            () -> new PrepTableBlock(Block.Properties.ofFullCopy(Blocks.BRICKS)));
     public static final Supplier<Block> DRAWER = BLOCKS.register("drawer",
             () -> new CabinetBlock(Block.Properties.ofFullCopy(Blocks.BRICKS)));
     public static final Supplier<Block> BASIN = BLOCKS.register("basin",
@@ -59,16 +61,16 @@ public class HHModBlocks {
 
     // Trellises
     public static final Supplier<TrellisBlock> TRELLIS = BLOCKS.register("trellis",
-            () -> new TrellisBlock(Block.Properties.of().strength(2.0F).sound(SoundType.WOOD).noOcclusion().forceSolidOff(),
-                    HHModBlocks::getCropTrellis));
+            () -> new TrellisBlock(Block.Properties.of().strength(2.0F).sound(SoundType.WOOD).noOcclusion().forceSolidOff()));
 
-    public static final Supplier<CropTrellisBlock> CROP_TRELLIS = BLOCKS.register("crop_trellis",
-            () -> new CropTrellisBlock(Block.Properties.of().strength(2.0F).sound(SoundType.WOOD).noOcclusion().forceSolidOff(),
+    // TEMP: the old crop_trellis block, only kept so trellises from before data-driven plants get converted into the normal trellis.
+    // When this goes, also clean up the CROP_TRELLIS bits in HHModBlockEntities, HHBlockTags, BlockStates and ClientEventHandler.
+    public static final Supplier<LegacyCropTrellisBlock> CROP_TRELLIS = BLOCKS.register("crop_trellis",
+            () -> new LegacyCropTrellisBlock(Block.Properties.of().strength(2.0F).sound(SoundType.WOOD).noOcclusion().forceSolidOff(),
                     HHModBlocks::getTrellis));
 
     // This portion is needed to map transforming from trellis/crop trellises
     private static Block getTrellis() { return TRELLIS.get(); }
-    private static Block getCropTrellis() { return CROP_TRELLIS.get(); }
 
     // Half-Cabinets
     public static final Supplier<Block> OAK_HALF_CABINET = BLOCKS.register("oak_half_cabinet",

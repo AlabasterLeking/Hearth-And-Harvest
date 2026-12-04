@@ -1,13 +1,5 @@
 {
   "values": [
-    "hearthandharvest:blueberry_pie",
-    "hearthandharvest:cherry_pie",
-    "hearthandharvest:raspberry_pie",
-    "hearthandharvest:grape_pie",
-    "hearthandharvest:peanut_butter_pie",
-    "hearthandharvest:chicken_pot_pie",
-    "hearthandharvest:carrot_cake",
-    "hearthandharvest:chocolate_cake",
     "hearthandharvest:hay_rug",
     "hearthandharvest:straw_rug",
     "hearthandharvest:salt_bag",
@@ -18,6 +10,14 @@
     "hearthandharvest:flour_bag",
     "hearthandharvest:gunpowder_bag",
     "hearthandharvest:manure_bag",
-    "hearthandharvest:feather_bag"
+    "hearthandharvest:feather_bag",
+    "hearthandharvest:blueberry_pie",
+    "hearthandharvest:cherry_pie",
+    "hearthandharvest:raspberry_pie",
+    "hearthandharvest:grape_pie",
+    "hearthandharvest:peanut_butter_pie",
+    "hearthandharvest:chicken_pot_pie",
+    "hearthandharvest:carrot_cake",
+    "hearthandharvest:chocolate_cake"
   ]
 }

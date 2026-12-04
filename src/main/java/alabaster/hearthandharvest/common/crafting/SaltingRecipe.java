@@ -1,11 +1,13 @@
 package alabaster.hearthandharvest.common.crafting;
 
+import alabaster.hearthandharvest.Config;
 import alabaster.hearthandharvest.common.registry.HHModDataComponents;
 import alabaster.hearthandharvest.common.registry.HHModRecipeSerializers;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -48,6 +50,7 @@ public class SaltingRecipe implements CraftingRecipe {
             if (saltIngredient.test(stack)) {
                 hasSalt = true;
             } else if (stack.is(Tags.Items.FOODS)
+                    && stack.has(DataComponents.FOOD)
                     && !stack.has(HHModDataComponents.SALTED.get())) {
                 hasFood = true;
             }
@@ -67,22 +70,26 @@ public class SaltingRecipe implements CraftingRecipe {
         }
         if (foodStack.isEmpty()) return ItemStack.EMPTY;
 
-        FoodProperties original = foodStack.get(net.minecraft.core.component.DataComponents.FOOD);
+        FoodProperties original = foodStack.get(DataComponents.FOOD);
         if (original == null) return ItemStack.EMPTY;
 
-        FoodProperties modified = new FoodProperties(
-                Math.max(1, (int) Math.ceil(original.nutrition() * 1.25f)),
-                original.saturation() * 0.9f,
-                original.canAlwaysEat(),
-                original.eatSeconds(),
-                original.usingConvertsTo(),
-                original.effects()
-        );
-
         ItemStack result = foodStack.copyWithCount(1);
-        result.set(net.minecraft.core.component.DataComponents.FOOD, modified);
+        result.set(DataComponents.FOOD, saltedFood(original));
         result.set(HHModDataComponents.SALTED.get(), true);
         return result;
+    }
+
+    public static FoodProperties saltedFood(FoodProperties base) {
+        int bonus = Math.max(1, Math.round(base.nutrition() * Config.SALTED_HUNGER_BONUS.get().floatValue()));
+        float saturation = base.saturation() * (1.0f - Config.SALTED_SATURATION_PENALTY.get().floatValue());
+        return new FoodProperties(
+                base.nutrition() + bonus,
+                saturation,
+                base.canAlwaysEat(),
+                base.eatSeconds(),
+                base.usingConvertsTo(),
+                base.effects()
+        );
     }
 
     @Override

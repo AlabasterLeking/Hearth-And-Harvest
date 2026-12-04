@@ -1,0 +1,91 @@
+{
+  "values": {
+    "hearthandharvest:acacia_bottle_rack": {
+      "burn_time": 300
+    },
+    "hearthandharvest:acacia_half_cabinet": {
+      "burn_time": 300
+    },
+    "hearthandharvest:bamboo_bottle_rack": {
+      "burn_time": 300
+    },
+    "hearthandharvest:bamboo_half_cabinet": {
+      "burn_time": 300
+    },
+    "hearthandharvest:birch_bottle_rack": {
+      "burn_time": 300
+    },
+    "hearthandharvest:birch_half_cabinet": {
+      "burn_time": 300
+    },
+    "hearthandharvest:charcoal_block": {
+      "burn_time": 16000
+    },
+    "hearthandharvest:cherry_bottle_rack": {
+      "burn_time": 300
+    },
+    "hearthandharvest:cherry_half_cabinet": {
+      "burn_time": 300
+    },
+    "hearthandharvest:corn_husk_bundle": {
+      "burn_time": 4000
+    },
+    "hearthandharvest:dark_oak_bottle_rack": {
+      "burn_time": 300
+    },
+    "hearthandharvest:dark_oak_half_cabinet": {
+      "burn_time": 300
+    },
+    "hearthandharvest:jungle_bottle_rack": {
+      "burn_time": 300
+    },
+    "hearthandharvest:jungle_half_cabinet": {
+      "burn_time": 300
+    },
+    "hearthandharvest:mangrove_bottle_rack": {
+      "burn_time": 300
+    },
+    "hearthandharvest:mangrove_half_cabinet": {
+      "burn_time": 300
+    },
+    "hearthandharvest:manure_block": {
+      "burn_time": 1000
+    },
+    "hearthandharvest:mulch": {
+      "burn_time": 1000
+    },
+    "hearthandharvest:oak_bottle_rack": {
+      "burn_time": 300
+    },
+    "hearthandharvest:oak_half_cabinet": {
+      "burn_time": 300
+    },
+    "hearthandharvest:palm_bottle_rack": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "crabbersdelight"
+        }
+      ],
+      "burn_time": 300
+    },
+    "hearthandharvest:palm_half_cabinet": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "crabbersdelight"
+        }
+      ],
+      "burn_time": 300
+    },
+    "hearthandharvest:spruce_bottle_rack": {
+      "burn_time": 300
+    },
+    "hearthandharvest:spruce_half_cabinet": {
+      "burn_time": 300
+    },
+    "hearthandharvest:stick_brush": {
+      "burn_time": 1000
+    }
+  }
+}

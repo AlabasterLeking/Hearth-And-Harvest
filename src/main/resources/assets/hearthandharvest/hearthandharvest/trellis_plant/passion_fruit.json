@@ -1,0 +1,9 @@
+{
+  "stages": [
+    "hearthandharvest:block/passion_fruit_vine",
+    "hearthandharvest:block/passion_fruit_vine_stage0",
+    "hearthandharvest:block/passion_fruit_vine_stage1",
+    "hearthandharvest:block/passion_fruit_vine_stage2",
+    "hearthandharvest:block/passion_fruit_vine_stage3"
+  ]
+}

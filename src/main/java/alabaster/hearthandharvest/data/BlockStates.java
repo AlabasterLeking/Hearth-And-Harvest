@@ -4,15 +4,12 @@ import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.block.*;
 import alabaster.hearthandharvest.common.block.trellis.TrellisBlock;
 import alabaster.hearthandharvest.common.block.trellis.TrellisMaterial;
-import alabaster.hearthandharvest.common.block.trellis.TrellisPlant;
-import alabaster.hearthandharvest.common.block.trellis.CropTrellisBlock;
 import alabaster.hearthandharvest.common.registry.HHModBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
@@ -167,7 +164,7 @@ public class BlockStates extends BlockStateProvider {
         this.jarBlock(HHModBlocks.PICKLED_POTATOES.get(), "pickled_potatoes");
 
         this.trellisBlock();
-        this.cropTrellisBlock();
+        this.cropTrellisBlock(); // TEMP: legacy crop trellis
 
         this.simpleBlock(HHModBlocks.SALT_BLOCK.get());
         this.simpleBlock(HHModBlocks.LIGHTLY_LICKED_SALT_BLOCK.get());
@@ -198,13 +195,6 @@ public class BlockStates extends BlockStateProvider {
 
     // --- Trellis ---
 
-    private static final BooleanProperty[] SIDE_PROPS = {
-            TrellisBlock.SIDE_NORTH, TrellisBlock.SIDE_SOUTH,
-            TrellisBlock.SIDE_EAST,  TrellisBlock.SIDE_WEST
-    };
-
-    private static final int[] SIDE_ROTS = {0, 180, 90, 270};
-
     private ModelFile trellisModel(String suffix, TrellisMaterial material) {
         boolean isFlat = suffix.equals("flat") || suffix.equals("top");
         String name = "trellis_" + material.id + "_" + suffix;
@@ -216,17 +206,6 @@ public class BlockStates extends BlockStateProvider {
             builder.texture("wood", resourceBlock(material.woodTexture));
         }
         return builder;
-    }
-
-    private ModelFile plantOverlay(String textureId, String shapeSuffix) {
-        String modelName = "trellis_" + textureId + "_overlay_" + shapeSuffix;
-        ResourceLocation texture = textureId.equals("vine")
-                ? ResourceLocation.fromNamespaceAndPath("minecraft", "block/vine")
-                : resourceBlock(textureId);
-        return models().getBuilder(modelName)
-                .parent(models().getExistingFile(
-                        resourceBlock("trellis/base/vine_overlay_" + shapeSuffix)))
-                .texture("vine", texture);
     }
 
     private void addTrellisStructureParts(MultiPartBlockStateBuilder b) {
@@ -255,56 +234,12 @@ public class BlockStates extends BlockStateProvider {
     }
 
     private void trellisBlock() {
-        MultiPartBlockStateBuilder b = getMultipartBuilder(HHModBlocks.TRELLIS.get());
-        addTrellisStructureParts(b);
-        addAllPlantOverlays(b, TrellisPlant.VINE, "vine");
-        addAllPlantOverlays(b, TrellisPlant.ROSE, "rose_vine");
+        addTrellisStructureParts(getMultipartBuilder(HHModBlocks.TRELLIS.get()));
     }
 
+    // TEMP: blockstates for the legacy crop trellis, goes when CROP_TRELLIS does
     private void cropTrellisBlock() {
-        MultiPartBlockStateBuilder b = getMultipartBuilder(HHModBlocks.CROP_TRELLIS.get());
-        addTrellisStructureParts(b);
-        for (TrellisPlant plant : new TrellisPlant[]{TrellisPlant.RED_GRAPE, TrellisPlant.GREEN_GRAPE, TrellisPlant.HOPS}) {
-            addGrapeStageOverlays(b, plant, plant.isGrape() ? "grape_vine" : plant.getSerializedName() + "_vine", 0);
-            for (int age = 1; age <= 4; age++) {
-                addGrapeStageOverlays(b, plant, plant.getSerializedName() + "_vine_stage" + (age - 1), age);
-            }
-        }
-    }
-
-    private void addAllPlantOverlays(MultiPartBlockStateBuilder b, TrellisPlant plant, String textureId) {
-        b.part().modelFile(plantOverlay(textureId, "middle_ew")).addModel()
-                .condition(TrellisBlock.PLANT, plant).condition(TrellisBlock.MIDDLE_EW, true).end();
-        b.part().modelFile(plantOverlay(textureId, "middle_ns")).addModel()
-                .condition(TrellisBlock.PLANT, plant).condition(TrellisBlock.MIDDLE_NS, true).end();
-        for (int i = 0; i < SIDE_PROPS.length; i++) {
-            b.part().modelFile(plantOverlay(textureId, "side")).rotationY(SIDE_ROTS[i]).addModel()
-                    .condition(TrellisBlock.PLANT, plant).condition(SIDE_PROPS[i], true).end();
-        }
-        b.part().modelFile(plantOverlay(textureId, "flat")).addModel()
-                .condition(TrellisBlock.PLANT, plant).condition(TrellisBlock.HAS_FLAT, true).end();
-        b.part().modelFile(plantOverlay(textureId, "top")).addModel()
-                .condition(TrellisBlock.PLANT, plant).condition(TrellisBlock.HAS_TOP, true).end();
-    }
-
-    private void addGrapeStageOverlays(MultiPartBlockStateBuilder b, TrellisPlant grape, String textureId, int age) {
-        b.part().modelFile(plantOverlay(textureId, "middle_ew")).addModel()
-                .condition(CropTrellisBlock.PLANT, grape).condition(TrellisBlock.MIDDLE_EW, true)
-                .condition(CropTrellisBlock.AGE, age).end();
-        b.part().modelFile(plantOverlay(textureId, "middle_ns")).addModel()
-                .condition(CropTrellisBlock.PLANT, grape).condition(TrellisBlock.MIDDLE_NS, true)
-                .condition(CropTrellisBlock.AGE, age).end();
-        for (int i = 0; i < SIDE_PROPS.length; i++) {
-            b.part().modelFile(plantOverlay(textureId, "side")).rotationY(SIDE_ROTS[i]).addModel()
-                    .condition(CropTrellisBlock.PLANT, grape).condition(SIDE_PROPS[i], true)
-                    .condition(CropTrellisBlock.AGE, age).end();
-        }
-        b.part().modelFile(plantOverlay(textureId, "flat")).addModel()
-                .condition(CropTrellisBlock.PLANT, grape).condition(TrellisBlock.HAS_FLAT, true)
-                .condition(CropTrellisBlock.AGE, age).end();
-        b.part().modelFile(plantOverlay(textureId, "top")).addModel()
-                .condition(CropTrellisBlock.PLANT, grape).condition(TrellisBlock.HAS_TOP, true)
-                .condition(CropTrellisBlock.AGE, age).end();
+        addTrellisStructureParts(getMultipartBuilder(HHModBlocks.CROP_TRELLIS.get()));
     }
 
     public void customStageBlock(Block block, @Nullable ResourceLocation parent, String textureKey, IntegerProperty ageProperty, List<Integer> suffixes, Property<?>... ignored) {

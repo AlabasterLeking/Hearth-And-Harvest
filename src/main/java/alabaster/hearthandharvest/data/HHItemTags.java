@@ -38,6 +38,7 @@ public class HHItemTags extends ItemTagsProvider {
         this.registerFarmingTags();
         this.registerAnimalTags();
         this.registerDrinkTags();
+        tag(Tags.Items.PLAYER_WORKSTATIONS_CRAFTING_TABLES).add(HHModItems.PREP_TABLE.get());
         this.registerFoodTags();
         this.registerCompatibilityTags();
     }
@@ -350,11 +351,8 @@ public class HHItemTags extends ItemTagsProvider {
 
         tag(ItemTags.VILLAGER_PLANTABLE_SEEDS)
                 .add(HHModItems.COTTON_SEEDS.get())
-                .add(HHModItems.SUNFLOWER_SEEDS.get())
                 .add(HHModItems.CORN_KERNELS.get())
-                .add(HHModItems.PEANUT.get())
-                .add(HHModItems.GREEN_GRAPES.get())
-                .add(HHModItems.RED_GRAPES.get());
+                .add(HHModItems.PEANUT.get());
 
         tag(Tags.Items.CROPS)
                 .add(HHModItems.BLUEBERRIES.get())

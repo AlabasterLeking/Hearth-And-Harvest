@@ -1,0 +1,26 @@
+{
+  "planting_item": {
+    "item": "hearthandharvest:green_grapes"
+  },
+  "max_age": 4,
+  "growth_chance": 0.2,
+  "spread": {
+    "pattern": "climbing",
+    "chance": 0.142857,
+    "max_height": 5
+  },
+  "soil": "#c:villager_farmlands",
+  "harvest": {
+    "item": "hearthandharvest:green_grapes",
+    "count": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 2
+    }
+  },
+  "shear_drop": {
+    "id": "hearthandharvest:green_grapes"
+  },
+  "bonemealable": true,
+  "crow_edible": true
+}

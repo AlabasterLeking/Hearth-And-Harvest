@@ -18,7 +18,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 
-public class CottonBlock extends CropBlock
+public class CottonBlock extends CropBlock implements IHarvestable
 {
     private static final VoxelShape[] SHAPE_BY_AGE = new VoxelShape[]{
             Block.box(0.0D, 0.0D, 0.0D, 16.0D, 5.0D, 16.0D),
@@ -41,15 +41,23 @@ public class CottonBlock extends CropBlock
     }
 
     @Override
-    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        int age = state.getValue(getAgeProperty());
-        boolean isMature = age == getMaxAge();
-        if (isMature) {
-            int quantity = 1 + level.random.nextInt(2);
-            popResource(level, pos, new ItemStack(HHModItems.COTTON.get(), quantity));
+    public boolean isHarvestReady(BlockState state) {
+        return isMaxAge(state);
+    }
 
-            level.playSound(null, pos, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 1.0F, 0.8F + level.random.nextFloat() * 0.4F);
-            level.setBlock(pos, state.setValue(getAgeProperty(), 5), 2);
+    @Override
+    public void harvestBlock(BlockState state, Level level, BlockPos pos, Player player, ItemStack tool) {
+        int quantity = 1 + level.random.nextInt(2);
+        popResource(level, pos, new ItemStack(HHModItems.COTTON.get(), quantity));
+
+        level.playSound(null, pos, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 1.0F, 0.8F + level.random.nextFloat() * 0.4F);
+        level.setBlock(pos, state.setValue(getAgeProperty(), 5), 2);
+    }
+
+    @Override
+    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (isHarvestReady(state)) {
+            harvestBlock(state, level, pos, player, ItemStack.EMPTY);
             return InteractionResult.SUCCESS;
         } else {
             return super.useWithoutItem(state, level, pos, player, hit);

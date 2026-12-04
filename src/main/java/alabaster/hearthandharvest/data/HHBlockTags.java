@@ -55,7 +55,7 @@ public class HHBlockTags extends BlockTagsProvider {
                 ModBlocks.BUDDING_TOMATO_CROP.get(),
                 HHModBlocks.BLUEBERRY_BUSH.get(),
                 HHModBlocks.RASPBERRY_BUSH.get(),
-                HHModBlocks.CROP_TRELLIS.get(),
+                HHModBlocks.CROP_TRELLIS.get(), // TEMP: legacy crop trellis
                 HHModBlocks.PEANUT_CROP.get(),
                 HHModBlocks.CORN_STALK.get()
         );
@@ -80,7 +80,7 @@ public class HHBlockTags extends BlockTagsProvider {
 
     protected void registerMinecraftTags() {
         tag(BlockTags.CROPS).add(
-                HHModBlocks.CROP_TRELLIS.get(),
+                HHModBlocks.CROP_TRELLIS.get(), // TEMP: legacy crop trellis
                 HHModBlocks.COTTON_CROP.get(),
                 HHModBlocks.PEANUT_CROP.get(),
                 HHModBlocks.CORN_STALK.get()
@@ -91,12 +91,16 @@ public class HHBlockTags extends BlockTagsProvider {
                 HHModBlocks.PEANUT_CROP.get(),
                 HHModBlocks.CORN_STALK.get(),
                 HHModBlocks.TRELLIS.get(),
-                HHModBlocks.CROP_TRELLIS.get()
+                HHModBlocks.CROP_TRELLIS.get() // TEMP: legacy crop trellis
+        );
+
+        tag(BlockTags.BEE_GROWABLES).add(
+                HHModBlocks.TRELLIS.get()
         );
 
         tag(BlockTags.CLIMBABLE).add(
                 HHModBlocks.TRELLIS.get(),
-                HHModBlocks.CROP_TRELLIS.get()
+                HHModBlocks.CROP_TRELLIS.get() // TEMP: legacy crop trellis
         );
 
         tag(BlockTags.FLOWERS).add(
@@ -274,7 +278,8 @@ public class HHBlockTags extends BlockTagsProvider {
                 HHModBlocks.CORN_KERNEL_BAG.get(),
                 HHModBlocks.HOPS_BAG.get(),
                 HHModBlocks.CHARCOAL_BLOCK.get(),
-                HHModBlocks.STICK_BRUSH.get()
+                HHModBlocks.STICK_BRUSH.get(),
+                HHModBlocks.SUGAR_CANE_BUNDLE.get()
         );
     }
 
@@ -322,7 +327,7 @@ public class HHBlockTags extends BlockTagsProvider {
         );
         tag(HHModTags.TRELLISES).add(
                 HHModBlocks.TRELLIS.get(),
-                HHModBlocks.CROP_TRELLIS.get()
+                HHModBlocks.CROP_TRELLIS.get() // TEMP: legacy crop trellis
         );
 
         tag(ModTags.Blocks.CABINETS_WOODEN).add(
@@ -339,13 +344,6 @@ public class HHBlockTags extends BlockTagsProvider {
                 HHModBlocks.WARPED_HALF_CABINET.get()
         );
 
-        tag(BlockTags.MINEABLE_WITH_AXE)
-                .add(HHModBlocks.SPOOL.get())
-                .add(HHModBlocks.ROPE_COIL.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(HHModBlocks.SALT_LAMP.get());
-
-        tag(Tags.Blocks.STORAGE_BLOCKS).add(HHModBlocks.SUGAR_CANE_BUNDLE.get());
-
         tag(ModTags.Blocks.PIES).add(
                 HHModBlocks.BLUEBERRY_PIE.get(),
                 HHModBlocks.CHERRY_PIE.get(),
@@ -354,16 +352,7 @@ public class HHBlockTags extends BlockTagsProvider {
                 HHModBlocks.PEANUT_BUTTER_PIE.get(),
                 HHModBlocks.CHICKEN_POT_PIE.get()
         );
-        tag(ModTags.Blocks.MINEABLE_WITH_KNIFE).add(
-                HHModBlocks.BLUEBERRY_PIE.get(),
-                HHModBlocks.CHERRY_PIE.get(),
-                HHModBlocks.RASPBERRY_PIE.get(),
-                HHModBlocks.GRAPE_PIE.get(),
-                HHModBlocks.PEANUT_BUTTER_PIE.get(),
-                HHModBlocks.CHICKEN_POT_PIE.get(),
-                HHModBlocks.CARROT_CAKE.get(),
-                HHModBlocks.CHOCOLATE_CAKE.get()
-        );
+
         tag(HHCompatibilityTags.CARRYON_BLOCK_BLACKLIST).add(HHModBlocks.CRATE.get());
         tag(HHCompatibilityTags.CREATE_BRITTLE).add(
                 HHModBlocks.BLUEBERRY_PIE.get(),
@@ -387,21 +376,18 @@ public class HHBlockTags extends BlockTagsProvider {
         tag(CompatibilityTags.SERENE_SEASONS_SPRING_CROPS_BLOCK).add(
                 HHModBlocks.BLUEBERRY_BUSH.get(),
                 HHModBlocks.RASPBERRY_BUSH.get(),
-                HHModBlocks.CROP_TRELLIS.get(),
                 HHModBlocks.PEANUT_CROP.get()
         );
 
         tag(CompatibilityTags.SERENE_SEASONS_SUMMER_CROPS_BLOCK).add(
                 HHModBlocks.BLUEBERRY_BUSH.get(),
                 HHModBlocks.RASPBERRY_BUSH.get(),
-                HHModBlocks.CROP_TRELLIS.get(),
                 HHModBlocks.COTTON_CROP.get(),
                 HHModBlocks.PEANUT_CROP.get(),
                 HHModBlocks.CORN_STALK.get()
         );
 
         tag(CompatibilityTags.SERENE_SEASONS_AUTUMN_CROPS_BLOCK).add(
-                HHModBlocks.CROP_TRELLIS.get(),
                 HHModBlocks.COTTON_CROP.get(),
                 HHModBlocks.CORN_STALK.get()
         );
@@ -422,7 +408,7 @@ public class HHBlockTags extends BlockTagsProvider {
                         HHModBlocks.CRATE.get(),
                         HHModBlocks.SPRINKLER.get(),
                         HHModBlocks.TRELLIS.get(),
-                        HHModBlocks.CROP_TRELLIS.get(),
+                        HHModBlocks.CROP_TRELLIS.get(), // TEMP: legacy crop trellis
                         HHModBlocks.OAK_HALF_CABINET.get(),
                         HHModBlocks.BIRCH_HALF_CABINET.get(),
                         HHModBlocks.SPRUCE_HALF_CABINET.get(),
@@ -464,6 +450,8 @@ public class HHBlockTags extends BlockTagsProvider {
                         HHModBlocks.RED_MUSHROOM_CRATE.get(),
                         HHModBlocks.WARPED_FUNGUS_CRATE.get(),
                         HHModBlocks.CRIMSON_FUNGUS_CRATE.get(),
+                        HHModBlocks.SPOOL.get(),
+                        HHModBlocks.ROPE_COIL.get(),
                         HHModBlocks.CORN_STALK.get(),
                         HHModBlocks.STICK_BRUSH.get()
                 )
@@ -474,6 +462,7 @@ public class HHBlockTags extends BlockTagsProvider {
                 HHModBlocks.JUG.get(),
                 HHModBlocks.SAP_CAULDRON.get(),
                 HHModBlocks.COUNTER.get(),
+                HHModBlocks.PREP_TABLE.get(),
                 HHModBlocks.DRAWER.get(),
                 HHModBlocks.BASIN.get(),
                 HHModBlocks.TROUGH.get(),
@@ -490,6 +479,7 @@ public class HHBlockTags extends BlockTagsProvider {
                 HHModBlocks.SALT_WALL.get(),
                 HHModBlocks.POLISHED_SALT_WALL.get(),
                 HHModBlocks.SALT_DRIP.get(),
+                HHModBlocks.SALT_LAMP.get(),
                 HHModBlocks.MANURE_BRICKS_BLOCK.get(),
                 HHModBlocks.POLISHED_MANURE.get(),
                 HHModBlocks.MANURE_BRICK_STAIRS.get(),
@@ -523,7 +513,15 @@ public class HHBlockTags extends BlockTagsProvider {
                 HHModBlocks.FLOUR_BAG.get(),
                 HHModBlocks.GUNPOWDER_BAG.get(),
                 HHModBlocks.MANURE_BAG.get(),
-                HHModBlocks.FEATHER_BAG.get()
+                HHModBlocks.FEATHER_BAG.get(),
+                HHModBlocks.BLUEBERRY_PIE.get(),
+                HHModBlocks.CHERRY_PIE.get(),
+                HHModBlocks.RASPBERRY_PIE.get(),
+                HHModBlocks.GRAPE_PIE.get(),
+                HHModBlocks.PEANUT_BUTTER_PIE.get(),
+                HHModBlocks.CHICKEN_POT_PIE.get(),
+                HHModBlocks.CARROT_CAKE.get(),
+                HHModBlocks.CHOCOLATE_CAKE.get()
         );
 
         tag(HHModTags.MINEABLE_WITH_PITCHFORK)

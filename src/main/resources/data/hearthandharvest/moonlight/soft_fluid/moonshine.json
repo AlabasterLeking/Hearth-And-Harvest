@@ -1,0 +1,22 @@
+{
+  "still_texture": "hearthandharvest:block/fluid/moonshine_still",
+  "flowing_texture": "hearthandharvest:block/fluid/moonshine_flow",
+  "tint_method": "no_tint",
+  "translation_key": "fluid_type.hearthandharvest.moonshine",
+  "containers": [
+    {
+      "empty": "minecraft:glass_bottle",
+      "filled": [
+        "hearthandharvest:moonshine"
+      ],
+      "capacity": 4
+    }
+  ],
+  "food": {
+    "item": "hearthandharvest:moonshine",
+    "divider": 1
+  },
+  "preserved_components_from_item": [
+    "hearthandharvest:vintage"
+  ]
+}

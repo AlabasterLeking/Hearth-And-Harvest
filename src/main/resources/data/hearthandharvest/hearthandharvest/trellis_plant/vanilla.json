@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neapolitan"
+    }
+  ],
+  "planting_item": {
+    "item": "neapolitan:vanilla_pods"
+  },
+  "max_age": 4,
+  "growth_chance": 0.2,
+  "spread": {
+    "pattern": "climbing",
+    "chance": 0.142857,
+    "max_height": 5
+  },
+  "harvest": {
+    "item": "neapolitan:vanilla_pods",
+    "count": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 2
+    },
+    "reset_age": 1
+  },
+  "shear_drop": {
+    "id": "neapolitan:vanilla_pods"
+  },
+  "bonemealable": true
+}

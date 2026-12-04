@@ -30,7 +30,15 @@ public class HHEntityTags extends EntityTypeTagsProvider
 
         this.tag(HHModTags.DOES_NOT_POOP).add(
                 EntityType.CHICKEN,
-                HHModEntities.CROW.get()
+                HHModEntities.CROW.get(),
+                EntityType.BEE,
+                EntityType.PARROT,
+                EntityType.AXOLOTL,
+                EntityType.FROG,
+                EntityType.TURTLE,
+                EntityType.STRIDER,
+                EntityType.CAT,
+                EntityType.OCELOT
         );
 
         this.tag(HHModTags.SCARY_FOR_CROW).add(

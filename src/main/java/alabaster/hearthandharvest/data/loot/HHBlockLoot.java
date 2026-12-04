@@ -36,6 +36,7 @@ public class HHBlockLoot extends BlockLootSubProvider {
         dropSelf(HHModBlocks.JUG.get());
         dropOther(HHModBlocks.SAP_CAULDRON.get(), Items.CAULDRON);
         dropSelf(HHModBlocks.COUNTER.get());
+        dropSelf(HHModBlocks.PREP_TABLE.get());
         dropNamedContainer(HHModBlocks.DRAWER.get());
         dropSelf(HHModBlocks.BASIN.get());
         dropSelf(HHModBlocks.TROUGH.get());

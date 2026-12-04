@@ -1,10 +1,16 @@
 package alabaster.hearthandharvest.common.block.trellis;
 
+import alabaster.hearthandharvest.Config;
+import alabaster.hearthandharvest.common.block.IHarvestable;
+import alabaster.hearthandharvest.common.block.entity.TrellisBlockEntity;
 import alabaster.hearthandharvest.common.registry.HHModItems;
+import alabaster.hearthandharvest.integration.SereneSeasonsCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -22,8 +28,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -38,9 +46,8 @@ import net.neoforged.neoforge.common.ItemAbilities;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Supplier;
 
-public class TrellisBlock extends Block implements BonemealableBlock {
+public class TrellisBlock extends Block implements BonemealableBlock, EntityBlock, IHarvestable {
 
     public static final BooleanProperty MIDDLE_EW = BooleanProperty.create("middle_ew");
     public static final BooleanProperty MIDDLE_NS = BooleanProperty.create("middle_ns");
@@ -52,15 +59,18 @@ public class TrellisBlock extends Block implements BonemealableBlock {
     public static final BooleanProperty HAS_TOP = BooleanProperty.create("has_top");
     public static final BooleanProperty GROWTH_BLOCKED = BooleanProperty.create("growth_blocked");
     public static final EnumProperty<TrellisMaterial> MATERIAL = EnumProperty.create("material", TrellisMaterial.class);
-    public static final EnumProperty<TrellisPlant> PLANT = EnumProperty.create("plant", TrellisPlant.class,
-            TrellisPlant.NONE, TrellisPlant.VINE, TrellisPlant.ROSE);
+    // TEMP: old "plant" blockstate property, only here so pre-data-driven trellises still load and can migrate
+    public static final EnumProperty<LegacyTrellisPlant> LEGACY_PLANT = EnumProperty.create("plant", LegacyTrellisPlant.class,
+            LegacyTrellisPlant.NONE, LegacyTrellisPlant.VINE, LegacyTrellisPlant.ROSE);
+
+    private static final Direction[] HORIZONTALS = {Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST};
 
     private static final VoxelShape MIDDLE_EW_SHAPE = Block.box(0, 0, 7, 16, 16, 9);
     private static final VoxelShape MIDDLE_NS_SHAPE = Block.box(7, 0, 0, 9, 16, 16);
-    private static final VoxelShape FLAT_SHAPE = Block.box( 0, 0, 0, 16, 2, 16);
-    private static final VoxelShape TOP_SHAPE = Block.box( 0,14, 0, 16, 16, 16);
+    private static final VoxelShape FLAT_SHAPE = Block.box(0, 0, 0, 16, 2, 16);
+    private static final VoxelShape TOP_SHAPE = Block.box(0, 14, 0, 16, 16, 16);
     private static final VoxelShape SIDE_N_SHAPE = Block.box(0, 0, 14, 16, 16, 16);
-    private static final VoxelShape SIDE_S_SHAPE = Block.box(0, 0, 0, 16, 16,  2);
+    private static final VoxelShape SIDE_S_SHAPE = Block.box(0, 0, 0, 16, 16, 2);
     private static final VoxelShape SIDE_E_SHAPE = Block.box(0, 0, 0, 2, 16, 16);
     private static final VoxelShape SIDE_W_SHAPE = Block.box(14, 0, 0, 16, 16, 16);
 
@@ -80,13 +90,9 @@ public class TrellisBlock extends Block implements BonemealableBlock {
         }
     }
 
-    @Nullable
-    private final Supplier<Block> grapeVariant;
-
-    public TrellisBlock(Properties props, @Nullable Supplier<Block> grapeVariant) {
+    public TrellisBlock(Properties props) {
         super(props);
-        this.grapeVariant = grapeVariant;
-        registerDefaultState(defaultBlockState()
+        BlockState state = defaultBlockState()
                 .setValue(MIDDLE_EW, false)
                 .setValue(MIDDLE_NS, false)
                 .setValue(SIDE_NORTH, false)
@@ -96,8 +102,9 @@ public class TrellisBlock extends Block implements BonemealableBlock {
                 .setValue(HAS_FLAT, false)
                 .setValue(HAS_TOP, false)
                 .setValue(GROWTH_BLOCKED, false)
-                .setValue(MATERIAL, TrellisMaterial.STICK)
-                .setValue(getPlantProperty(), TrellisPlant.NONE));
+                .setValue(MATERIAL, TrellisMaterial.STICK);
+        if (state.hasProperty(LEGACY_PLANT)) state = state.setValue(LEGACY_PLANT, LegacyTrellisPlant.NONE); // TEMP: legacy property
+        registerDefaultState(state);
     }
 
     @Override
@@ -143,28 +150,110 @@ public class TrellisBlock extends Block implements BonemealableBlock {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(MIDDLE_EW, MIDDLE_NS, SIDE_NORTH, SIDE_SOUTH, SIDE_EAST, SIDE_WEST,
                 HAS_FLAT, HAS_TOP, GROWTH_BLOCKED, MATERIAL);
-        addPlantAndAgeProperties(builder);
+        addLegacyProperties(builder); // TEMP: legacy property
     }
 
-    protected void addPlantAndAgeProperties(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(PLANT);
+    // TEMP: everything from here through migrate() is just for converting old trellises.
+    // Once those are gone, these can go along with every migrate(...) call in this class, and getPlantId/getAge only need the block entity.
+    protected void addLegacyProperties(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(LEGACY_PLANT);
     }
 
-    protected EnumProperty<TrellisPlant> getPlantProperty() {
-        return PLANT;
+    public LegacyTrellisPlant getLegacyPlant(BlockState state) {
+        return state.hasProperty(LEGACY_PLANT) ? state.getValue(LEGACY_PLANT) : LegacyTrellisPlant.NONE;
     }
 
-    public TrellisPlant getPlant(BlockState state) {
-        return state.getValue(PLANT);
+    public int getLegacyAge(BlockState state) {
+        return 0;
     }
 
-    protected BlockState applyPlantToState(BlockState state, TrellisPlant plant) {
-        return state.setValue(PLANT, plant);
+    protected Block migrationTarget() {
+        return this;
+    }
+
+    public boolean needsMigration(BlockState state) {
+        return getLegacyPlant(state) != LegacyTrellisPlant.NONE || state.getBlock() != migrationTarget();
+    }
+
+    public BlockState migrate(Level level, BlockPos pos, BlockState state) {
+        if (level.isClientSide() || !needsMigration(state)) return state;
+        LegacyTrellisPlant legacy = getLegacyPlant(state);
+        int age = getLegacyAge(state);
+        BlockState migrated = copyStructure(state, migrationTarget());
+        level.setBlock(pos, migrated, Block.UPDATE_ALL);
+        if (legacy != LegacyTrellisPlant.NONE && level.getBlockEntity(pos) instanceof TrellisBlockEntity be) {
+            be.setPlant(legacy.id(), age);
+        }
+        return migrated;
+    }
+
+    @Nullable
+    public static ResourceLocation getPlantId(BlockGetter level, BlockPos pos, BlockState state) {
+        if (!(state.getBlock() instanceof TrellisBlock trellis)) return null;
+        LegacyTrellisPlant legacy = trellis.getLegacyPlant(state);
+        if (legacy != LegacyTrellisPlant.NONE) return legacy.id(); // TEMP: plant still stored in the old blockstate
+        return level.getBlockEntity(pos) instanceof TrellisBlockEntity be ? be.getPlant() : null;
+    }
+
+    public static int getAge(BlockGetter level, BlockPos pos, BlockState state) {
+        if (!(state.getBlock() instanceof TrellisBlock trellis)) return 0;
+        if (trellis.getLegacyPlant(state) != LegacyTrellisPlant.NONE) return trellis.getLegacyAge(state); // TEMP: plant still stored in the old blockstate
+        return level.getBlockEntity(pos) instanceof TrellisBlockEntity be ? be.getAge() : 0;
+    }
+
+    @Nullable
+    public static TrellisPlant getPlant(LevelReader level, BlockPos pos, BlockState state) {
+        return TrellisPlant.get(level.registryAccess(), getPlantId(level, pos, state));
+    }
+
+    public static boolean isEmpty(BlockGetter level, BlockPos pos, BlockState state) {
+        return state.getBlock() instanceof TrellisBlock && getPlantId(level, pos, state) == null;
+    }
+
+    public static boolean isCrowFood(LevelReader level, BlockPos pos, BlockState state) {
+        TrellisPlant plant = getPlant(level, pos, state);
+        return plant != null && plant.crowEdible() && getAge(level, pos, state) > 0;
+    }
+
+    public static void eatenByCrow(ServerLevel level, BlockPos pos, BlockState state) {
+        if (!(state.getBlock() instanceof TrellisBlock trellis)) return;
+        trellis.migrate(level, pos, state); // TEMP: old trellis migration
+        if (level.getBlockEntity(pos) instanceof TrellisBlockEntity be) be.setAge(0);
+    }
+
+    public static boolean growByBee(ServerLevel level, BlockPos pos, BlockState state) {
+        if (!(state.getBlock() instanceof TrellisBlock trellis)) return false;
+        trellis.migrate(level, pos, state); // TEMP: old trellis migration
+        if (!(level.getBlockEntity(pos) instanceof TrellisBlockEntity be) || !be.hasPlant()) return false;
+        TrellisPlant plant = TrellisPlant.get(level.registryAccess(), be.getPlant());
+        if (plant == null || plant.isMature(be.getAge())) return false;
+        be.setAge(be.getAge() + 1);
+        return true;
+    }
+
+    public static boolean growFully(ServerLevel level, BlockPos pos, BlockState state) {
+        if (!(state.getBlock() instanceof TrellisBlock trellis)) return false;
+        trellis.migrate(level, pos, state); // TEMP: old trellis migration
+        if (!(level.getBlockEntity(pos) instanceof TrellisBlockEntity be) || !be.hasPlant()) return false;
+        TrellisPlant plant = TrellisPlant.get(level.registryAccess(), be.getPlant());
+        if (plant == null || plant.isMature(be.getAge())) return false;
+        be.setAge(plant.maxAge());
+        return true;
+    }
+
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new TrellisBlockEntity(pos, state);
     }
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        int idx = (state.getValue(MIDDLE_EW) ? 1 : 0)
+        return SHAPE_CACHE[shapeMask(state)];
+    }
+
+    public static int shapeMask(BlockState state) {
+        return (state.getValue(MIDDLE_EW) ? 1 : 0)
                 | (state.getValue(MIDDLE_NS) ? 2 : 0)
                 | (state.getValue(SIDE_NORTH) ? 4 : 0)
                 | (state.getValue(SIDE_SOUTH) ? 8 : 0)
@@ -172,56 +261,107 @@ public class TrellisBlock extends Block implements BonemealableBlock {
                 | (state.getValue(SIDE_WEST) ? 32 : 0)
                 | (state.getValue(HAS_FLAT) ? 64 : 0)
                 | (state.getValue(HAS_TOP) ? 128 : 0);
-        return SHAPE_CACHE[idx];
     }
 
     @Override
     public boolean isRandomlyTicking(BlockState state) {
-        TrellisPlant plant = state.getValue(PLANT);
-        return plant == TrellisPlant.VINE || plant == TrellisPlant.ROSE;
+        return true;
     }
 
     @Override
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        TrellisPlant plant = state.getValue(PLANT);
-        if ((plant == TrellisPlant.VINE || plant == TrellisPlant.ROSE) && random.nextInt(5) == 0) {
-            trySpread(state, level, pos);
+        // TEMP: old trellis migration
+        if (needsMigration(state)) {
+            migrate(level, pos, state);
+            return;
+        }
+        if (!(level.getBlockEntity(pos) instanceof TrellisBlockEntity be) || !be.hasPlant()) return;
+        TrellisPlant plant = TrellisPlant.get(level.registryAccess(), be.getPlant());
+        if (plant == null) return;
+        SereneSeasonsCompat.Result season = SereneSeasonsCompat.check(level, pos, plant);
+        if (season == SereneSeasonsCompat.Result.KILL) {
+            be.setPlant(null, 0);
+            return;
+        }
+        if (season == SereneSeasonsCompat.Result.SKIP || !hasSoil(level, pos, be.getPlant(), plant)) return;
+
+        int age = be.getAge();
+        if (!plant.isMature(age)) {
+            if (random.nextFloat() < plant.growthChance()) be.setAge(age + 1);
+            return;
+        }
+        plant.spread().ifPresent(spread -> {
+            if (random.nextFloat() < spread.chance()) trySpread(level, pos, be.getPlant(), spread);
+        });
+    }
+
+    private boolean hasSoil(ServerLevel level, BlockPos pos, ResourceLocation id, TrellisPlant plant) {
+        if (plant.soil().isEmpty() || !Config.GRAPE_REQUIRE_FARMLAND.get()) return true;
+        return level.getBlockState(findColumnBase(level, pos, id).below()).is(plant.soil().get());
+    }
+
+    private static BlockPos findColumnBase(Level level, BlockPos pos, ResourceLocation id) {
+        BlockPos current = pos;
+        while (true) {
+            BlockPos below = current.below();
+            if (!id.equals(getPlantId(level, below, level.getBlockState(below)))) return current;
+            current = below;
         }
     }
 
-    protected void trySpread(BlockState state, ServerLevel level, BlockPos pos) {
-        TrellisPlant plant = state.getValue(PLANT);
+    private void trySpread(ServerLevel level, BlockPos pos, ResourceLocation id, TrellisPlant.Spread spread) {
+        boolean canRise = spread.maxHeight().map(max -> pos.getY() - findColumnBase(level, pos, id).getY() < max).orElse(true);
+        BlockPos target = switch (spread.pattern()) {
+            case CREEPING -> creepingTarget(level, pos, canRise);
+            case CLIMBING -> climbingTarget(level, pos, canRise);
+        };
+        if (target != null) plantAt(level, target, id);
+    }
+
+    @Nullable
+    private BlockPos creepingTarget(ServerLevel level, BlockPos pos, boolean canRise) {
         List<BlockPos> candidates = new ArrayList<>();
-
         BlockPos above = pos.above();
-        if (isEmptyTrellis(level, above)) { candidates.add(above); candidates.add(above); }
-
-        for (Direction dir : new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST}) {
-            BlockPos side = pos.relative(dir);
-            if (isEmptyTrellis(level, side)) candidates.add(side);
+        if (canRise && canSpreadInto(level, above)) {
+            candidates.add(above);
+            candidates.add(above);
         }
-
+        for (Direction dir : HORIZONTALS) {
+            BlockPos side = pos.relative(dir);
+            if (canSpreadInto(level, side)) candidates.add(side);
+        }
         BlockPos below = pos.below();
-        if (isEmptyTrellis(level, below) && candidates.isEmpty()) candidates.add(below);
-
-        if (candidates.isEmpty()) return;
-        BlockPos target = candidates.get(level.random.nextInt(candidates.size()));
-        level.setBlock(target, level.getBlockState(target).setValue(PLANT, plant), Block.UPDATE_ALL);
+        if (candidates.isEmpty() && canSpreadInto(level, below)) candidates.add(below);
+        return candidates.isEmpty() ? null : candidates.get(level.random.nextInt(candidates.size()));
     }
 
-    protected boolean isEmptyTrellis(ServerLevel level, BlockPos pos) {
+    @Nullable
+    private BlockPos climbingTarget(ServerLevel level, BlockPos pos, boolean canRise) {
+        BlockPos above = pos.above();
+        if (canRise && canSpreadInto(level, above)) return above;
+        BlockPos side = pos.relative(HORIZONTALS[level.random.nextInt(HORIZONTALS.length)]);
+        return canSpreadInto(level, side) ? side : null;
+    }
+
+    private static boolean canSpreadInto(Level level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        return state.getBlock() instanceof TrellisBlock
-                && state.hasProperty(PLANT)
-                && state.getValue(PLANT) == TrellisPlant.NONE
-                && !state.getValue(GROWTH_BLOCKED);
+        return isEmpty(level, pos, state) && !state.getValue(GROWTH_BLOCKED);
+    }
+
+    private static void plantAt(Level level, BlockPos pos, ResourceLocation id) {
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof TrellisBlock trellis)) return;
+        trellis.migrate(level, pos, state); // TEMP: old trellis migration
+        if (level.getBlockEntity(pos) instanceof TrellisBlockEntity be) be.setPlant(id, 0);
     }
 
     @Override
     public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        TrellisPlant currentPlant = getPlant(state);
+        state = migrate(level, pos, state); // TEMP: old trellis migration
+        ResourceLocation plantId = getPlantId(level, pos, state);
+        TrellisPlant plant = TrellisPlant.get(level.registryAccess(), plantId);
 
-        if (stack.is(Items.SHEARS) && currentPlant == TrellisPlant.NONE) {
+        if (stack.is(Items.SHEARS) && plantId == null) {
             if (!level.isClientSide()) {
                 boolean nowBlocked = !state.getValue(GROWTH_BLOCKED);
                 level.setBlock(pos, state.setValue(GROWTH_BLOCKED, nowBlocked), Block.UPDATE_ALL);
@@ -237,18 +377,18 @@ public class TrellisBlock extends Block implements BonemealableBlock {
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
 
-        if (stack.is(Items.SHEARS) && !currentPlant.isFruiting() && currentPlant != TrellisPlant.NONE) {
+        if (stack.is(Items.SHEARS)) {
             if (!level.isClientSide()) {
-                ItemStack drop = switch (currentPlant) {
-                    case VINE -> new ItemStack(Items.VINE);
-                    case ROSE -> new ItemStack(Items.ROSE_BUSH);
-                    default -> ItemStack.EMPTY;
-                };
-                if (!drop.isEmpty()) popResource(level, pos, drop);
-                level.setBlock(pos, state.setValue(PLANT, TrellisPlant.NONE), Block.UPDATE_ALL);
+                if (plant != null) plant.shearDrop().ifPresent(drop -> popResource(level, pos, drop.copy()));
+                if (level.getBlockEntity(pos) instanceof TrellisBlockEntity be) be.setPlant(null, 0);
                 level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1f, 1f);
                 stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
             }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
+
+        if (plant != null && plant.canHarvest(getAge(level, pos, state))) {
+            if (!level.isClientSide()) harvestBlock(state, level, pos, player, ItemStack.EMPTY);
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
 
@@ -262,35 +402,48 @@ public class TrellisBlock extends Block implements BonemealableBlock {
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
 
-        if (stack.is(Items.VINE) && currentPlant == TrellisPlant.NONE && state.hasProperty(PLANT)) {
-            return applyPlant(stack, state, level, pos, player, TrellisPlant.VINE);
-        }
-        if (stack.is(Items.ROSE_BUSH) && currentPlant == TrellisPlant.NONE && state.hasProperty(PLANT)) {
-            return applyPlant(stack, state, level, pos, player, TrellisPlant.ROSE);
-        }
-
-        TrellisPlant plant = TrellisPlant.fruitingFrom(stack);
-        if (plant != null && currentPlant == TrellisPlant.NONE && grapeVariant != null) {
-            if (!level.isClientSide()) {
-                TrellisBlock targetBlock = (TrellisBlock) grapeVariant.get();
-                BlockState converted = targetBlock.applyPlantToState(copyStructure(state, targetBlock), plant);
-                level.setBlock(pos, converted, Block.UPDATE_ALL);
-                level.playSound(null, pos, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 1f, 1f);
-                if (!player.isCreative()) stack.shrink(1);
+        if (plantId == null) {
+            ResourceLocation planted = TrellisPlant.findByPlantingItem(level.registryAccess(), stack);
+            if (planted != null) {
+                if (!level.isClientSide()) {
+                    if (level.getBlockEntity(pos) instanceof TrellisBlockEntity be) be.setPlant(planted, 0);
+                    level.playSound(null, pos, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 1f, 1f);
+                    if (!player.isCreative()) stack.shrink(1);
+                }
+                return ItemInteractionResult.sidedSuccess(level.isClientSide());
             }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
 
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
-    protected ItemInteractionResult applyPlant(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, TrellisPlant plant) {
-        if (!level.isClientSide()) {
-            level.setBlock(pos, applyPlantToState(state, plant), Block.UPDATE_ALL);
-            level.playSound(null, pos, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 1f, 1f);
-            if (!player.isCreative()) stack.shrink(1);
+    @Override
+    public boolean isHarvestReady(BlockState state) {
+        return false;
+    }
+
+    @Override
+    public boolean isHarvestReady(BlockState state, Level level, BlockPos pos) {
+        TrellisPlant plant = getPlant(level, pos, state);
+        return plant != null && plant.canHarvest(getAge(level, pos, state));
+    }
+
+    @Override
+    public void harvestBlock(BlockState state, Level level, BlockPos pos, Player player, ItemStack tool) {
+        if (level.isClientSide()) return;
+        migrate(level, pos, state); // TEMP: old trellis migration
+        if (!(level.getBlockEntity(pos) instanceof TrellisBlockEntity be)) return;
+        TrellisPlant plant = TrellisPlant.get(level.registryAccess(), be.getPlant());
+        if (plant == null || plant.harvest().isEmpty() || !plant.canHarvest(be.getAge())) return;
+
+        TrellisPlant.Harvest harvest = plant.harvest().get();
+        popResource(level, pos, new ItemStack(harvest.item(), harvest.count().sample(level.random)));
+        for (TrellisPlant.BonusDrop bonus : harvest.bonus()) {
+            if (level.random.nextFloat() < bonus.chance()) popResource(level, pos, new ItemStack(bonus.item(), bonus.count().sample(level.random)));
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        be.setAge(Math.min(harvest.resetAge(), plant.maxAge()));
+        level.playSound(null, pos, harvest.sound().map(Holder::value).orElse(SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES),
+                SoundSource.BLOCKS, 1f, 0.8f + level.random.nextFloat() * 0.4f);
     }
 
     public static BlockState copyStructure(BlockState from, Block target) {
@@ -307,28 +460,24 @@ public class TrellisBlock extends Block implements BonemealableBlock {
                 .setValue(GROWTH_BLOCKED, from.getValue(GROWTH_BLOCKED));
     }
 
-    @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+    private static Item itemFor(BlockState state) {
         return switch (state.getValue(MATERIAL)) {
-            case STICK -> new ItemStack(HHModItems.TRELLIS.get());
-            case BAMBOO -> new ItemStack(HHModItems.BAMBOO_TRELLIS.get());
-            case STRIPPED_BAMBOO -> new ItemStack(HHModItems.STRIPPED_BAMBOO_TRELLIS.get());
-        };
-    }
-
-    @Override
-    public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-        Item item = switch (state.getValue(MATERIAL)) {
             case STICK -> HHModItems.TRELLIS.get();
             case BAMBOO -> HHModItems.BAMBOO_TRELLIS.get();
             case STRIPPED_BAMBOO -> HHModItems.STRIPPED_BAMBOO_TRELLIS.get();
         };
-        int count = (state.getValue(MIDDLE_EW)  ? 1 : 0) + (state.getValue(MIDDLE_NS) ? 1 : 0)
-                + (state.getValue(SIDE_NORTH) ? 1 : 0) + (state.getValue(SIDE_SOUTH) ? 1 : 0)
-                + (state.getValue(SIDE_EAST)  ? 1 : 0) + (state.getValue(SIDE_WEST)  ? 1 : 0)
-                + (state.getValue(HAS_FLAT)   ? 1 : 0) + (state.getValue(HAS_TOP)    ? 1 : 0);
+    }
+
+    @Override
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+        return new ItemStack(itemFor(state));
+    }
+
+    @Override
+    public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+        int count = Integer.bitCount(shapeMask(state));
         List<ItemStack> drops = new ArrayList<>();
-        for (int i = 0; i < count; i++) drops.add(new ItemStack(item));
+        for (int i = 0; i < count; i++) drops.add(new ItemStack(itemFor(state)));
         return drops;
     }
 
@@ -358,24 +507,34 @@ public class TrellisBlock extends Block implements BonemealableBlock {
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
-        return false;
+        TrellisPlant plant = getPlant(level, pos, state);
+        return plant != null && plant.bonemealable();
     }
 
     @Override
     public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
-        return false;
+        TrellisPlant plant = getPlant(level, pos, state);
+        return plant == null || SereneSeasonsCompat.check(level, pos, plant) == SereneSeasonsCompat.Result.GROW;
     }
 
     @Override
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
-
+        migrate(level, pos, state); // TEMP: old trellis migration
+        if (!(level.getBlockEntity(pos) instanceof TrellisBlockEntity be) || !be.hasPlant()) return;
+        TrellisPlant plant = TrellisPlant.get(level.registryAccess(), be.getPlant());
+        if (plant == null || !plant.bonemealable()) return;
+        if (!plant.isMature(be.getAge())) {
+            be.setAge(be.getAge() + 1);
+        } else {
+            plant.spread().ifPresent(spread -> trySpread(level, pos, be.getPlant(), spread));
+        }
     }
 
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.isShiftKeyDown()) return InteractionResult.PASS;
 
-        if (getPlant(state) != TrellisPlant.NONE) {
+        if (getPlantId(level, pos, state) != null) {
             if (level.isClientSide()) {
                 player.displayClientMessage(
                         Component.translatable("block.hearthandharvest.trellis.remove_plant_first"), true);
@@ -387,24 +546,15 @@ public class TrellisBlock extends Block implements BonemealableBlock {
         if (toRemove == null || !state.getValue(toRemove)) return InteractionResult.PASS;
 
         if (!level.isClientSide()) {
+            state = migrate(level, pos, state); // TEMP: old trellis migration
             BlockState newState = state.setValue(toRemove, false);
-            boolean anyLeft = newState.getValue(MIDDLE_EW)  || newState.getValue(MIDDLE_NS)
-                    || newState.getValue(SIDE_NORTH) || newState.getValue(SIDE_SOUTH)
-                    || newState.getValue(SIDE_EAST) || newState.getValue(SIDE_WEST)
-                    || newState.getValue(HAS_FLAT) || newState.getValue(HAS_TOP);
-
-            if (anyLeft) {
+            if (shapeMask(newState) != 0) {
                 level.setBlock(pos, newState, Block.UPDATE_ALL);
             } else {
                 level.removeBlock(pos, false);
             }
 
-            Item item = switch (state.getValue(MATERIAL)) {
-                case STICK -> HHModItems.TRELLIS.get();
-                case BAMBOO -> HHModItems.BAMBOO_TRELLIS.get();
-                case STRIPPED_BAMBOO -> HHModItems.STRIPPED_BAMBOO_TRELLIS.get();
-            };
-            ItemStack returned = new ItemStack(item);
+            ItemStack returned = new ItemStack(itemFor(state));
             if (!player.getInventory().add(returned)) popResource(level, pos, returned);
             level.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 0.8f, 1.2f);
         }

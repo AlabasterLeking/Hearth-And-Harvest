@@ -1,0 +1,26 @@
+{
+  "planting_item": {
+    "item": "hearthandharvest:hops"
+  },
+  "max_age": 4,
+  "growth_chance": 0.2,
+  "spread": {
+    "pattern": "climbing",
+    "chance": 0.142857,
+    "max_height": 5
+  },
+  "soil": "#c:villager_farmlands",
+  "harvest": {
+    "item": "hearthandharvest:hops",
+    "count": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 2,
+      "max_inclusive": 4
+    }
+  },
+  "shear_drop": {
+    "id": "hearthandharvest:hops"
+  },
+  "bonemealable": true,
+  "crow_edible": true
+}

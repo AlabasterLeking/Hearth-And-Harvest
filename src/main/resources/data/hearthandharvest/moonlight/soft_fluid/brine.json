@@ -1,0 +1,24 @@
+{
+  "still_texture": "hearthandharvest:block/fluid/brine_still",
+  "flowing_texture": "hearthandharvest:block/fluid/brine_flow",
+  "tint_method": "no_tint",
+  "translation_key": "fluid_type.hearthandharvest.brine",
+  "containers": [
+    {
+      "empty": "minecraft:glass_bottle",
+      "filled": [
+        "hearthandharvest:brine_bottle"
+      ],
+      "capacity": "BOTTLE"
+    },
+    {
+      "empty": "minecraft:bucket",
+      "filled": [
+        "hearthandharvest:brine_bucket"
+      ],
+      "capacity": "BUCKET",
+      "fill_sound": "minecraft:item.bucket.fill",
+      "empty_sound": "minecraft:item.bucket.empty"
+    }
+  ]
+}

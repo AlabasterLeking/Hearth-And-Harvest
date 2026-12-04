@@ -1,0 +1,22 @@
+{
+  "still_texture": "hearthandharvest:block/fluid/cherry_wine_still",
+  "flowing_texture": "hearthandharvest:block/fluid/cherry_wine_flow",
+  "tint_method": "no_tint",
+  "translation_key": "fluid_type.hearthandharvest.cherry_wine",
+  "containers": [
+    {
+      "empty": "minecraft:glass_bottle",
+      "filled": [
+        "hearthandharvest:cherry_wine"
+      ],
+      "capacity": 4
+    }
+  ],
+  "food": {
+    "item": "hearthandharvest:cherry_wine",
+    "divider": 1
+  },
+  "preserved_components_from_item": [
+    "hearthandharvest:vintage"
+  ]
+}

@@ -3,7 +3,7 @@
 	"credit": "Made with Blockbench",
 	"render_type": "minecraft:cutout",
 	"textures": {
-		"vine": "#vine",
+		"vine": "minecraft:block/vine",
 		"particle": "#vine"
 	},
 	"elements": [
@@ -65,4 +65,4 @@
 			"scale": [0.5, 0.5, 0.5]
 		}
 	}
-}
+}

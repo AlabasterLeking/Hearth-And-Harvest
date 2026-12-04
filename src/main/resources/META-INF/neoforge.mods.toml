@@ -15,6 +15,9 @@ enumExtensions="META-INF/enumextensions.json"
 [[mixins]]
 config = "hearthandharvest.mixins.json"
 
+[[mixins]]
+config = "hearthandharvest.moonlight.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"

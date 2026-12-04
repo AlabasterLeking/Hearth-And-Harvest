@@ -1,0 +1,20 @@
+{
+  "still_texture": "hearthandharvest:block/fluid/glow_berry_juice_still",
+  "flowing_texture": "hearthandharvest:block/fluid/glow_berry_juice_flow",
+  "tint_method": "no_tint",
+  "luminosity": 8,
+  "translation_key": "fluid_type.hearthandharvest.glow_berry_juice",
+  "containers": [
+    {
+      "empty": "minecraft:glass_bottle",
+      "filled": [
+        "hearthandharvest:glow_berry_juice"
+      ],
+      "capacity": "BOTTLE"
+    }
+  ],
+  "food": {
+    "item": "hearthandharvest:glow_berry_juice",
+    "divider": 1
+  }
+}

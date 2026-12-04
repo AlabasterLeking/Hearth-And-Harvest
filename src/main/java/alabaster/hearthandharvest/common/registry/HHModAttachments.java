@@ -19,6 +19,11 @@ public class HHModAttachments {
                     AttachmentType.builder(() -> 0).serialize(Codec.INT).build()
             );
 
+    public static final Supplier<AttachmentType<Integer>> MANURE_POOP_COOLDOWN =
+            ATTACHMENT_TYPES.register("manure_poop_cooldown", () ->
+                    AttachmentType.builder(() -> 0).serialize(Codec.INT).build()
+            );
+
     // Game time of the player's last manual poop. -300 default = no cooldown on first use.
     public static final Supplier<AttachmentType<Long>> PLAYER_LAST_POOP_TIME =
             ATTACHMENT_TYPES.register("player_last_poop_time", () ->

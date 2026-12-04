@@ -8,6 +8,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Clearable;
@@ -15,10 +17,13 @@ import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 public class CrateBlockEntity extends HHSyncedBlockEntity implements Clearable, Container {
 
@@ -119,11 +124,6 @@ public class CrateBlockEntity extends HHSyncedBlockEntity implements Clearable, 
         return items;
     }
 
-    public void loadItemsFromTag(CompoundTag tag, HolderLookup.Provider lookup) {
-        this.items.clear();
-        ContainerHelper.loadAllItems(tag, this.items, lookup);
-    }
-
     @Override
     public int getMaxStackSize() {
         return 1;
@@ -196,6 +196,29 @@ public class CrateBlockEntity extends HHSyncedBlockEntity implements Clearable, 
         if (level != null && !level.isClientSide) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
         }
+    }
+
+    @Override
+    protected void applyImplicitComponents(DataComponentInput input) {
+        super.applyImplicitComponents(input);
+        ItemContainerContents contents = input.get(DataComponents.CONTAINER);
+        if (contents == null) return;
+        NonNullList<ItemStack> half = NonNullList.withSize(SLOTS_PER_HALF, ItemStack.EMPTY);
+        contents.copyInto(half);
+        for (int i = 0; i < SLOTS_PER_HALF; i++) items.set(i, half.get(i));
+    }
+
+    @Override
+    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+        super.collectImplicitComponents(components);
+        List<ItemStack> half = items.subList(0, SLOTS_PER_HALF);
+        if (half.stream().anyMatch(stack -> !stack.isEmpty())) components.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(half));
+    }
+
+    @Override
+    public void removeComponentsFromTag(CompoundTag tag) {
+        super.removeComponentsFromTag(tag);
+        tag.remove("Items");
     }
 
     @Override

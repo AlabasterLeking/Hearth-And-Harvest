@@ -8,5 +8,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public interface IHarvestable {
     boolean isHarvestReady(BlockState state);
+
+    default boolean isHarvestReady(BlockState state, Level level, BlockPos pos) {
+        return isHarvestReady(state);
+    }
     void harvestBlock(BlockState state, Level level, BlockPos pos, Player player, ItemStack tool);
 }

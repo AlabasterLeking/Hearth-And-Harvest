@@ -37,7 +37,7 @@ public class FarmersHatEvents {
 
         BlockState state = event.getState();
         if ((state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state))
-                || (state.getBlock() instanceof IHarvestable h && h.isHarvestReady(state))) {
+                || (state.getBlock() instanceof IHarvestable h && h.isHarvestReady(state, level, event.getPos()))) {
             dropXp(level, event.getPos());
             damageHat(player);
         }
@@ -52,7 +52,7 @@ public class FarmersHatEvents {
         if (!player.getItemBySlot(EquipmentSlot.HEAD).is(HHModItems.FARMERS_HAT.get())) return;
 
         BlockState state = level.getBlockState(event.getPos());
-        boolean harvestable = (state.getBlock() instanceof IHarvestable h && h.isHarvestReady(state))
+        boolean harvestable = (state.getBlock() instanceof IHarvestable h && h.isHarvestReady(state, level, event.getPos()))
                 || (state.is(HHModTags.RIGHT_CLICK_HARVESTABLE)
                 && state.getBlock() instanceof CropBlock crop
                 && crop.isMaxAge(state));

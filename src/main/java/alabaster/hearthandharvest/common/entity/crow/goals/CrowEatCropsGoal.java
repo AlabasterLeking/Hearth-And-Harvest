@@ -2,6 +2,7 @@ package alabaster.hearthandharvest.common.entity.crow.goals;
 
 import alabaster.hearthandharvest.Config;
 import alabaster.hearthandharvest.common.block.CornStalkBlock;
+import alabaster.hearthandharvest.common.block.trellis.TrellisBlock;
 import alabaster.hearthandharvest.common.entity.crow.CrowEntity;
 import alabaster.hearthandharvest.common.tag.HHModTags;
 import net.minecraft.core.BlockPos;
@@ -58,7 +59,7 @@ public class CrowEatCropsGoal extends Goal {
             return false;
         }
 
-        return state.is(HHModTags.CROW_EDIBLE_CROPS) && targetCropPos.closerToCenterThan(crow.position(), SCAN_RADIUS + 2);
+        return (state.is(HHModTags.CROW_EDIBLE_CROPS) || state.getBlock() instanceof TrellisBlock) && targetCropPos.closerToCenterThan(crow.position(), SCAN_RADIUS + 2);
     }
 
     @Override
@@ -92,7 +93,12 @@ public class CrowEatCropsGoal extends Goal {
             // After full peck duration, reset crop growth
             if (peckTime == 20 && crow.level() instanceof ServerLevel serverLevel) {
                 BlockState state = crow.level().getBlockState(targetCropPos);
-                if (state.is(HHModTags.CROW_EDIBLE_CROPS)) {
+                if (state.getBlock() instanceof TrellisBlock) {
+                    if (TrellisBlock.isCrowFood(serverLevel, targetCropPos, state)) {
+                        serverLevel.levelEvent(2001, targetCropPos, Block.getId(state));
+                        TrellisBlock.eatenByCrow(serverLevel, targetCropPos, state);
+                    }
+                } else if (state.is(HHModTags.CROW_EDIBLE_CROPS)) {
                     Property<?> ageProp = null;
                     for (Property<?> prop : state.getProperties()) {
                         if (prop.getName().equalsIgnoreCase("age") && prop instanceof IntegerProperty) {
@@ -141,6 +147,11 @@ public class CrowEatCropsGoal extends Goal {
 
                     // Skip if crop is marked crow-proof
                     if (state.hasProperty(CornStalkBlock.CROW_PROOF) && state.getValue(CornStalkBlock.CROW_PROOF)) {
+                        continue;
+                    }
+
+                    if (state.getBlock() instanceof TrellisBlock) {
+                        if (TrellisBlock.isCrowFood(crow.level(), mutable, state)) return mutable.immutable();
                         continue;
                     }
 

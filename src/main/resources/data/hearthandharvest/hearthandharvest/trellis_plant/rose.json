@@ -1,0 +1,12 @@
+{
+  "planting_item": {
+    "item": "minecraft:rose_bush"
+  },
+  "spread": {
+    "pattern": "creeping",
+    "chance": 0.2
+  },
+  "shear_drop": {
+    "id": "minecraft:rose_bush"
+  }
+}

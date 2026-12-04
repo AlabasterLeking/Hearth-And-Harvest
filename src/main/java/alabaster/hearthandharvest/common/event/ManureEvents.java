@@ -1,7 +1,7 @@
 package alabaster.hearthandharvest.common.event;
 
 import alabaster.hearthandharvest.Config;
-import alabaster.hearthandharvest.common.entity.ManureDropHelper;
+import alabaster.hearthandharvest.common.entity.manure.ManureDropHelper;
 import alabaster.hearthandharvest.common.registry.HHModAttachments;
 import alabaster.hearthandharvest.common.registry.HHModParticleTypes;
 import alabaster.hearthandharvest.common.tag.HHModTags;
@@ -41,6 +41,9 @@ public class ManureEvents {
         if (!(self instanceof Animal) && !self.getType().is(HHModTags.CAN_POOP)) return;
         if (!ManureDropHelper.canPoop(self)) return;
 
+        int cooldown = self.getData(HHModAttachments.MANURE_POOP_COOLDOWN.get());
+        if (cooldown > 0) self.setData(HHModAttachments.MANURE_POOP_COOLDOWN.get(), cooldown - 1);
+
         if (Config.MANURE_FED_POOP_ENABLED.get()) {
             int timer = self.getData(HHModAttachments.MANURE_POOP_TIMER.get());
             if (timer > 0) {
@@ -51,6 +54,8 @@ public class ManureEvents {
 
         if (Config.MANURE_RANDOM_POOP_ENABLED.get()
                 && self.tickCount % 20 == 0
+                && cooldown == 0
+                && self.getData(HHModAttachments.MANURE_POOP_TIMER.get()) == 0
                 && self.getRandom().nextInt(Config.MANURE_RANDOM_POOP_CHANCE.get()) == 0) {
             ManureDropHelper.dropPoop(self);
         }

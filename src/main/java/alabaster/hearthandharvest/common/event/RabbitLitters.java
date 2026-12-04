@@ -18,7 +18,9 @@ public class RabbitLitters {
         if (Config.DISABLE_RABBIT_LITTERS.get()) return;
         Level world = event.getParentA().level();
         RandomSource random = event.getParentA().getRandom();
-        int extraCount = 1 + random.nextInt(3);
+        int roll = random.nextInt(20);
+        int extraCount = roll < 8 ? 0 : roll < 15 ? 1 : roll < 19 ? 2 : 3;
+        if (extraCount == 0) return;
         if (extraCount == 3) HHSimpleTrigger.trigger(HHModTriggers.BIG_RABBIT_LITTER.get(), event.getCausedByPlayer());
 
         for (int i = 0; i < extraCount; i++) {

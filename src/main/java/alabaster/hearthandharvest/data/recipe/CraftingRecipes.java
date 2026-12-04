@@ -9,9 +9,11 @@ import net.minecraft.advancements.AdvancementHolder;
 import java.util.Map;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.ItemStack;
+import alabaster.hearthandharvest.common.item.FertilizerBagItem;
 import alabaster.hearthandharvest.common.item.VintageHelper;
 import alabaster.hearthandharvest.common.crafting.VintageIngredient;
 import alabaster.hearthandharvest.HearthAndHarvest;
+import alabaster.hearthandharvest.common.registry.HHModDataComponents;
 import alabaster.hearthandharvest.common.registry.HHModBlocks;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import alabaster.hearthandharvest.common.tag.HHCommonTags;
@@ -151,6 +153,14 @@ public class CraftingRecipes
                 .define('i', Tags.Items.INGOTS_IRON)
                 .define('B', Items.BRICK)
                 .unlockedBy("has_brick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.BRICK))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, HHModBlocks.PREP_TABLE.get())
+                .pattern("sss")
+                .pattern("BCB")
+                .define('s', Items.SMOOTH_STONE_SLAB)
+                .define('B', Items.BRICK)
+                .define('C', Items.CRAFTING_TABLE)
+                .unlockedBy("has_crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(Items.CRAFTING_TABLE))
                 .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, HHModBlocks.DRAWER.get())
                 .pattern("iii")
@@ -671,7 +681,10 @@ public class CraftingRecipes
     }
 
     private static void recipesTools(RecipeOutput output) {
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, HHModItems.FERTILIZER_BAG.get(), 1)
+        ItemStack fertilizerBag = new ItemStack(HHModItems.FERTILIZER_BAG.get());
+        fertilizerBag.set(HHModDataComponents.FERTILIZER_CHARGES, FertilizerBagItem.STARTING_CHARGES);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, fertilizerBag)
+                .requires(ModItems.CANVAS.get())
                 .requires(Items.BONE_MEAL)
                 .requires(HHModItems.MANURE.get())
                 .requires(Ingredient.of(ModItems.TREE_BARK.get(), HHModItems.CORN_HUSK.get(), ModItems.STRAW.get()))
@@ -1339,4 +1352,4 @@ public class CraftingRecipes
     private static String has(ItemLike item) {
         return "has_" + BuiltInRegistries.ITEM.getKey(item.asItem()).getPath();
     }
-}
+}

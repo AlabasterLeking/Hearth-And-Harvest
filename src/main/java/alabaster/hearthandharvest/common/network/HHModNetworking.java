@@ -5,7 +5,7 @@ import alabaster.hearthandharvest.common.registry.HHModTriggers;
 import alabaster.hearthandharvest.Config;
 import alabaster.hearthandharvest.client.event.ClientEventHandler;
 import alabaster.hearthandharvest.common.registry.HHModAttachments;
-import alabaster.hearthandharvest.common.registry.HHModItems;
+import alabaster.hearthandharvest.common.entity.manure.ManureDropHelper;
 import alabaster.hearthandharvest.common.registry.HHModSounds;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -37,7 +37,7 @@ public class HHModNetworking {
                     if (food.getFoodLevel() < 1) return;
                     food.setFoodLevel(food.getFoodLevel() - 1);
                     player.setData(HHModAttachments.PLAYER_LAST_POOP_TIME.get(), now);
-                    player.spawnAtLocation(HHModItems.MANURE.get());
+                    ManureDropHelper.spawnManure(player);
                     player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
                             HHModSounds.FART.get(), SoundSource.PLAYERS,
                             0.7f, 0.8f + player.getRandom().nextFloat() * 0.4f);

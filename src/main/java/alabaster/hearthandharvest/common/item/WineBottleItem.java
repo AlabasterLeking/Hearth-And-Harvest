@@ -71,7 +71,7 @@ public class WineBottleItem extends Item implements AgeableItem {
         return glasses > 1 && getGlasses(stack) < glasses;
     }
 
-    private ItemStack withGlasses(ItemStack stack, int remaining) {
+    public ItemStack withGlasses(ItemStack stack, int remaining) {
         if (remaining >= glasses) {
             stack.remove(HHModDataComponents.SERVINGS.get());
         } else {

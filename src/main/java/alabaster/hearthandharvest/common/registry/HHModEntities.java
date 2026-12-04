@@ -1,6 +1,7 @@
 package alabaster.hearthandharvest.common.registry;
 
 import alabaster.hearthandharvest.HearthAndHarvest;
+import alabaster.hearthandharvest.common.entity.manure.ManurePile;
 import alabaster.hearthandharvest.common.entity.manure.ManureProjectile;
 import alabaster.hearthandharvest.common.entity.cleaver.ThrownCleaver;
 import alabaster.hearthandharvest.common.entity.horseshoe.ThrownHorseshoe;
@@ -29,6 +30,15 @@ public class HHModEntities {
                             .clientTrackingRange(4)
                             .updateInterval(10)
                             .build("manure_projectile")
+            );
+
+    public static final Supplier<EntityType<ManurePile>> MANURE_PILE =
+            ENTITY_TYPES.register("manure_pile", () ->
+                    EntityType.Builder.<ManurePile>of(ManurePile::new, MobCategory.MISC)
+                            .sized(0.5f, 0.25f)
+                            .clientTrackingRange(6)
+                            .updateInterval(10)
+                            .build("manure_pile")
             );
 
     public static final Supplier<EntityType<ThrownPitchfork>> THROWN_PITCHFORK =

@@ -1,0 +1,16 @@
+{
+  "planting_item": {
+    "item": "minecraft:wither_rose"
+  },
+  "spread": {
+    "pattern": "creeping",
+    "chance": 0.1
+  },
+  "shear_drop": {
+    "id": "minecraft:wither_rose"
+  },
+  "contact_effect": {
+    "effect": "minecraft:wither",
+    "duration": 40
+  }
+}

@@ -2,22 +2,19 @@ package alabaster.hearthandharvest.common.block;
 
 import alabaster.hearthandharvest.common.block.entity.CrateBlockEntity;
 import alabaster.hearthandharvest.common.block.entity.container.CrateSlotHelper;
-import alabaster.hearthandharvest.common.registry.HHModBlockEntities;
 import alabaster.hearthandharvest.common.tag.HHModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
-import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -204,7 +201,7 @@ public class CrateBlock extends Block implements EntityBlock {
                 SlabType type = state.getValue(TYPE);
 
                 if (type != SlabType.DOUBLE) {
-                    ItemStack drop = buildHalfDrop(crate, 0, level.registryAccess());
+                    ItemStack drop = buildHalfDrop(crate, 0);
                     level.removeBlock(pos, false);
                     level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 0.8f, 0.8f);
                     if (!player.addItem(drop)) popResource(level, pos, drop);
@@ -223,7 +220,7 @@ public class CrateBlock extends Block implements EntityBlock {
                     int remainOffset     = topHalf ? 0 : CrateBlockEntity.SLOTS_PER_HALF;
                     SlabType remaining   = topHalf ? SlabType.BOTTOM : SlabType.TOP;
 
-                    ItemStack drop = buildHalfDrop(crate, pickupOffset, level.registryAccess());
+                    ItemStack drop = buildHalfDrop(crate, pickupOffset);
 
                     NonNullList<ItemStack> items = crate.getItems();
                     for (int i = 0; i < CrateBlockEntity.SLOTS_PER_HALF; i++) {
@@ -310,10 +307,10 @@ public class CrateBlock extends Block implements EntityBlock {
 
         if (blockEntity instanceof CrateBlockEntity crate) {
             if (state.getValue(TYPE) == SlabType.DOUBLE) {
-                popResource(level, pos, buildHalfDrop(crate, 0, level.registryAccess()));
-                popResource(level, pos, buildHalfDrop(crate, CrateBlockEntity.SLOTS_PER_HALF, level.registryAccess()));
+                popResource(level, pos, buildHalfDrop(crate, 0));
+                popResource(level, pos, buildHalfDrop(crate, CrateBlockEntity.SLOTS_PER_HALF));
             } else {
-                popResource(level, pos, buildHalfDrop(crate, 0, level.registryAccess()));
+                popResource(level, pos, buildHalfDrop(crate, 0));
             }
         } else {
             popResource(level, pos, new ItemStack(this));
@@ -327,22 +324,21 @@ public class CrateBlock extends Block implements EntityBlock {
                 .create(LootContextParamSets.BLOCK);
 
         BlockEntity be = lootParams.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
-        HolderLookup.Provider lookup = lootParams.getLevel().registryAccess();
 
         if (be instanceof CrateBlockEntity crate) {
             if (state.getValue(TYPE) == SlabType.DOUBLE) {
                 return List.of(
-                        buildHalfDrop(crate, 0, lookup),
-                        buildHalfDrop(crate, CrateBlockEntity.SLOTS_PER_HALF, lookup)
+                        buildHalfDrop(crate, 0),
+                        buildHalfDrop(crate, CrateBlockEntity.SLOTS_PER_HALF)
                 );
             }
-            return List.of(buildHalfDrop(crate, 0, lookup));
+            return List.of(buildHalfDrop(crate, 0));
         }
 
         return List.of(new ItemStack(this));
     }
 
-    private ItemStack buildHalfDrop(CrateBlockEntity crate, int slotOffset, HolderLookup.Provider lookup) {
+    private ItemStack buildHalfDrop(CrateBlockEntity crate, int slotOffset) {
         ItemStack drop = new ItemStack(this);
 
         NonNullList<ItemStack> halfItems =
@@ -354,11 +350,7 @@ public class CrateBlock extends Block implements EntityBlock {
             if (!s.isEmpty()) anyFilled = true;
         }
 
-        if (anyFilled) {
-            CompoundTag tag = new CompoundTag();
-            ContainerHelper.saveAllItems(tag, halfItems, lookup);
-            BlockItem.setBlockEntityData(drop, HHModBlockEntities.CRATE.get(), tag);
-        }
+        if (anyFilled) drop.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(halfItems));
 
         return drop;
     }

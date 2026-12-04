@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "alabaster.hearthandharvest.integration.moonlight.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SoftFluidStackMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

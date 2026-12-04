@@ -104,7 +104,7 @@ public class HHModItems {
     public static final Supplier<Item> SEED_POUCH = registerWithTab("seed_pouch",
             () -> new SeedPouchItem(basicItem().stacksTo(1)));
     public static final Supplier<Item> FERTILIZER_BAG = registerWithTab("fertilizer_bag",
-            () -> new FertilizerBagItem(basicItem().stacksTo(1).durability(8)));
+            () -> new FertilizerBagItem(basicItem().stacksTo(1).component(HHModDataComponents.FERTILIZER_CHARGES, FertilizerBagItem.MAX_CHARGES)));
     public static final Supplier<Item> FARMERS_HAT = registerWithTab("farmers_hat",
             () -> new FarmersHatItem(basicItem().stacksTo(1)));
     public static final Supplier<Item> HORSESHOE = registerWithTab("horseshoe",
@@ -493,6 +493,8 @@ public class HHModItems {
     // Furniture
     public static final Supplier<Item> COUNTER = registerWithBlockTab("counter",
             () -> new BlockItem(HHModBlocks.COUNTER.get(), basicItem()));
+    public static final Supplier<Item> PREP_TABLE = registerWithBlockTab("prep_table",
+            () -> new BlockItem(HHModBlocks.PREP_TABLE.get(), basicItem()));
     public static final Supplier<Item> DRAWER = registerWithBlockTab("drawer",
             () -> new BlockItem(HHModBlocks.DRAWER.get(), basicItem()));
     public static final Supplier<Item> BASIN = registerWithBlockTab("basin",
@@ -500,23 +502,23 @@ public class HHModItems {
 
     // Half-Cabinets
     public static final Supplier<Item> OAK_HALF_CABINET = registerWithBlockTab("oak_half_cabinet",
-            () -> new FuelBlockItem(HHModBlocks.OAK_HALF_CABINET.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.OAK_HALF_CABINET.get(), basicItem()));
     public static final Supplier<Item> SPRUCE_HALF_CABINET = registerWithBlockTab("spruce_half_cabinet",
-            () -> new FuelBlockItem(HHModBlocks.SPRUCE_HALF_CABINET.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.SPRUCE_HALF_CABINET.get(), basicItem()));
     public static final Supplier<Item> BIRCH_HALF_CABINET = registerWithBlockTab("birch_half_cabinet",
-            () -> new FuelBlockItem(HHModBlocks.BIRCH_HALF_CABINET.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.BIRCH_HALF_CABINET.get(), basicItem()));
     public static final Supplier<Item> JUNGLE_HALF_CABINET = registerWithBlockTab("jungle_half_cabinet",
-            () -> new FuelBlockItem(HHModBlocks.JUNGLE_HALF_CABINET.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.JUNGLE_HALF_CABINET.get(), basicItem()));
     public static final Supplier<Item> ACACIA_HALF_CABINET = registerWithBlockTab("acacia_half_cabinet",
-            () -> new FuelBlockItem(HHModBlocks.ACACIA_HALF_CABINET.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.ACACIA_HALF_CABINET.get(), basicItem()));
     public static final Supplier<Item> DARK_OAK_HALF_CABINET = registerWithBlockTab("dark_oak_half_cabinet",
-            () -> new FuelBlockItem(HHModBlocks.DARK_OAK_HALF_CABINET.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.DARK_OAK_HALF_CABINET.get(), basicItem()));
     public static final Supplier<Item> MANGROVE_HALF_CABINET = registerWithBlockTab("mangrove_half_cabinet",
-            () -> new FuelBlockItem(HHModBlocks.MANGROVE_HALF_CABINET.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.MANGROVE_HALF_CABINET.get(), basicItem()));
     public static final Supplier<Item> CHERRY_HALF_CABINET = registerWithBlockTab("cherry_half_cabinet",
-            () -> new FuelBlockItem(HHModBlocks.CHERRY_HALF_CABINET.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.CHERRY_HALF_CABINET.get(), basicItem()));
     public static final Supplier<Item> BAMBOO_HALF_CABINET = registerWithBlockTab("bamboo_half_cabinet",
-            () -> new FuelBlockItem(HHModBlocks.BAMBOO_HALF_CABINET.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.BAMBOO_HALF_CABINET.get(), basicItem()));
     public static final Supplier<Item> CRIMSON_HALF_CABINET = registerWithBlockTab("crimson_half_cabinet",
             () -> new BlockItem(HHModBlocks.CRIMSON_HALF_CABINET.get(), basicItem()));
     public static final Supplier<Item> WARPED_HALF_CABINET = registerWithBlockTab("warped_half_cabinet",
@@ -524,28 +526,28 @@ public class HHModItems {
     // Crabbers Delight Compat
     public static final Supplier<Item> PALM_HALF_CABINET = ModList.get().isLoaded("crabbersdelight")
             ? registerWithBlockTab("palm_half_cabinet",
-            () -> new FuelBlockItem(HHModBlocks.PALM_HALF_CABINET.get(), basicItem(), 300))
+            () -> new BlockItem(HHModBlocks.PALM_HALF_CABINET.get(), basicItem()))
             : null;
 
     // Bottle Racks
     public static final Supplier<Item> OAK_BOTTLE_RACK = registerWithBlockTab("oak_bottle_rack",
-            () -> new FuelBlockItem(HHModBlocks.OAK_BOTTLE_RACK.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.OAK_BOTTLE_RACK.get(), basicItem()));
     public static final Supplier<Item> SPRUCE_BOTTLE_RACK = registerWithBlockTab("spruce_bottle_rack",
-            () -> new FuelBlockItem(HHModBlocks.SPRUCE_BOTTLE_RACK.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.SPRUCE_BOTTLE_RACK.get(), basicItem()));
     public static final Supplier<Item> BIRCH_BOTTLE_RACK = registerWithBlockTab("birch_bottle_rack",
-            () -> new FuelBlockItem(HHModBlocks.BIRCH_BOTTLE_RACK.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.BIRCH_BOTTLE_RACK.get(), basicItem()));
     public static final Supplier<Item> JUNGLE_BOTTLE_RACK = registerWithBlockTab("jungle_bottle_rack",
-            () -> new FuelBlockItem(HHModBlocks.JUNGLE_BOTTLE_RACK.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.JUNGLE_BOTTLE_RACK.get(), basicItem()));
     public static final Supplier<Item> ACACIA_BOTTLE_RACK = registerWithBlockTab("acacia_bottle_rack",
-            () -> new FuelBlockItem(HHModBlocks.ACACIA_BOTTLE_RACK.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.ACACIA_BOTTLE_RACK.get(), basicItem()));
     public static final Supplier<Item> DARK_OAK_BOTTLE_RACK = registerWithBlockTab("dark_oak_bottle_rack",
-            () -> new FuelBlockItem(HHModBlocks.DARK_OAK_BOTTLE_RACK.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.DARK_OAK_BOTTLE_RACK.get(), basicItem()));
     public static final Supplier<Item> MANGROVE_BOTTLE_RACK = registerWithBlockTab("mangrove_bottle_rack",
-            () -> new FuelBlockItem(HHModBlocks.MANGROVE_BOTTLE_RACK.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.MANGROVE_BOTTLE_RACK.get(), basicItem()));
     public static final Supplier<Item> CHERRY_BOTTLE_RACK = registerWithBlockTab("cherry_bottle_rack",
-            () -> new FuelBlockItem(HHModBlocks.CHERRY_BOTTLE_RACK.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.CHERRY_BOTTLE_RACK.get(), basicItem()));
     public static final Supplier<Item> BAMBOO_BOTTLE_RACK = registerWithBlockTab("bamboo_bottle_rack",
-            () -> new FuelBlockItem(HHModBlocks.BAMBOO_BOTTLE_RACK.get(), basicItem(), 300));
+            () -> new BlockItem(HHModBlocks.BAMBOO_BOTTLE_RACK.get(), basicItem()));
     public static final Supplier<Item> CRIMSON_BOTTLE_RACK = registerWithBlockTab("crimson_bottle_rack",
             () -> new BlockItem(HHModBlocks.CRIMSON_BOTTLE_RACK.get(), basicItem()));
     public static final Supplier<Item> WARPED_BOTTLE_RACK = registerWithBlockTab("warped_bottle_rack",
@@ -553,7 +555,7 @@ public class HHModItems {
     // Crabbers Delight Compat
     public static final Supplier<Item> PALM_BOTTLE_RACK = ModList.get().isLoaded("crabbersdelight")
             ? registerWithBlockTab("palm_bottle_rack",
-            () -> new FuelBlockItem(HHModBlocks.PALM_BOTTLE_RACK.get(), basicItem(), 300))
+            () -> new BlockItem(HHModBlocks.PALM_BOTTLE_RACK.get(), basicItem()))
             : null;
 
     // Farm Decor
@@ -572,7 +574,7 @@ public class HHModItems {
     public static final Supplier<Item> STRIPPED_BAMBOO_TRELLIS = registerWithBlockTab("stripped_bamboo_trellis",
             () -> new TrellisBlockItem(HHModBlocks.TRELLIS.get(), TrellisMaterial.STRIPPED_BAMBOO, basicItem()));
     public static final Supplier<Item> MULCH = registerWithBlockTab("mulch",
-            () -> new FuelBlockItem(HHModBlocks.MULCH.get(), basicItem(), 1000));
+            () -> new BlockItem(HHModBlocks.MULCH.get(), basicItem()));
 
     // Crates
     public static final Supplier<Item> CRATE = registerWithBlockTab("crate",
@@ -644,13 +646,13 @@ public class HHModItems {
     public static final Supplier<Item> ROPE_COIL = registerWithBlockTab("rope_coil",
             () -> new BlockItem(HHModBlocks.ROPE_COIL.get(), basicItem()));
     public static final Supplier<Item> CORN_HUSK_BUNDLE = registerWithBlockTab("corn_husk_bundle",
-            () -> new FuelBlockItem(HHModBlocks.CORN_HUSK_BUNDLE.get(), basicItem(), 4000 ));
+            () -> new BlockItem(HHModBlocks.CORN_HUSK_BUNDLE.get(), basicItem()));
     public static final Supplier<Item> SUGAR_CANE_BUNDLE = registerWithBlockTab("sugar_cane_bundle",
             () -> new BlockItem(HHModBlocks.SUGAR_CANE_BUNDLE.get(), basicItem()));
     public static final Supplier<Item> STICK_BRUSH = registerWithBlockTab("stick_brush",
-            () -> new FuelBlockItem(HHModBlocks.STICK_BRUSH.get(), basicItem(), 1000));
+            () -> new BlockItem(HHModBlocks.STICK_BRUSH.get(), basicItem()));
     public static final Supplier<Item> CHARCOAL_BLOCK = registerWithBlockTab("charcoal_block",
-            () -> new FuelBlockItem(HHModBlocks.CHARCOAL_BLOCK.get(), basicItem(), 16000));
+            () -> new BlockItem(HHModBlocks.CHARCOAL_BLOCK.get(), basicItem()));
 
     // Salt
     public static final Supplier<Item> SALT_BLOCK = registerWithBlockTab("salt_block",
@@ -682,7 +684,7 @@ public class HHModItems {
 
     // Manure
     public static final Supplier<Item> MANURE_BLOCK = registerWithBlockTab("manure_block",
-            () -> new FuelBlockItem(HHModBlocks.MANURE_BLOCK.get(), basicItem(), 1000));
+            () -> new BlockItem(HHModBlocks.MANURE_BLOCK.get(), basicItem()));
     public static final Supplier<Item> MANURE_BRICK_BLOCK = registerWithBlockTab("manure_bricks",
             () -> new BlockItem(HHModBlocks.MANURE_BRICKS_BLOCK.get(), basicItem()));
     public static final Supplier<Item> MANURE_BRICK_STAIRS = registerWithBlockTab("manure_brick_stairs",
@@ -699,4 +701,4 @@ public class HHModItems {
             () -> new BlockItem(HHModBlocks.POLISHED_MANURE_SLAB.get(), basicItem()));
     public static final Supplier<Item> POLISHED_MANURE_WALL = registerWithBlockTab("polished_manure_wall",
             () -> new BlockItem(HHModBlocks.POLISHED_MANURE_WALL.get(), basicItem()));
-}
+}

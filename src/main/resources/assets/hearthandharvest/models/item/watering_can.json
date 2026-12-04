@@ -5,7 +5,7 @@
   },
   "loader": "neoforge:separate_transforms",
   "base": {
-    "parent": "hearthandharvest:item/2d_watering_can"
+    "parent": "hearthandharvest:item/3d_watering_can"
   },
   "perspectives": {
     "gui": {
@@ -17,5 +17,13 @@
     "fixed": {
       "parent": "hearthandharvest:item/2d_watering_can"
     }
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "hearthandharvest:pouring": 1
+      },
+      "model": "hearthandharvest:item/watering_can_pouring"
+    }
+  ]
 }

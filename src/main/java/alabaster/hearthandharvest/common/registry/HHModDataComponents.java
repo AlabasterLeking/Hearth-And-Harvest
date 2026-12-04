@@ -52,6 +52,12 @@ public class HHModDataComponents {
                             .networkSynchronized(ByteBufCodecs.BOOL)
             );
 
+    public static final Supplier<DataComponentType<Integer>> FERTILIZER_CHARGES =
+            DATA_COMPONENTS.registerComponentType("fertilizer_charges", builder ->
+                    builder.persistent(Codec.INT)
+                            .networkSynchronized(ByteBufCodecs.VAR_INT)
+            );
+
     public static final Supplier<DataComponentType<Item>> FERTILIZER_ITEM =
             DATA_COMPONENTS.registerComponentType("fertilizer_item", builder ->
                     builder.persistent(BuiltInRegistries.ITEM.byNameCodec())

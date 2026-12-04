@@ -1,9 +1,9 @@
 {
   "values": [
-    "hearthandharvest:salt_lamp",
     "hearthandharvest:jug",
     "hearthandharvest:sap_cauldron",
     "hearthandharvest:counter",
+    "hearthandharvest:prep_table",
     "hearthandharvest:drawer",
     "hearthandharvest:basin",
     "hearthandharvest:trough",
@@ -20,6 +20,7 @@
     "hearthandharvest:salt_wall",
     "hearthandharvest:polished_salt_wall",
     "hearthandharvest:salt_drip",
+    "hearthandharvest:salt_lamp",
     "hearthandharvest:manure_bricks",
     "hearthandharvest:polished_manure",
     "hearthandharvest:manure_brick_stairs",

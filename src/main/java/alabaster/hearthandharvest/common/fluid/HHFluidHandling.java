@@ -3,6 +3,7 @@ package alabaster.hearthandharvest.common.fluid;
 import net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.core.registries.BuiltInRegistries;
+import alabaster.hearthandharvest.common.item.WineBottleItem;
 import alabaster.hearthandharvest.common.registry.HHDataMaps;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;
@@ -80,7 +81,7 @@ public final class HHFluidHandling {
         }
 
         Fluid bottled = HHDataMaps.getFluidForBottle(input.getItem());
-        if (bottled != null) {
+        if (bottled != null && !(input.getItem() instanceof WineBottleItem)) {
             int volume = HHDataMaps.getBottleVolume(input);
             FluidStack contents = new FluidStack(bottled, volume);
             if (tank.fill(contents, IFluidHandler.FluidAction.SIMULATE) == volume) {
@@ -115,10 +116,12 @@ public final class HHFluidHandling {
                 return Pair.of(MB_BOTTLE, waterBottle());
             }
             Item bottle = HHDataMaps.getBottleForFluid(tankFluid.getFluid());
-            if (bottle != null && tankFluid.getAmount() >= HHDataMaps.getBottleVolume(bottle)) {
-                return Pair.of(HHDataMaps.getBottleVolume(bottle), new ItemStack(bottle));
+            if (!(bottle instanceof WineBottleItem)) {
+                if (bottle != null && tankFluid.getAmount() >= HHDataMaps.getBottleVolume(bottle)) {
+                    return Pair.of(HHDataMaps.getBottleVolume(bottle), new ItemStack(bottle));
+                }
+                return NO_FILLING;
             }
-            return NO_FILLING;
         }
 
         IFluidHandlerItem handler = input.copyWithCount(1).getCapability(Capabilities.FluidHandler.ITEM);

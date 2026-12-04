@@ -1,0 +1,8 @@
+{
+  "stages": [
+    "hearthandharvest:block/tomato_vine",
+    "hearthandharvest:block/tomato_vine_stage0",
+    "hearthandharvest:block/tomato_vine_stage1",
+    "hearthandharvest:block/tomato_vine_stage2"
+  ]
+}

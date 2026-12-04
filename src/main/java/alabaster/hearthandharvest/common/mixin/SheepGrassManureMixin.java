@@ -1,6 +1,6 @@
 package alabaster.hearthandharvest.common.mixin;
 
-import alabaster.hearthandharvest.common.entity.ManureDropHelper;
+import alabaster.hearthandharvest.common.entity.manure.ManureDropHelper;
 import net.minecraft.world.entity.animal.Sheep;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,6 +13,6 @@ public abstract class SheepGrassManureMixin {
     private void onAteGrass(CallbackInfo ci) {
         Sheep self = (Sheep)(Object)this;
         if (self.level().isClientSide) return;
-        ManureDropHelper.schedulePoop(self);
+        ManureDropHelper.onGrazed(self);
     }
 }

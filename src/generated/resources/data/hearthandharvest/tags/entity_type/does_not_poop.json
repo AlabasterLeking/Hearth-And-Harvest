@@ -1,6 +1,14 @@
 {
   "values": [
     "minecraft:chicken",
-    "hearthandharvest:crow"
+    "hearthandharvest:crow",
+    "minecraft:bee",
+    "minecraft:parrot",
+    "minecraft:axolotl",
+    "minecraft:frog",
+    "minecraft:turtle",
+    "minecraft:strider",
+    "minecraft:cat",
+    "minecraft:ocelot"
   ]
 }

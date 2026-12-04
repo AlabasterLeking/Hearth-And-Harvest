@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "atmospheric"
+    }
+  ],
+  "planting_item": {
+    "item": "atmospheric:passion_vine"
+  },
+  "max_age": 4,
+  "growth_chance": 0.2,
+  "spread": {
+    "pattern": "climbing",
+    "chance": 0.142857,
+    "max_height": 5
+  },
+  "harvest": {
+    "item": "atmospheric:passion_fruit",
+    "count": {
+      "type": "minecraft:uniform",
+      "min_inclusive": 1,
+      "max_inclusive": 3
+    },
+    "reset_age": 1,
+    "sound": "atmospheric:block.passion_vine.pick_fruit"
+  },
+  "shear_drop": {
+    "id": "atmospheric:passion_vine"
+  },
+  "bonemealable": true,
+  "crow_edible": true
+}

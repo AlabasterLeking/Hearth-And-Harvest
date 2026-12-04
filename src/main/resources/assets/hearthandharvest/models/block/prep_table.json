@@ -1,0 +1,9 @@
+{
+	"parent": "block/cube_bottom_top",
+	"textures": {
+		"top": "hearthandharvest:block/prep_table_top",
+		"side": "hearthandharvest:block/prep_table_side",
+		"bottom": "hearthandharvest:block/counter_bottom",
+		"particle": "hearthandharvest:block/prep_table_side"
+	}
+}

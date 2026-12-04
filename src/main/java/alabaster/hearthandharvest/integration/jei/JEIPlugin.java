@@ -5,6 +5,7 @@ import alabaster.hearthandharvest.client.gui.CaskGUI;
 import alabaster.hearthandharvest.client.gui.KegGUI;
 import alabaster.hearthandharvest.integration.jei.category.KegRecipeCategory;
 import alabaster.hearthandharvest.common.block.entity.container.CaskMenu;
+import alabaster.hearthandharvest.common.block.trellis.TrellisPlant;
 import alabaster.hearthandharvest.common.crafting.BottleCrateRecipe;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import alabaster.hearthandharvest.common.registry.HHModMenuTypes;
@@ -12,6 +13,7 @@ import alabaster.hearthandharvest.common.registry.HHModRecipeTypes;
 import alabaster.hearthandharvest.common.utilities.HHTextUtils;
 import alabaster.hearthandharvest.integration.jei.category.AgingRecipeCategory;
 import alabaster.hearthandharvest.integration.jei.category.StompingRecipeCategory;
+import alabaster.hearthandharvest.integration.TrellisPlantInfo;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
@@ -22,6 +24,7 @@ import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.registration.*;
 import mezz.jei.api.runtime.IClickableIngredient;
 import mezz.jei.api.runtime.IIngredientManager;
+import net.minecraft.network.chat.Component;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -104,6 +107,13 @@ public class JEIPlugin implements IModPlugin
         registration.addIngredientInfo(new ItemStack(Items.FEATHER), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.pluck_chickens"));
         registration.addIngredientInfo(List.of(new ItemStack(HHModItems.WILD_RED_GRAPES.get()), new ItemStack(HHModItems.RED_GRAPES.get()), new ItemStack(HHModItems.WILD_GREEN_GRAPES.get()), new ItemStack(HHModItems.GREEN_GRAPES.get())), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.wild_grapes"));
         registration.addIngredientInfo(List.of(new ItemStack(HHModItems.WILD_HOPS.get()), new ItemStack(HHModItems.HOPS.get())), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.wild_hops"));
+
+        level.registryAccess().registry(TrellisPlant.REGISTRY_KEY).ifPresent(plants -> plants.entrySet().forEach(entry -> {
+            List<ItemStack> items = List.of(entry.getValue().plantingItem().getItems());
+            if (items.isEmpty()) return;
+            List<Component> info = TrellisPlantInfo.describe(entry.getKey().location(), entry.getValue());
+            registration.addIngredientInfo(items, VanillaTypes.ITEM_STACK, info.toArray(Component[]::new));
+        }));
     }
 
     @Override

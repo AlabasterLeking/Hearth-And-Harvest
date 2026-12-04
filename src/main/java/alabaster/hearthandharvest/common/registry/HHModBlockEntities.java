@@ -78,6 +78,10 @@ public class HHModBlockEntities {
     public static final Supplier<BlockEntityType<SprinklerBlockEntity>> SPRINKLER = BLOCK_ENTITY_TYPES.register("sprinkler_tile", () ->
             BlockEntityType.Builder.of(SprinklerBlockEntity::new, HHModBlocks.SPRINKLER.get()).build(null));
 
+    // TEMP: CROP_TRELLIS is only in here so old crop trellises can migrate, take it out when that block goes
+    public static final Supplier<BlockEntityType<TrellisBlockEntity>> TRELLIS = BLOCK_ENTITY_TYPES.register("trellis", () ->
+            BlockEntityType.Builder.of(TrellisBlockEntity::new, HHModBlocks.TRELLIS.get(), HHModBlocks.CROP_TRELLIS.get()).build(null));
+
     @SubscribeEvent
     public static void addCabinetsBlockEntities(BlockEntityTypeAddBlocksEvent event) {
         List<Block> cabinets = new ArrayList<>(List.of(
@@ -100,6 +104,7 @@ public class HHModBlockEntities {
         event.modify(ModBlockEntityTypes.CABINET.get(), cabinets.toArray(Block[]::new));
     }
 
+    // TEMP: old "wine_rack" block entity id from before the bottle rack rename, keeps racks in older worlds from losing their bottles
     static {
         BLOCK_ENTITY_TYPES.addAlias(ResourceLocation.fromNamespaceAndPath("hearthandharvest", "wine_rack"),
                 ResourceLocation.fromNamespaceAndPath("hearthandharvest", "bottle_rack"));

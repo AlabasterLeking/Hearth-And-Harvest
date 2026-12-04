@@ -598,12 +598,7 @@ public class CornStalkBlock extends Block implements BonemealableBlock, IHarvest
 
     @Override
     public boolean isValidBonemealTarget(LevelReader world, BlockPos pos, BlockState state) {
-        CornSection section = state.getValue(SECTION);
-        return switch (section) {
-            case BOTTOM -> state.getValue(AGE) < MAX_AGE;
-            case MIDDLE -> state.getValue(AGE) < MAX_AGE;
-            case TOP -> state.getValue(AGE) < MAX_AGE;
-        };
+        return state.getValue(AGE) < MAX_AGE;
     }
 
     @Override

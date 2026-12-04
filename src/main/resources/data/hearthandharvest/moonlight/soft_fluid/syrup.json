@@ -1,0 +1,15 @@
+{
+  "still_texture": "hearthandharvest:block/fluid/syrup_still",
+  "flowing_texture": "hearthandharvest:block/fluid/syrup_flow",
+  "tint_method": "no_tint",
+  "translation_key": "fluid_type.hearthandharvest.syrup",
+  "containers": [
+    {
+      "empty": "minecraft:glass_bottle",
+      "filled": [
+        "hearthandharvest:syrup_bottle"
+      ],
+      "capacity": "BOTTLE"
+    }
+  ]
+}

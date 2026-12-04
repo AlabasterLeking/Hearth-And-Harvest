@@ -1,7 +1,7 @@
 package alabaster.hearthandharvest.common.block.entity;
 
 import alabaster.hearthandharvest.Config;
-import alabaster.hearthandharvest.common.entity.ManureDropHelper;
+import alabaster.hearthandharvest.common.entity.manure.ManureDropHelper;
 import alabaster.hearthandharvest.common.registry.HHModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;

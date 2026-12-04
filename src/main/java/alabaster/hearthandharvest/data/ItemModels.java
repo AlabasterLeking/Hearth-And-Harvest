@@ -47,6 +47,8 @@ public class ItemModels extends ItemModelProvider
         items.remove(HHModItems.JUG.get());
         blockBasedModel(HHModItems.COUNTER.get(),"");
         items.remove(HHModItems.COUNTER.get());
+        blockBasedModel(HHModItems.PREP_TABLE.get(),"");
+        items.remove(HHModItems.PREP_TABLE.get());
         blockBasedModel(HHModItems.DRAWER.get(),"");
         items.remove(HHModItems.DRAWER.get());
         blockBasedModel(HHModItems.BASIN.get(),"");

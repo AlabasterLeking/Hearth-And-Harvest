@@ -13,6 +13,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -33,6 +34,19 @@ public final class VintageHelper {
     }
 
     public static ItemStack withVintage(ItemStack stack, int vintage) {
+        if (vintage <= 0) {
+            stack.remove(HHModDataComponents.VINTAGE.get());
+        } else {
+            stack.set(HHModDataComponents.VINTAGE.get(), Math.min(vintage, MAX_VINTAGE));
+        }
+        return stack;
+    }
+
+    public static int getVintage(FluidStack stack) {
+        return Mth.clamp(stack.getOrDefault(HHModDataComponents.VINTAGE.get(), 0), 0, MAX_VINTAGE);
+    }
+
+    public static FluidStack withVintage(FluidStack stack, int vintage) {
         if (vintage <= 0) {
             stack.remove(HHModDataComponents.VINTAGE.get());
         } else {

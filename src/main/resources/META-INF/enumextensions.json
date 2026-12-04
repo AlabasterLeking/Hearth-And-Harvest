@@ -83,6 +83,15 @@
         "class": "alabaster/hearthandharvest/common/EnumParameters",
         "field": "PROXY_FERMENTING_MISC"
       }
+    },
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "HEARTHANDHARVEST_POURING",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "alabaster/hearthandharvest/client/renderer/WateringCanArmPose",
+        "field": "POURING"
+      }
     }
   ]
 }

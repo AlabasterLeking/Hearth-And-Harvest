@@ -1,0 +1,19 @@
+{
+  "still_texture": "hearthandharvest:block/fluid/green_grape_juice_still",
+  "flowing_texture": "hearthandharvest:block/fluid/green_grape_juice_flow",
+  "tint_method": "no_tint",
+  "translation_key": "fluid_type.hearthandharvest.green_grape_juice",
+  "containers": [
+    {
+      "empty": "minecraft:glass_bottle",
+      "filled": [
+        "hearthandharvest:green_grape_juice"
+      ],
+      "capacity": "BOTTLE"
+    }
+  ],
+  "food": {
+    "item": "hearthandharvest:green_grape_juice",
+    "divider": 1
+  }
+}

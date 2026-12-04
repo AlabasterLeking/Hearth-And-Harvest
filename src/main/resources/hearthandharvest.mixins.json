@@ -8,7 +8,10 @@
     "WaterBottleMixin",
     "FarmlandMulchMixin",
     "SheepGrassManureMixin",
-    "HorseHurtMixin"
+    "HorseHurtMixin",
+    "BeeAccessor",
+    "BeeGrowTrellisMixin",
+    "HarvestFarmlandMixin"
   ],
   "client": [
     "HideBreakProgressMixin",
