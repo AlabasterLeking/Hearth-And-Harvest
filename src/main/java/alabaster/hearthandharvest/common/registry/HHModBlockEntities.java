@@ -30,6 +30,9 @@ public class HHModBlockEntities {
     public static final Supplier<BlockEntityType<JugBlockEntity>> JUG = BLOCK_ENTITY_TYPES.register("jug_tile",
             () -> BlockEntityType.Builder.of(JugBlockEntity::new, HHModBlocks.JUG.get()).build(null));
 
+    public static final Supplier<BlockEntityType<WateringCanBlockEntity>> WATERING_CAN = BLOCK_ENTITY_TYPES.register("watering_can",
+            () -> BlockEntityType.Builder.of(WateringCanBlockEntity::new, HHModBlocks.WATERING_CAN.get()).build(null));
+
     public static final Supplier<BlockEntityType<KegBlockEntity>> KEG = BLOCK_ENTITY_TYPES.register("keg_tile",
             () -> BlockEntityType.Builder.of(KegBlockEntity::new, HHModBlocks.KEG.get()).build(null));
 

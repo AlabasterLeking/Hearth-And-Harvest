@@ -15,7 +15,8 @@ import org.joml.Vector3f;
 
 public class WateringCanClientExtensions implements IClientItemExtensions {
     private static final float TILT_TICKS = 6.0F;
-    private static final float HELD_YAW = 35.0F * Mth.DEG_TO_RAD;
+    private static final float HELD_YAW = 20.0F * Mth.DEG_TO_RAD;
+    private static final Vector3f GRIP = new Vector3f(0.208F, 0.181F, 0.167F);
 
     @Override
     public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack itemStack) {
@@ -34,11 +35,11 @@ public class WateringCanClientExtensions implements IClientItemExtensions {
             float tilt = progress * progress * (3.0F - 2.0F * progress);
             float sway = Mth.sin(ticksUsed * WateringCanItem.SWAY_SPEED) * tilt;
 
-            poseStack.translate(side * -0.2F * tilt + sway * 0.12F, 0.1F * tilt, -0.2F * tilt);
-            poseStack.translate(side * -0.05F, 0.25F, -0.1F);
-            poseStack.mulPose(Axis.YP.rotationDegrees(sway * 12.0F));
+            poseStack.translate(0.0F, 0.08F * tilt, -0.1F * tilt);
+            poseStack.translate(side * GRIP.x(), GRIP.y(), GRIP.z());
+            poseStack.mulPose(Axis.YP.rotationDegrees(side * sway * 15.0F));
             poseStack.mulPose(Axis.of(new Vector3f(-Mth.cos(HELD_YAW), 0.0F, side * Mth.sin(HELD_YAW))).rotationDegrees(45.0F * tilt));
-            poseStack.translate(side * 0.05F, -0.25F, 0.1F);
+            poseStack.translate(side * -GRIP.x(), -GRIP.y(), -GRIP.z());
             return true;
         }
 

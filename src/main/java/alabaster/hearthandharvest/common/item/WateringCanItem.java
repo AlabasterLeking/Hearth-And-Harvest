@@ -2,6 +2,8 @@ package alabaster.hearthandharvest.common.item;
 
 import java.util.List;
 
+import alabaster.hearthandharvest.common.block.entity.WateringCanBlockEntity;
+import alabaster.hearthandharvest.common.registry.HHModBlocks;
 import alabaster.hearthandharvest.common.registry.HHModDataComponents;
 import alabaster.hearthandharvest.common.tag.HHModTags;
 import net.minecraft.ChatFormatting;
@@ -14,11 +16,13 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.Level;
@@ -26,11 +30,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 public class WateringCanItem extends Item {
 
     // Maximum water and bone meal charges.
-    private static final int MAX_WATER = 16;
+    private static final int MAX_WATER = 64;
     private static final int MAX_BONEMEAL = 32;
     private static final int POUR_DELAY = 6;
     private static final int POUR_INTERVAL = 20;
@@ -75,6 +81,26 @@ public class WateringCanItem extends Item {
     @Override
     public int getUseDuration(ItemStack stack, LivingEntity entity) {
         return 72000;
+    }
+
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Player player = context.getPlayer();
+        if (player == null || !player.isSecondaryUseActive()) return InteractionResult.PASS;
+        BlockPlaceContext placeContext = new BlockPlaceContext(context);
+        if (!placeContext.canPlace()) return InteractionResult.PASS;
+        Level level = context.getLevel();
+        BlockPos pos = placeContext.getClickedPos();
+        BlockState state = HHModBlocks.WATERING_CAN.get().getStateForPlacement(placeContext);
+        if (state == null || !level.isUnobstructed(state, pos, CollisionContext.of(player))) return InteractionResult.PASS;
+        if (!level.isClientSide()) {
+            level.setBlock(pos, state, Block.UPDATE_ALL_IMMEDIATE);
+            if (level.getBlockEntity(pos) instanceof WateringCanBlockEntity can) can.setCan(context.getItemInHand());
+            level.playSound(null, pos, SoundEvents.COPPER_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.gameEvent(player, GameEvent.BLOCK_PLACE, pos);
+            if (!player.getAbilities().instabuild) context.getItemInHand().shrink(1);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
     @Override
@@ -178,13 +204,10 @@ public class WateringCanItem extends Item {
         Vec3 look = player.getLookAngle();
         Vec3 forward = new Vec3(look.x, 0, look.z).normalize();
         Vec3 right = new Vec3(-forward.z, 0, forward.x);
-        int handSide = player.getMainArm() == HumanoidArm.RIGHT ? 1 : -1;
-        Vec3 spout = player.getEyePosition().add(forward.scale(1.0)).add(right.scale(handSide * 0.2 + sway * 0.3)).add(0, -0.45, 0);
-        serverLevel.sendParticles(ParticleTypes.FALLING_WATER, spout.x, spout.y, spout.z, 2, 0.06, 0.02, 0.06, 0);
         if (onBlock) {
             BlockPos base = plantLayer(level, hitResult.getBlockPos());
-            Vec3 sprinkle = Vec3.atBottomCenterOf(base).add(right.scale(sway * 1.1)).add(0, 1.0, 0);
-            serverLevel.sendParticles(ParticleTypes.FALLING_WATER, sprinkle.x, sprinkle.y, sprinkle.z, 3, 0.35, 0.05, 0.35, 0);
+            Vec3 sprinkle = Vec3.atBottomCenterOf(base).add(right.scale(-sway * 1.1)).add(0, 1.0, 0);
+            serverLevel.sendParticles(ParticleTypes.FALLING_WATER, sprinkle.x, sprinkle.y, sprinkle.z, 4, 0.35, 0.05, 0.35, 0);
         }
 
         if (onBlock && (ticksUsed - POUR_DELAY) % POUR_INTERVAL == 0) {

@@ -8,6 +8,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import vectorwing.farmersdelight.common.block.CabinetBlock;
@@ -30,6 +32,8 @@ public class HHModBlocks {
             () -> new KegBlock(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).strength(2.0F).sound(SoundType.WOOD)));
     public static final Supplier<Block> JUG = BLOCKS.register("jug",
             () -> new JugBlock(Block.Properties.ofFullCopy(Blocks.IRON_BARS).strength(2.0F, 3.0F).sound(SoundType.METAL)));
+    public static final Supplier<Block> WATERING_CAN = BLOCKS.register("watering_can",
+            () -> new WateringCanBlock(Block.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final Supplier<Block> TROUGH = BLOCKS.register("trough",
             () -> new TroughBlock(Block.Properties.ofFullCopy(Blocks.CAULDRON)));
     public static final Supplier<Block> SPRINKLER = BLOCKS.register("sprinkler",
