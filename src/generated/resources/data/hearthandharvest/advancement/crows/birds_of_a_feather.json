@@ -1,0 +1,28 @@
+{
+  "parent": "hearthandharvest:crows/lightning_never_strikes_twice",
+  "criteria": {
+    "birds_of_a_feather": {
+      "trigger": "hearthandharvest:scarecrow_crows"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.hearthandharvest.birds_of_a_feather.desc"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "hearthandharvest:crow_feather"
+    },
+    "title": {
+      "translate": "advancement.hearthandharvest.birds_of_a_feather"
+    }
+  },
+  "requirements": [
+    [
+      "birds_of_a_feather"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -41,12 +41,13 @@ public final class TrellisPlantInfo {
         });
 
         plant.spread().ifPresent(spread -> {
+            String key = "spread." + spread.pattern().getSerializedName();
             if (spread.pattern() == TrellisPlant.Pattern.CREEPING) {
-                lines.add(text("spread.creeping"));
+                lines.add(text(key));
             } else if (spread.maxHeight().isPresent()) {
-                lines.add(text("spread.climbing_height", spread.maxHeight().get() + 1));
+                lines.add(text(key + "_height", spread.maxHeight().get() + 1));
             } else {
-                lines.add(text("spread.climbing"));
+                lines.add(text(key));
             }
         });
 
@@ -54,6 +55,7 @@ public final class TrellisPlantInfo {
                 lines.add(text("soil", Component.translatableWithFallback(Tags.getTagTranslationKey(soil), "#" + soil.location()))));
 
         if (plant.bonemealable()) lines.add(text("bonemeal"));
+        plant.glow().ifPresent(glow -> lines.add(text(glow == TrellisPlant.Glow.MATURE ? "glow_mature" : "glow")));
         plant.contactEffect().ifPresent(contact -> lines.add(text("contact", contact.effect().value().getDisplayName())));
 
         List<String> seasons = SereneSeasonsCompat.fertileSeasons(plant);

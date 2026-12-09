@@ -1,8 +1,7 @@
 {
   "variants": {
-    "facing=north": { "model": "hearthandharvest:block/scarecrow" },
-    "facing=south": { "model": "hearthandharvest:block/scarecrow", "y": 180 },
-    "facing=west":  { "model": "hearthandharvest:block/scarecrow", "y": 270 },
-    "facing=east":  { "model": "hearthandharvest:block/scarecrow", "y": 90 }
+    "haunted=false": { "model": "hearthandharvest:block/scarecrow" },
+    "haunted=true,sheared=false": { "model": "hearthandharvest:block/scarecrow_haunted" },
+    "haunted=true,sheared=true": { "model": "hearthandharvest:block/scarecrow_haunted_sheared" }
   }
 }

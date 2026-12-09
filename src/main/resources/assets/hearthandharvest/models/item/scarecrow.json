@@ -2,5 +2,8 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "hearthandharvest:item/scarecrow"
-  }
+  },
+  "overrides": [
+    { "predicate": { "hearthandharvest:haunted": 1 }, "model": "hearthandharvest:item/scarecrow_haunted" }
+  ]
 }

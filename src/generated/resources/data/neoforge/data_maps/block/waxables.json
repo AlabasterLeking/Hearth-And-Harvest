@@ -1,0 +1,16 @@
+{
+  "values": {
+    "hearthandharvest:exposed_watering_can": {
+      "waxed": "hearthandharvest:waxed_exposed_watering_can"
+    },
+    "hearthandharvest:oxidized_watering_can": {
+      "waxed": "hearthandharvest:waxed_oxidized_watering_can"
+    },
+    "hearthandharvest:watering_can": {
+      "waxed": "hearthandharvest:waxed_watering_can"
+    },
+    "hearthandharvest:weathered_watering_can": {
+      "waxed": "hearthandharvest:waxed_weathered_watering_can"
+    }
+  }
+}

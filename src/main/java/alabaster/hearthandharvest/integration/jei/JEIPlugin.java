@@ -7,6 +7,7 @@ import alabaster.hearthandharvest.integration.jei.category.KegRecipeCategory;
 import alabaster.hearthandharvest.common.block.entity.container.CaskMenu;
 import alabaster.hearthandharvest.common.block.trellis.TrellisPlant;
 import alabaster.hearthandharvest.common.crafting.BottleCrateRecipe;
+import alabaster.hearthandharvest.common.item.WateringCans;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import alabaster.hearthandharvest.common.registry.HHModMenuTypes;
 import alabaster.hearthandharvest.common.registry.HHModRecipeTypes;
@@ -72,11 +73,12 @@ public class JEIPlugin implements IModPlugin
         registration.addRecipes(RecipeTypes.CRAFTING, craftingRecipeHolders);
 
         registration.addIngredientInfo(new ItemStack(HHModItems.SALT.get()), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.salt"));
-        registration.addIngredientInfo(new ItemStack(HHModItems.WATERING_CAN.get()), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.watering_can"));
+        registration.addIngredientInfo(WateringCans.items().stream().map(can -> new ItemStack(can.get())).toList(), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.watering_can"));
         registration.addIngredientInfo(new ItemStack(HHModItems.TREE_TAPPER.get()), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.tree_tapper"));
         registration.addIngredientInfo(new ItemStack(HHModItems.SAP_BUCKET.get()), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.sap_bucket"));
         registration.addIngredientInfo(new ItemStack(HHModItems.NEST.get()), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.nest"));
-        registration.addIngredientInfo(new ItemStack(HHModItems.SCARECROW.get()), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.scarecrow"));
+        registration.addIngredientInfo(new ItemStack(HHModItems.SCARECROW.get()), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.scarecrow"),
+                HHTextUtils.getTranslation("jei.info.scarecrow.haunting"), HHTextUtils.getTranslation("jei.info.scarecrow.haunted"), HHTextUtils.getTranslation("jei.info.scarecrow.curing"));
         registration.addIngredientInfo(new ItemStack(HHModItems.TROUGH.get()), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.trough"));
         registration.addIngredientInfo(new ItemStack(HHModItems.SPRINKLER.get()), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.sprinkler"));
         registration.addIngredientInfo(new ItemStack(HHModItems.SALT_BLOCK.get()), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.salt_block"));

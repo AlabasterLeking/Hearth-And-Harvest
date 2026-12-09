@@ -1,0 +1,28 @@
+{
+  "parent": "hearthandharvest:farming/scare_tactics",
+  "criteria": {
+    "lightning_never_strikes_twice": {
+      "trigger": "hearthandharvest:haunted_scarecrow"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.hearthandharvest.lightning_never_strikes_twice.desc"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "hearthandharvest:scarecrow"
+    },
+    "title": {
+      "translate": "advancement.hearthandharvest.lightning_never_strikes_twice"
+    }
+  },
+  "requirements": [
+    [
+      "lightning_never_strikes_twice"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

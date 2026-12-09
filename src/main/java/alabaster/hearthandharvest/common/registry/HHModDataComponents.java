@@ -64,6 +64,12 @@ public class HHModDataComponents {
                             .networkSynchronized(ByteBufCodecs.registry(Registries.ITEM))
             );
 
+    public static final Supplier<DataComponentType<Integer>> SPRINKLER_RANGE =
+            DATA_COMPONENTS.registerComponentType("sprinkler_range", builder ->
+                    builder.persistent(Codec.INT)
+                            .networkSynchronized(ByteBufCodecs.VAR_INT)
+            );
+
     public static final Supplier<DataComponentType<SimpleFluidContent>> JUG_FLUID =
             DATA_COMPONENTS.registerComponentType("jug_fluid", builder ->
                     builder.persistent(SimpleFluidContent.CODEC)

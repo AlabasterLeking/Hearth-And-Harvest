@@ -11,6 +11,24 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "functions": [
+            {
+              "block": "hearthandharvest:scarecrow",
+              "conditions": [
+                {
+                  "block": "hearthandharvest:scarecrow",
+                  "condition": "minecraft:block_state_property",
+                  "properties": {
+                    "haunted": "true"
+                  }
+                }
+              ],
+              "function": "minecraft:copy_state",
+              "properties": [
+                "haunted"
+              ]
+            }
+          ],
           "name": "hearthandharvest:scarecrow"
         }
       ],

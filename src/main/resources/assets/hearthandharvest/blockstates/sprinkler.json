@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "hearthandharvest:block/sprinkler"
+      "model": "hearthandharvest:block/sprinkler_base"
     }
   }
 }

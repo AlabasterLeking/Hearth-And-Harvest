@@ -1,0 +1,13 @@
+{
+  "values": {
+    "hearthandharvest:exposed_watering_can": {
+      "next_oxidation_stage": "hearthandharvest:weathered_watering_can"
+    },
+    "hearthandharvest:watering_can": {
+      "next_oxidation_stage": "hearthandharvest:exposed_watering_can"
+    },
+    "hearthandharvest:weathered_watering_can": {
+      "next_oxidation_stage": "hearthandharvest:oxidized_watering_can"
+    }
+  }
+}

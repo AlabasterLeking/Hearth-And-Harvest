@@ -4,6 +4,7 @@ import java.util.EnumSet;
 import javax.annotation.Nullable;
 
 import alabaster.hearthandharvest.Config;
+import alabaster.hearthandharvest.common.block.entity.ScarecrowBlockEntity;
 import alabaster.hearthandharvest.common.entity.crow.CrowEntity;
 import alabaster.hearthandharvest.common.tag.HHModTags;
 import net.minecraft.core.BlockPos;
@@ -23,6 +24,7 @@ public class CrowAvoidRepellingBlocksGoal extends Goal {
     private double fleeDist = -1;
     private double stopDist = -1;
     private int scanRadius = -1;
+    private boolean hauntedSource;
 
     private void initDistances() {
         if (fleeDist < 0) {
@@ -61,7 +63,8 @@ public class CrowAvoidRepellingBlocksGoal extends Goal {
         if (repelSource == null) return false;
         initDistances();
         double dist = crow.distanceToSqr(Vec3.atCenterOf(repelSource));
-        return dist < (stopDist * stopDist);
+        double stop = hauntedSource ? stopDist * 2.0D : stopDist;
+        return dist < (stop * stop);
     }
 
     @Override
@@ -91,6 +94,9 @@ public class CrowAvoidRepellingBlocksGoal extends Goal {
     private BlockPos findNearestRepellingBlock() {
         initDistances();
         BlockPos crowPos = crow.blockPosition();
+        BlockPos haunted = ScarecrowBlockEntity.nearestHaunted(crow.level(), crow.position(), fleeDist * 2.0D);
+        hauntedSource = haunted != null;
+        if (haunted != null) return haunted;
         double closestDist = Double.MAX_VALUE;
         BlockPos closest = null;
 

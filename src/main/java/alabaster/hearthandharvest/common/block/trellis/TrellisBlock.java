@@ -58,6 +58,7 @@ public class TrellisBlock extends Block implements BonemealableBlock, EntityBloc
     public static final BooleanProperty HAS_FLAT = BooleanProperty.create("has_flat");
     public static final BooleanProperty HAS_TOP = BooleanProperty.create("has_top");
     public static final BooleanProperty GROWTH_BLOCKED = BooleanProperty.create("growth_blocked");
+    public static final BooleanProperty GLOWING = BooleanProperty.create("glowing");
     public static final EnumProperty<TrellisMaterial> MATERIAL = EnumProperty.create("material", TrellisMaterial.class);
     // TEMP: old "plant" blockstate property, only here so pre-data-driven trellises still load and can migrate
     public static final EnumProperty<LegacyTrellisPlant> LEGACY_PLANT = EnumProperty.create("plant", LegacyTrellisPlant.class,
@@ -91,7 +92,7 @@ public class TrellisBlock extends Block implements BonemealableBlock, EntityBloc
     }
 
     public TrellisBlock(Properties props) {
-        super(props);
+        super(props.lightLevel(state -> state.hasProperty(GLOWING) && state.getValue(GLOWING) ? 14 : 0));
         BlockState state = defaultBlockState()
                 .setValue(MIDDLE_EW, false)
                 .setValue(MIDDLE_NS, false)
@@ -103,6 +104,7 @@ public class TrellisBlock extends Block implements BonemealableBlock, EntityBloc
                 .setValue(HAS_TOP, false)
                 .setValue(GROWTH_BLOCKED, false)
                 .setValue(MATERIAL, TrellisMaterial.STICK);
+        if (state.hasProperty(GLOWING)) state = state.setValue(GLOWING, false);
         if (state.hasProperty(LEGACY_PLANT)) state = state.setValue(LEGACY_PLANT, LegacyTrellisPlant.NONE); // TEMP: legacy property
         registerDefaultState(state);
     }
@@ -150,7 +152,12 @@ public class TrellisBlock extends Block implements BonemealableBlock, EntityBloc
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(MIDDLE_EW, MIDDLE_NS, SIDE_NORTH, SIDE_SOUTH, SIDE_EAST, SIDE_WEST,
                 HAS_FLAT, HAS_TOP, GROWTH_BLOCKED, MATERIAL);
+        if (canGlow()) builder.add(GLOWING);
         addLegacyProperties(builder); // TEMP: legacy property
+    }
+
+    protected boolean canGlow() {
+        return true;
     }
 
     // TEMP: everything from here through migrate() is just for converting old trellises.
@@ -275,7 +282,9 @@ public class TrellisBlock extends Block implements BonemealableBlock, EntityBloc
             migrate(level, pos, state);
             return;
         }
-        if (!(level.getBlockEntity(pos) instanceof TrellisBlockEntity be) || !be.hasPlant()) return;
+        if (!(level.getBlockEntity(pos) instanceof TrellisBlockEntity be)) return;
+        be.updateGlow();
+        if (!be.hasPlant()) return;
         TrellisPlant plant = TrellisPlant.get(level.registryAccess(), be.getPlant());
         if (plant == null) return;
         SereneSeasonsCompat.Result season = SereneSeasonsCompat.check(level, pos, plant);
@@ -309,13 +318,30 @@ public class TrellisBlock extends Block implements BonemealableBlock, EntityBloc
         }
     }
 
+    private static BlockPos findColumnTop(Level level, BlockPos pos, ResourceLocation id) {
+        BlockPos current = pos;
+        while (true) {
+            BlockPos above = current.above();
+            if (!id.equals(getPlantId(level, above, level.getBlockState(above)))) return current;
+            current = above;
+        }
+    }
+
     private void trySpread(ServerLevel level, BlockPos pos, ResourceLocation id, TrellisPlant.Spread spread) {
-        boolean canRise = spread.maxHeight().map(max -> pos.getY() - findColumnBase(level, pos, id).getY() < max).orElse(true);
         BlockPos target = switch (spread.pattern()) {
-            case CREEPING -> creepingTarget(level, pos, canRise);
-            case CLIMBING -> climbingTarget(level, pos, canRise);
+            case CREEPING -> creepingTarget(level, pos, canRise(level, pos, id, spread));
+            case CLIMBING -> climbingTarget(level, pos, canRise(level, pos, id, spread));
+            case HANGING -> hangingTarget(level, pos, canDrop(level, pos, id, spread));
         };
         if (target != null) plantAt(level, target, id);
+    }
+
+    private static boolean canRise(Level level, BlockPos pos, ResourceLocation id, TrellisPlant.Spread spread) {
+        return spread.maxHeight().map(max -> pos.getY() - findColumnBase(level, pos, id).getY() < max).orElse(true);
+    }
+
+    private static boolean canDrop(Level level, BlockPos pos, ResourceLocation id, TrellisPlant.Spread spread) {
+        return spread.maxHeight().map(max -> findColumnTop(level, pos, id).getY() - pos.getY() < max).orElse(true);
     }
 
     @Nullable
@@ -339,6 +365,14 @@ public class TrellisBlock extends Block implements BonemealableBlock, EntityBloc
     private BlockPos climbingTarget(ServerLevel level, BlockPos pos, boolean canRise) {
         BlockPos above = pos.above();
         if (canRise && canSpreadInto(level, above)) return above;
+        BlockPos side = pos.relative(HORIZONTALS[level.random.nextInt(HORIZONTALS.length)]);
+        return canSpreadInto(level, side) ? side : null;
+    }
+
+    @Nullable
+    private BlockPos hangingTarget(ServerLevel level, BlockPos pos, boolean canDrop) {
+        BlockPos below = pos.below();
+        if (canDrop && canSpreadInto(level, below)) return below;
         BlockPos side = pos.relative(HORIZONTALS[level.random.nextInt(HORIZONTALS.length)]);
         return canSpreadInto(level, side) ? side : null;
     }

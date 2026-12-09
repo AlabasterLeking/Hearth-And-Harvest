@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "particle": "hearthandharvest:item/watering_can_oxidized"
+  },
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "hearthandharvest:item/3d_watering_can_oxidized"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "hearthandharvest:item/2d_watering_can_oxidized"
+    },
+    "ground": {
+      "parent": "hearthandharvest:item/2d_watering_can_oxidized"
+    },
+    "fixed": {
+      "parent": "hearthandharvest:item/2d_watering_can_oxidized"
+    }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "hearthandharvest:pouring": 1
+      },
+      "model": "hearthandharvest:item/watering_can_oxidized_pouring"
+    }
+  ]
+}

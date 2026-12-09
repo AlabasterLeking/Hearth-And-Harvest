@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "particle": "hearthandharvest:item/watering_can_weathered"
+  },
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "hearthandharvest:item/3d_watering_can_weathered_pouring"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "hearthandharvest:item/2d_watering_can_weathered"
+    },
+    "ground": {
+      "parent": "hearthandharvest:item/2d_watering_can_weathered"
+    },
+    "fixed": {
+      "parent": "hearthandharvest:item/2d_watering_can_weathered"
+    }
+  }
+}

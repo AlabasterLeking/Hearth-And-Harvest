@@ -18,6 +18,11 @@ import alabaster.hearthandharvest.integration.CreateCompat;
 import alabaster.hearthandharvest.integration.ThirstWasTakenCompat;
 import alabaster.hearthandharvest.integration.everycompat.EveryCompatPlugin;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.animal.Chicken;
@@ -34,6 +39,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
@@ -55,6 +61,7 @@ public class HearthAndHarvest {
         modEventBus.addListener(this::flowerSetup);
         modEventBus.addListener(this::registerAttributes);
         modEventBus.addListener(HearthAndHarvest::registerSpawnPlacements);
+        modEventBus.addListener(HearthAndHarvest::addPacks);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.COMMON_CONFIG);
         HHRegistryAliases.register();
@@ -135,6 +142,11 @@ public class HearthAndHarvest {
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 CrowSpawnRules::canSpawnCrow,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE);
+    }
+
+    private static void addPacks(AddPackFindersEvent event) {
+        event.addPackFinders(ResourceLocation.fromNamespaceAndPath(MODID, "resourcepacks/hay_bale"), PackType.CLIENT_RESOURCES,
+                Component.translatable("pack.hearthandharvest.hay_bale"), PackSource.BUILT_IN, false, Pack.Position.TOP);
     }
 
     @SubscribeEvent

@@ -1,0 +1,22 @@
+{
+  "planting_item": {
+    "item": "minecraft:glow_berries"
+  },
+  "max_age": 1,
+  "growth_chance": 0.1,
+  "spread": {
+    "pattern": "hanging",
+    "chance": 0.142857,
+    "max_height": 5
+  },
+  "harvest": {
+    "item": "minecraft:glow_berries",
+    "sound": "minecraft:block.cave_vines.pick_berries"
+  },
+  "shear_drop": {
+    "id": "minecraft:glow_berries"
+  },
+  "bonemealable": true,
+  "crow_edible": true,
+  "glow": "mature"
+}

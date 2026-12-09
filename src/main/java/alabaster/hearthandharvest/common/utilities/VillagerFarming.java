@@ -1,9 +1,11 @@
-package alabaster.hearthandharvest.common;
+package alabaster.hearthandharvest.common.utilities;
 
 import alabaster.hearthandharvest.common.block.CornStalkBlock;
+import alabaster.hearthandharvest.common.tag.HHModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.BlockState;
@@ -42,6 +44,12 @@ public final class VillagerFarming {
             ((CornStalkBlock) state.getBlock()).harvestBlock(state, level, sectionPos, null, ItemStack.EMPTY);
             level.gameEvent(GameEvent.BLOCK_CHANGE, sectionPos, GameEvent.Context.of(villager, level.getBlockState(sectionPos)));
         }
+    }
+
+    public static boolean wantsHarvest(Villager villager, ItemStack stack) {
+        return stack.is(HHModTags.VILLAGER_PICKS_UP)
+                && villager.getVillagerData().getProfession() == VillagerProfession.FARMER
+                && villager.getInventory().canAddItem(stack);
     }
 
     public static BlockState villagerPlanted(BlockState state) {

@@ -1,0 +1,7 @@
+{
+  "parent": "hearthandharvest:block/watering_can",
+  "textures": {
+    "0": "hearthandharvest:item/watering_can_3d_exposed",
+    "particle": "hearthandharvest:item/watering_can_exposed"
+  }
+}

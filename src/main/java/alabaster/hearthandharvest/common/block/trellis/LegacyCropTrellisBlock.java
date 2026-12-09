@@ -23,6 +23,11 @@ public class LegacyCropTrellisBlock extends TrellisBlock {
     }
 
     @Override
+    protected boolean canGlow() {
+        return false;
+    }
+
+    @Override
     protected void addLegacyProperties(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(PLANT, AGE);
     }

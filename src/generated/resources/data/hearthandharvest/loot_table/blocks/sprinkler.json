@@ -11,6 +11,17 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "include": [
+                "hearthandharvest:water_level",
+                "minecraft:container",
+                "hearthandharvest:sprinkler_range"
+              ],
+              "source": "block_entity"
+            }
+          ],
           "name": "hearthandharvest:sprinkler"
         }
       ],

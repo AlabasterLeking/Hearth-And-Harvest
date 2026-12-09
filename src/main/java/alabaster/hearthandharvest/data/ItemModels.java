@@ -1,6 +1,7 @@
 package alabaster.hearthandharvest.data;
 
 import alabaster.hearthandharvest.HearthAndHarvest;
+import alabaster.hearthandharvest.common.item.WateringCans;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import com.google.common.collect.Sets;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -133,7 +134,7 @@ public class ItemModels extends ItemModelProvider
         items.remove(HHModItems.BEER.get());
 
         // Watering Can
-        items.remove(HHModItems.WATERING_CAN.get());
+        WateringCans.items().forEach(item -> items.remove(item.get()));
 
         // Slab Crates
         blockBasedModel(HHModItems.BROWN_MUSHROOM_CRATE.get(), "_bottom");

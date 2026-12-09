@@ -4,6 +4,7 @@ import alabaster.hearthandharvest.common.block.entity.KegBlockEntity;
 import alabaster.hearthandharvest.common.block.entity.NestBlockEntity;
 import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.block.entity.*;
+import alabaster.hearthandharvest.common.item.WateringCans;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
@@ -31,7 +32,10 @@ public class HHModBlockEntities {
             () -> BlockEntityType.Builder.of(JugBlockEntity::new, HHModBlocks.JUG.get()).build(null));
 
     public static final Supplier<BlockEntityType<WateringCanBlockEntity>> WATERING_CAN = BLOCK_ENTITY_TYPES.register("watering_can",
-            () -> BlockEntityType.Builder.of(WateringCanBlockEntity::new, HHModBlocks.WATERING_CAN.get()).build(null));
+            () -> BlockEntityType.Builder.of(WateringCanBlockEntity::new, WateringCans.blocks().stream().map(Supplier::get).toArray(Block[]::new)).build(null));
+
+    public static final Supplier<BlockEntityType<ScarecrowBlockEntity>> SCARECROW = BLOCK_ENTITY_TYPES.register("scarecrow",
+            () -> BlockEntityType.Builder.of(ScarecrowBlockEntity::new, HHModBlocks.SCARECROW.get()).build(null));
 
     public static final Supplier<BlockEntityType<KegBlockEntity>> KEG = BLOCK_ENTITY_TYPES.register("keg_tile",
             () -> BlockEntityType.Builder.of(KegBlockEntity::new, HHModBlocks.KEG.get()).build(null));

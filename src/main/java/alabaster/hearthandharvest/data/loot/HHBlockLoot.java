@@ -1,17 +1,22 @@
 package alabaster.hearthandharvest.data.loot;
 
 import alabaster.hearthandharvest.common.block.FoodStackBlock;
+import alabaster.hearthandharvest.common.block.ScarecrowBlock;
 import alabaster.hearthandharvest.common.registry.HHModBlocks;
+import alabaster.hearthandharvest.common.registry.HHModDataComponents;
 import alabaster.hearthandharvest.common.registry.HHModItems;
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
+import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
@@ -40,11 +45,11 @@ public class HHBlockLoot extends BlockLootSubProvider {
         dropNamedContainer(HHModBlocks.DRAWER.get());
         dropSelf(HHModBlocks.BASIN.get());
         dropSelf(HHModBlocks.TROUGH.get());
-        dropSelf(HHModBlocks.SPRINKLER.get());
+        add(HHModBlocks.SPRINKLER.get(), sprinkler());
         dropSelf(HHModBlocks.NEST.get());
         dropSelf(HHModBlocks.HAY_RUG.get());
         dropSelf(HHModBlocks.STRAW_RUG.get());
-        dropSelf(HHModBlocks.SCARECROW.get());
+        add(HHModBlocks.SCARECROW.get(), scarecrow());
         dropSelf(HHModBlocks.TRELLIS.get());
         dropNamedContainer(HHModBlocks.OAK_HALF_CABINET.get());
         dropNamedContainer(HHModBlocks.SPRUCE_HALF_CABINET.get());
@@ -158,5 +163,26 @@ public class HHBlockLoot extends BlockLootSubProvider {
                                 SetItemCountFunction.setCount(ConstantValue.exactly(count))
                                         .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
                                                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FoodStackBlock.COUNT, count))))))));
+    }
+
+    private LootTable.Builder sprinkler() {
+        Block block = HHModBlocks.SPRINKLER.get();
+        return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(block)
+                        .apply(CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                                .include(HHModDataComponents.WATER_LEVEL.get())
+                                .include(DataComponents.CONTAINER)
+                                .include(HHModDataComponents.SPRINKLER_RANGE.get())))));
+    }
+
+    private LootTable.Builder scarecrow() {
+        Block block = HHModBlocks.SCARECROW.get();
+        return LootTable.lootTable().withPool(applyExplosionCondition(block, LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(block)
+                        .apply(CopyBlockState.copyState(block).copy(ScarecrowBlock.HAUNTED)
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(ScarecrowBlock.HAUNTED, true)))))));
     }
 }

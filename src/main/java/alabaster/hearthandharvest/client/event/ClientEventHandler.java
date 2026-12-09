@@ -1,6 +1,7 @@
 package alabaster.hearthandharvest.client.event;
 
 import alabaster.hearthandharvest.HearthAndHarvest;
+import alabaster.hearthandharvest.client.ClientConfig;
 import alabaster.hearthandharvest.client.gui.CaskGUI;
 import alabaster.hearthandharvest.client.gui.KegGUI;
 import alabaster.hearthandharvest.client.particle.DrippingSapParticle;
@@ -13,6 +14,8 @@ import alabaster.hearthandharvest.common.entity.crow.CrowOnShoulderLayer;
 import alabaster.hearthandharvest.common.entity.crow.CrowRenderer;
 import alabaster.hearthandharvest.common.entity.pitchfork.ThrownPitchforkModel;
 import alabaster.hearthandharvest.common.item.VintageHelper;
+import alabaster.hearthandharvest.common.item.WateringCanItem;
+import alabaster.hearthandharvest.common.item.WateringCans;
 import net.minecraft.client.renderer.item.ItemProperties;
 import alabaster.hearthandharvest.common.item.component.SeedPouchContents;
 import alabaster.hearthandharvest.common.network.PlayerPoopPacket;
@@ -23,6 +26,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
@@ -31,7 +35,9 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.GrassColor;
@@ -93,6 +99,9 @@ public class ClientEventHandler {
         event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "block/big_stomping_basin_sw")));
         event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "block/big_stomping_basin_se")));
 
+        // Sprinkler
+        event.register(ModelResourceLocation.standalone(SprinklerRenderer.HEAD));
+
         // Pitchfork
         event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "item/pitchfork_throwing")));
         event.register(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "item/2d_pitchfork")));
@@ -136,6 +145,10 @@ public class ClientEventHandler {
                 HHModBlockEntities.SPRINKLER.get(),
                 SprinklerRenderer::new
         );
+        event.registerBlockEntityRenderer(
+                HHModBlockEntities.SCARECROW.get(),
+                ScarecrowRenderer::new
+        );
     }
 
     @SubscribeEvent
@@ -176,7 +189,7 @@ public class ClientEventHandler {
                 HHModItems.CRATE.get()
         );
 
-        event.registerItem(new WateringCanClientExtensions(), HHModItems.WATERING_CAN.get());
+        event.registerItem(new WateringCanClientExtensions(), WateringCans.itemArray());
 
         event.registerItem(
                 new IClientItemExtensions() {
@@ -242,6 +255,29 @@ public class ClientEventHandler {
             return true;
         });
 
+        for (Item can : WateringCans.itemArray()) {
+            event.register(can, (guiGraphics, font, stack, xOffset, yOffset) -> {
+                if (ClientConfig.WATERING_CAN_FERTILIZER_DISPLAY.get() == ClientConfig.FertilizerDisplay.ICON) {
+                    Item fertilizer = stack.getOrDefault(HHModDataComponents.FERTILIZER_ITEM.get(), Items.AIR);
+                    if (fertilizer == Items.AIR || stack.getOrDefault(HHModDataComponents.BONEMEAL_LEVEL.get(), 0) <= 0) return false;
+                    PoseStack pose = guiGraphics.pose();
+                    pose.pushPose();
+                    pose.translate(xOffset + 8, yOffset, 200);
+                    pose.scale(0.5f, 0.5f, 1.0f);
+                    guiGraphics.renderItem(new ItemStack(fertilizer), 0, 0);
+                    pose.popPose();
+                    return true;
+                }
+                int width = WateringCanItem.getFertilizerBarWidth(stack);
+                if (width <= 0) return false;
+                int x = xOffset + 2;
+                int y = yOffset + 12;
+                guiGraphics.fill(RenderType.guiOverlay(), x + width, y, x + 13, y + 1, WateringCanItem.FERTILIZER_BAR_BACKGROUND);
+                guiGraphics.fill(RenderType.guiOverlay(), x, y, x + width, y + 1, WateringCanItem.FERTILIZER_BAR_COLOR);
+                return true;
+            });
+        }
+
         ItemProperties.registerGeneric(
                 ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "vintage"),
                 (stack, level, entity, seed) -> VintageHelper.getVintage(stack));
@@ -290,8 +326,10 @@ public class ClientEventHandler {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            ItemProperties.register(HHModItems.WATERING_CAN.get(), ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "pouring"),
-                    (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && ItemStack.isSameItem(entity.getUseItem(), stack) ? 1.0F : 0.0F);
+            for (Item can : WateringCans.itemArray()) {
+                ItemProperties.register(can, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "pouring"),
+                        (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && ItemStack.isSameItem(entity.getUseItem(), stack) ? 1.0F : 0.0F);
+            }
             EntityRenderers.register(HHModEntities.CROW.get(), CrowRenderer::new);
             EntityRenderers.register(HHModEntities.MANURE_PROJECTILE.get(), ThrownItemRenderer::new);
             EntityRenderers.register(HHModEntities.MANURE_PILE.get(), ManurePileRenderer::new);

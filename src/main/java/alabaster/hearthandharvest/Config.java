@@ -31,12 +31,18 @@ public class Config {
     public static ModConfigSpec.BooleanValue CROW_FLOCK_ALARM;
     public static ModConfigSpec.BooleanValue CROW_EAT_CROPS;
     public static ModConfigSpec.BooleanValue STACK_WATER_BOTTLES;
+    public static ModConfigSpec.BooleanValue WATERING_CAN_RAIN_FILL;
+    public static ModConfigSpec.BooleanValue WATERING_CAN_WEATHERING;
     public static ModConfigSpec.BooleanValue GENERATE_CORN_MAZES;
+    public static ModConfigSpec.DoubleValue CORN_MAZE_HAUNTED_SCARECROW_CHANCE;
     public static ModConfigSpec.BooleanValue CORN_COLLISION;
     public static ModConfigSpec.BooleanValue GENERATE_LILLIPUT_LANE;
     public static ModConfigSpec.BooleanValue DISABLE_BOTTLE_MILKING;
     public static ModConfigSpec.BooleanValue GRAPE_REQUIRE_FARMLAND;
     public static ModConfigSpec.IntValue SCARECROW_ENDERMAN_RADIUS;
+    public static ModConfigSpec.BooleanValue SCARECROW_HAUNTED_CROP_DRAIN;
+    public static ModConfigSpec.BooleanValue SCARECROW_HAUNTED_SCARE_MOBS;
+    public static ModConfigSpec.BooleanValue SCARECROW_HAUNTED_CROWS;
     public static ModConfigSpec.DoubleValue SALTED_HUNGER_BONUS;
     public static ModConfigSpec.DoubleValue SALTED_SATURATION_PENALTY;
     public static ModConfigSpec.IntValue SALT_ANIMAL_RADIUS;
@@ -75,9 +81,15 @@ public class Config {
 
         STACK_WATER_BOTTLES = flag("items.stackWaterBottles", true, "Whether water bottles should stack up to 16");
 
+        WATERING_CAN_RAIN_FILL = flag("items.wateringCanRainFill", true, "Whether watering cans in a player's inventory slowly refill while it's raining on the player. Placed watering cans always refill in the rain");
+
+        WATERING_CAN_WEATHERING = flag("items.wateringCanWeathering", true, "Whether watering cans in a player's inventory can weather while it's raining on the player. Placed watering cans always weather like copper");
+
         DISABLE_BOTTLE_MILKING = flag("items.disableBottleMilking", false, "Disables milking cows and goats with glass bottles. \n" + "Be aware that setting this can cause goat milk bottles to be unobtainable unless handled otherwise");
 
         GENERATE_CORN_MAZES = flag("worldgen.generateCornMazes", true, "Whether corn mazes should spawn in the world");
+
+        CORN_MAZE_HAUNTED_SCARECROW_CHANCE = range("worldgen.cornMazeHauntedScarecrowChance", 0.1D, 0.0D, 1.0D, "Chance for each scarecrow generated in a corn maze to be haunted.\n" + "Setting to 0 disables haunted scarecrows in corn mazes");
 
         CORN_COLLISION = flag("farming.cornCollision", true, "Whether grown corn stalks block movement. Set to false to let players and mobs walk through all corn.\n" + "Individual stalks can also be made passable by using a pitchfork on them. Keep this the same on the server and every client");
 
@@ -86,6 +98,12 @@ public class Config {
         GRAPE_REQUIRE_FARMLAND = flag("farming.grapeRequireFarmland", true, "Whether grapes on a trellis require farmland beneath the base of the column to grow and spread.\n" + "Set to false to let grapes grow anywhere, like the Vine and Rose Bush trellis plants.");
 
         SCARECROW_ENDERMAN_RADIUS = range("farming.scarecrowEndermanRadius", 12, 0, 32, "Radius around a scarecrow that calm Endermen get scared away from, teleporting somewhere else. Endermen that are angry at a player aren't affected.\n" + "Setting to 0 disables this");
+
+        SCARECROW_HAUNTED_CROP_DRAIN = flag("farming.hauntedScarecrowCropDrain", true, "Whether haunted scarecrows slow down and occasionally wither nearby crops");
+
+        SCARECROW_HAUNTED_SCARE_MOBS = flag("farming.hauntedScarecrowScareMobs", true, "Whether hostile mobs back away from haunted scarecrows at night");
+
+        SCARECROW_HAUNTED_CROWS = flag("farming.hauntedScarecrowCrows", true, "Whether crows perch on haunted scarecrows at night");
 
         TROUGH_ANIMAL_CAP = range("breeding.troughBreedingCap", 16, 1, 256, "Max animals in a 10-block radius before the food trough stops triggering breeding.");
 

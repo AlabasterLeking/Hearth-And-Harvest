@@ -1,0 +1,28 @@
+{
+  "parent": "hearthandharvest:crows/lightning_never_strikes_twice",
+  "criteria": {
+    "it_moved": {
+      "trigger": "hearthandharvest:scarecrow_moved"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.hearthandharvest.it_moved.desc"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "hearthandharvest:scarecrow"
+    },
+    "title": {
+      "translate": "advancement.hearthandharvest.it_moved"
+    }
+  },
+  "requirements": [
+    [
+      "it_moved"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

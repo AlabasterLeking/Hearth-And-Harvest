@@ -19,6 +19,7 @@ public class HHModTags {
     public static final TagKey<Block> TAPPABLE = modBlockTag("tappable");
 
     public static final TagKey<Item> CLEAVERS = modItemTag("cleavers");
+    public static final TagKey<Item> WATERING_CANS = modItemTag("watering_cans");
     public static final TagKey<Item> CORN_THINNING_TOOLS = modItemTag("corn_thinning_tools");
     public static final TagKey<Item> JAMS = modItemTag("jelly");
     public static final TagKey<Item> BOTTLES = modItemTag("bottles");
@@ -33,6 +34,7 @@ public class HHModTags {
     public static final TagKey<Item> BONEMEAL_SUBSTITUTES = modItemTag("bonemeal_substitutes");
     public static final TagKey<Item> BOTTLE_RACK_ITEMS = modItemTag("bottle_racks");
     public static final TagKey<Item> TRELLIS_ITEMS = modItemTag("trellises");
+    public static final TagKey<Item> VILLAGER_PICKS_UP = modItemTag("villager_picks_up");
 
     public static final TagKey<Block> CROW_EDIBLE_CROPS = modBlockTag("crow_edible_crops");
     public static final TagKey<Block> REPELS_CROWS = modBlockTag("repels_crows");

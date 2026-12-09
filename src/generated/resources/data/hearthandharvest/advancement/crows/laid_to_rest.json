@@ -1,0 +1,28 @@
+{
+  "parent": "hearthandharvest:crows/lightning_never_strikes_twice",
+  "criteria": {
+    "laid_to_rest": {
+      "trigger": "hearthandharvest:scarecrow_cured"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.hearthandharvest.laid_to_rest.desc"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "minecraft:hay_block"
+    },
+    "title": {
+      "translate": "advancement.hearthandharvest.laid_to_rest"
+    }
+  },
+  "requirements": [
+    [
+      "laid_to_rest"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

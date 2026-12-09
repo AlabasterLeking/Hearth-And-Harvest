@@ -1,6 +1,7 @@
 package alabaster.hearthandharvest.data;
 
 import alabaster.hearthandharvest.common.registry.HHDataMaps;
+import alabaster.hearthandharvest.common.registry.HHModBlocks;
 import alabaster.hearthandharvest.common.registry.HHModFluids;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import net.minecraft.core.HolderLookup;
@@ -14,6 +15,8 @@ import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
 import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
+import net.neoforged.neoforge.registries.datamaps.builtin.Oxidizable;
+import net.neoforged.neoforge.registries.datamaps.builtin.Waxable;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
 import java.util.concurrent.CompletableFuture;
@@ -26,6 +29,18 @@ public class DataMaps extends DataMapProvider
 
     @Override
     protected void gather() {
+
+        // Watering can weathering
+        builder(NeoForgeDataMaps.OXIDIZABLES)
+                .add(HHModBlocks.WATERING_CAN.get().builtInRegistryHolder(), new Oxidizable(HHModBlocks.EXPOSED_WATERING_CAN.get()), false)
+                .add(HHModBlocks.EXPOSED_WATERING_CAN.get().builtInRegistryHolder(), new Oxidizable(HHModBlocks.WEATHERED_WATERING_CAN.get()), false)
+                .add(HHModBlocks.WEATHERED_WATERING_CAN.get().builtInRegistryHolder(), new Oxidizable(HHModBlocks.OXIDIZED_WATERING_CAN.get()), false);
+
+        builder(NeoForgeDataMaps.WAXABLES)
+                .add(HHModBlocks.WATERING_CAN.get().builtInRegistryHolder(), new Waxable(HHModBlocks.WAXED_WATERING_CAN.get()), false)
+                .add(HHModBlocks.EXPOSED_WATERING_CAN.get().builtInRegistryHolder(), new Waxable(HHModBlocks.WAXED_EXPOSED_WATERING_CAN.get()), false)
+                .add(HHModBlocks.WEATHERED_WATERING_CAN.get().builtInRegistryHolder(), new Waxable(HHModBlocks.WAXED_WEATHERED_WATERING_CAN.get()), false)
+                .add(HHModBlocks.OXIDIZED_WATERING_CAN.get().builtInRegistryHolder(), new Waxable(HHModBlocks.WAXED_OXIDIZED_WATERING_CAN.get()), false);
 
         // Composter
         builder(NeoForgeDataMaps.COMPOSTABLES)

@@ -1,5 +1,7 @@
 package alabaster.hearthandharvest.common.block.entity;
 
+import alabaster.hearthandharvest.common.block.trellis.TrellisBlock;
+import alabaster.hearthandharvest.common.block.trellis.TrellisPlant;
 import alabaster.hearthandharvest.common.registry.HHModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -54,9 +56,21 @@ public class TrellisBlockEntity extends BlockEntity {
         sync();
     }
 
+    public void updateGlow() {
+        if (level == null || level.isClientSide()) return;
+        BlockState state = getBlockState();
+        if (!state.hasProperty(TrellisBlock.GLOWING)) return;
+        TrellisPlant data = TrellisPlant.get(level.registryAccess(), plant);
+        boolean glow = data != null && data.glows(age);
+        if (state.getValue(TrellisBlock.GLOWING) != glow) {
+            level.setBlock(worldPosition, state.setValue(TrellisBlock.GLOWING, glow), Block.UPDATE_ALL);
+        }
+    }
+
     private void sync() {
         setChanged();
         if (level != null && !level.isClientSide()) {
+            updateGlow();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
     }

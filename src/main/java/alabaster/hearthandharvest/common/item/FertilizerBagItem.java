@@ -7,6 +7,7 @@ import alabaster.hearthandharvest.common.block.trellis.TrellisPlant;
 import alabaster.hearthandharvest.common.registry.HHModDataComponents;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import alabaster.hearthandharvest.common.registry.HHModTriggers;
+import alabaster.hearthandharvest.common.tag.HHModTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -181,41 +182,48 @@ public class FertilizerBagItem extends Item {
     @Override
     public boolean overrideStackedOnOther(ItemStack bag, Slot slot, ClickAction action, Player player) {
         if (action != ClickAction.SECONDARY) return false;
-        ItemStack manure = slot.getItem();
-        int used = manureToAdd(bag, manure);
+        ItemStack fertilizer = slot.getItem();
+        int used = fertilizerToAdd(bag, fertilizer);
         if (used <= 0) return false;
-        manure.shrink(used);
-        slot.set(manure.isEmpty() ? ItemStack.EMPTY : manure);
-        refill(bag, used, player);
+        int charges = used * chargesPer(fertilizer);
+        fertilizer.shrink(used);
+        slot.set(fertilizer.isEmpty() ? ItemStack.EMPTY : fertilizer);
+        refill(bag, charges, player);
         return true;
     }
 
     @Override
     public boolean overrideOtherStackedOnMe(ItemStack bag, ItemStack other, Slot slot, ClickAction action, Player player, SlotAccess access) {
         if (action != ClickAction.SECONDARY || !slot.allowModification(player)) return false;
-        int used = manureToAdd(bag, other);
+        int used = fertilizerToAdd(bag, other);
         if (used <= 0) return false;
+        int charges = used * chargesPer(other);
         other.shrink(used);
         access.set(other.isEmpty() ? ItemStack.EMPTY : other);
-        refill(bag, used, player);
+        refill(bag, charges, player);
         return true;
     }
 
-    private static int manureToAdd(ItemStack bag, ItemStack manure) {
-        if (!manure.is(HHModItems.MANURE.get())) return 0;
-        int missing = MAX_CHARGES - getCharges(bag);
-        if (missing <= 0) return 0;
-        return Math.min(manure.getCount(), (missing + CHARGES_PER_MANURE - 1) / CHARGES_PER_MANURE);
+    private static int chargesPer(ItemStack fertilizer) {
+        return fertilizer.is(HHModItems.MANURE.get()) ? CHARGES_PER_MANURE : 1;
     }
 
-    private static void refill(ItemStack bag, int manure, Player player) {
-        setCharges(bag, getCharges(bag) + manure * CHARGES_PER_MANURE);
+    private static int fertilizerToAdd(ItemStack bag, ItemStack fertilizer) {
+        if (!fertilizer.is(HHModTags.BONEMEAL_SUBSTITUTES)) return 0;
+        int missing = MAX_CHARGES - getCharges(bag);
+        if (missing <= 0) return 0;
+        int per = chargesPer(fertilizer);
+        return Math.min(fertilizer.getCount(), (missing + per - 1) / per);
+    }
+
+    private static void refill(ItemStack bag, int charges, Player player) {
+        setCharges(bag, getCharges(bag) + charges);
         player.playSound(SoundEvents.BUNDLE_INSERT, 0.8F, 0.8F + player.level().getRandom().nextFloat() * 0.4F);
     }
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
-        return true;
+        return getCharges(stack) < MAX_CHARGES;
     }
 
     @Override

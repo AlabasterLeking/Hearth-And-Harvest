@@ -1,6 +1,7 @@
 package alabaster.hearthandharvest.data;
 
 import alabaster.hearthandharvest.HearthAndHarvest;
+import alabaster.hearthandharvest.common.item.WateringCans;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import alabaster.hearthandharvest.common.tag.HHCommonTags;
 import alabaster.hearthandharvest.common.tag.HHCompatibilityTags;
@@ -81,10 +82,13 @@ public class HHItemTags extends ItemTagsProvider {
         tag(CommonTags.Items.TOOLS_KNIFE)
                 .addTag(HHModTags.CLEAVERS);
 
+        tag(HHModTags.WATERING_CANS)
+                .add(WateringCans.itemArray());
+
         tag(Tags.Items.TOOLS)
                 .addTag(HHModTags.CLEAVERS)
+                .addTag(HHModTags.WATERING_CANS)
                 .add(HHModItems.PITCHFORK.get())
-                .add(HHModItems.WATERING_CAN.get())
                 .add(HHModItems.SEED_POUCH.get());
 
         tag(ItemTags.PIGLIN_LOVED)
@@ -353,6 +357,11 @@ public class HHItemTags extends ItemTagsProvider {
                 .add(HHModItems.COTTON_SEEDS.get())
                 .add(HHModItems.CORN_KERNELS.get())
                 .add(HHModItems.PEANUT.get());
+
+        tag(HHModTags.VILLAGER_PICKS_UP)
+                .add(HHModItems.COTTON.get())
+                .add(HHModItems.CORN.get())
+                .add(HHModItems.CORN_HUSK.get());
 
         tag(Tags.Items.CROPS)
                 .add(HHModItems.BLUEBERRIES.get())

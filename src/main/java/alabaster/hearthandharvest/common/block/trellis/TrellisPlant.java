@@ -35,7 +35,7 @@ import java.util.Optional;
 public record TrellisPlant(Ingredient plantingItem, int maxAge, float growthChance, Optional<Spread> spread,
                            Optional<TagKey<Block>> soil, Optional<Harvest> harvest, Optional<ItemStack> shearDrop,
                            boolean bonemealable, boolean crowEdible, Optional<Item> seasonItem,
-                           Optional<ContactEffect> contactEffect) {
+                           Optional<ContactEffect> contactEffect, Optional<Glow> glow) {
 
     public static final Codec<TrellisPlant> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Ingredient.CODEC_NONEMPTY.fieldOf("planting_item").forGetter(TrellisPlant::plantingItem),
@@ -48,7 +48,8 @@ public record TrellisPlant(Ingredient plantingItem, int maxAge, float growthChan
             Codec.BOOL.optionalFieldOf("bonemealable", false).forGetter(TrellisPlant::bonemealable),
             Codec.BOOL.optionalFieldOf("crow_edible", false).forGetter(TrellisPlant::crowEdible),
             BuiltInRegistries.ITEM.byNameCodec().optionalFieldOf("season_item").forGetter(TrellisPlant::seasonItem),
-            ContactEffect.CODEC.optionalFieldOf("contact_effect").forGetter(TrellisPlant::contactEffect)
+            ContactEffect.CODEC.optionalFieldOf("contact_effect").forGetter(TrellisPlant::contactEffect),
+            Glow.CODEC.optionalFieldOf("glow").forGetter(TrellisPlant::glow)
     ).apply(instance, TrellisPlant::new));
 
     public static final ResourceKey<Registry<TrellisPlant>> REGISTRY_KEY =
@@ -82,6 +83,10 @@ public record TrellisPlant(Ingredient plantingItem, int maxAge, float growthChan
 
     public boolean canHarvest(int age) {
         return harvest.isPresent() && isMature(age);
+    }
+
+    public boolean glows(int age) {
+        return glow.map(mode -> mode == Glow.ALWAYS || isMature(age)).orElse(false);
     }
 
     public record Spread(Pattern pattern, float chance, Optional<Integer> maxHeight) {
@@ -123,13 +128,32 @@ public record TrellisPlant(Ingredient plantingItem, int maxAge, float growthChan
 
     public enum Pattern implements StringRepresentable {
         CREEPING("creeping"),
-        CLIMBING("climbing");
+        CLIMBING("climbing"),
+        HANGING("hanging");
 
         public static final Codec<Pattern> CODEC = StringRepresentable.fromEnum(Pattern::values);
 
         private final String name;
 
         Pattern(String name) {
+            this.name = name;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return name;
+        }
+    }
+
+    public enum Glow implements StringRepresentable {
+        ALWAYS("always"),
+        MATURE("mature");
+
+        public static final Codec<Glow> CODEC = StringRepresentable.fromEnum(Glow::values);
+
+        private final String name;
+
+        Glow(String name) {
             this.name = name;
         }
 

@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:haunting",
+  "ingredients": [
+    {
+      "item": "hearthandharvest:scarecrow"
+    }
+  ],
+  "results": [
+    {
+      "id": "hearthandharvest:scarecrow",
+      "components": {
+        "minecraft:block_state": {
+          "haunted": "true"
+        }
+      }
+    }
+  ]
+}

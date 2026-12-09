@@ -33,7 +33,21 @@ public class HHModBlocks {
     public static final Supplier<Block> JUG = BLOCKS.register("jug",
             () -> new JugBlock(Block.Properties.ofFullCopy(Blocks.IRON_BARS).strength(2.0F, 3.0F).sound(SoundType.METAL)));
     public static final Supplier<Block> WATERING_CAN = BLOCKS.register("watering_can",
-            () -> new WateringCanBlock(Block.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY)));
+            () -> new WeatheringWateringCanBlock(WeatheringCopper.WeatherState.UNAFFECTED, wateringCan(MapColor.COLOR_ORANGE).randomTicks()));
+    public static final Supplier<Block> EXPOSED_WATERING_CAN = BLOCKS.register("exposed_watering_can",
+            () -> new WeatheringWateringCanBlock(WeatheringCopper.WeatherState.EXPOSED, wateringCan(MapColor.TERRACOTTA_LIGHT_GRAY).randomTicks()));
+    public static final Supplier<Block> WEATHERED_WATERING_CAN = BLOCKS.register("weathered_watering_can",
+            () -> new WeatheringWateringCanBlock(WeatheringCopper.WeatherState.WEATHERED, wateringCan(MapColor.WARPED_NYLIUM).randomTicks()));
+    public static final Supplier<Block> OXIDIZED_WATERING_CAN = BLOCKS.register("oxidized_watering_can",
+            () -> new WeatheringWateringCanBlock(WeatheringCopper.WeatherState.OXIDIZED, wateringCan(MapColor.WARPED_WART_BLOCK)));
+    public static final Supplier<Block> WAXED_WATERING_CAN = BLOCKS.register("waxed_watering_can",
+            () -> new WateringCanBlock(wateringCan(MapColor.COLOR_ORANGE)));
+    public static final Supplier<Block> WAXED_EXPOSED_WATERING_CAN = BLOCKS.register("waxed_exposed_watering_can",
+            () -> new WateringCanBlock(wateringCan(MapColor.TERRACOTTA_LIGHT_GRAY)));
+    public static final Supplier<Block> WAXED_WEATHERED_WATERING_CAN = BLOCKS.register("waxed_weathered_watering_can",
+            () -> new WateringCanBlock(wateringCan(MapColor.WARPED_NYLIUM)));
+    public static final Supplier<Block> WAXED_OXIDIZED_WATERING_CAN = BLOCKS.register("waxed_oxidized_watering_can",
+            () -> new WateringCanBlock(wateringCan(MapColor.WARPED_WART_BLOCK)));
     public static final Supplier<Block> TROUGH = BLOCKS.register("trough",
             () -> new TroughBlock(Block.Properties.ofFullCopy(Blocks.CAULDRON)));
     public static final Supplier<Block> SPRINKLER = BLOCKS.register("sprinkler",
@@ -419,4 +433,8 @@ public class HHModBlocks {
             () -> new WallBlock(Block.Properties.ofFullCopy(HHModBlocks.MANURE_BRICKS_BLOCK.get())));
     public static final Supplier<Block> POLISHED_MANURE_WALL = BLOCKS.register("polished_manure_wall",
             () -> new WallBlock(Block.Properties.ofFullCopy(HHModBlocks.POLISHED_MANURE.get())));
+
+    private static BlockBehaviour.Properties wateringCan(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(0.5F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY);
+    }
 }

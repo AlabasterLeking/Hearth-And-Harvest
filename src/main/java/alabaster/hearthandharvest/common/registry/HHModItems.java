@@ -101,6 +101,20 @@ public class HHModItems {
                     .attributes(PitchforkItem.createAttributes())));
     public static final Supplier<Item> WATERING_CAN = registerWithTab("watering_can",
             () -> new WateringCanItem(basicItem()));
+    public static final Supplier<Item> EXPOSED_WATERING_CAN = registerWithTab("exposed_watering_can",
+            () -> new WateringCanItem(basicItem()));
+    public static final Supplier<Item> WEATHERED_WATERING_CAN = registerWithTab("weathered_watering_can",
+            () -> new WateringCanItem(basicItem()));
+    public static final Supplier<Item> OXIDIZED_WATERING_CAN = registerWithTab("oxidized_watering_can",
+            () -> new WateringCanItem(basicItem()));
+    public static final Supplier<Item> WAXED_WATERING_CAN = ITEMS.register("waxed_watering_can",
+            () -> new WateringCanItem(basicItem()));
+    public static final Supplier<Item> WAXED_EXPOSED_WATERING_CAN = ITEMS.register("waxed_exposed_watering_can",
+            () -> new WateringCanItem(basicItem()));
+    public static final Supplier<Item> WAXED_WEATHERED_WATERING_CAN = ITEMS.register("waxed_weathered_watering_can",
+            () -> new WateringCanItem(basicItem()));
+    public static final Supplier<Item> WAXED_OXIDIZED_WATERING_CAN = ITEMS.register("waxed_oxidized_watering_can",
+            () -> new WateringCanItem(basicItem()));
     public static final Supplier<Item> SEED_POUCH = registerWithTab("seed_pouch",
             () -> new SeedPouchItem(basicItem().stacksTo(1)));
     public static final Supplier<Item> FERTILIZER_BAG = registerWithTab("fertilizer_bag",
@@ -566,7 +580,7 @@ public class HHModItems {
     public static final Supplier<Item> NEST = registerWithBlockTab("nest",
             () -> new BlockItem(HHModBlocks.NEST.get(), basicItem()));
     public static final Supplier<Item> SCARECROW = registerWithBlockTab("scarecrow",
-            () -> new BlockItem(HHModBlocks.SCARECROW.get(), basicItem()));
+            () -> new ScarecrowBlockItem(HHModBlocks.SCARECROW.get(), basicItem()));
     public static final Supplier<Item> TRELLIS = registerWithBlockTab("trellis",
             () -> new TrellisBlockItem(HHModBlocks.TRELLIS.get(), TrellisMaterial.STICK, basicItem()));
     public static final Supplier<Item> BAMBOO_TRELLIS = registerWithBlockTab("bamboo_trellis",

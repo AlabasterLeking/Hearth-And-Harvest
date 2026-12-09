@@ -1,5 +1,6 @@
 package alabaster.hearthandharvest.common.worldgen.structure.corn_maze;
 
+import alabaster.hearthandharvest.Config;
 import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.block.CornStalkBlock;
 import alabaster.hearthandharvest.common.block.ScarecrowBlock;
@@ -24,6 +25,7 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
@@ -217,9 +219,10 @@ public class CornMazeStructurePiece extends StructurePiece {
                                 chest.setLootTable(mazeLootKey(), random.nextLong());
                             }
                         } else if (roll < 0.6f) {
-                            level.setBlock(placePos,
-                                    HHModBlocks.SCARECROW.get().defaultBlockState()
-                                            .setValue(ScarecrowBlock.FACING, face), 2);
+                            BlockState scarecrow = HHModBlocks.SCARECROW.get().defaultBlockState()
+                                    .setValue(ScarecrowBlock.ROTATION, RotationSegment.convertToSegment(face));
+                            if (random.nextFloat() < Config.CORN_MAZE_HAUNTED_SCARECROW_CHANCE.get()) scarecrow = scarecrow.setValue(ScarecrowBlock.HAUNTED, true);
+                            level.setBlock(placePos, scarecrow, 2);
                         } else if (roll < 0.9f) {
                             level.setBlock(placePos, Blocks.HAY_BLOCK.defaultBlockState(), 2);
                         }

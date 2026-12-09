@@ -11,7 +11,8 @@
     "HorseHurtMixin",
     "BeeAccessor",
     "BeeGrowTrellisMixin",
-    "HarvestFarmlandMixin"
+    "HarvestFarmlandMixin",
+    "VillagerPickUpMixin"
   ],
   "client": [
     "HideBreakProgressMixin",

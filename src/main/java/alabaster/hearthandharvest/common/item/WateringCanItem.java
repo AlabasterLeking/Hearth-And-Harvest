@@ -2,8 +2,10 @@ package alabaster.hearthandharvest.common.item;
 
 import java.util.List;
 
+import alabaster.hearthandharvest.Config;
+import alabaster.hearthandharvest.common.block.entity.SprinklerBlockEntity;
 import alabaster.hearthandharvest.common.block.entity.WateringCanBlockEntity;
-import alabaster.hearthandharvest.common.registry.HHModBlocks;
+import alabaster.hearthandharvest.common.fluid.HHFluidHandling;
 import alabaster.hearthandharvest.common.registry.HHModDataComponents;
 import alabaster.hearthandharvest.common.tag.HHModTags;
 import net.minecraft.ChatFormatting;
@@ -14,12 +16,18 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.SlotAccess;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
@@ -27,11 +35,19 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+
+import javax.annotation.Nullable;
 
 public class WateringCanItem extends Item {
 
@@ -41,6 +57,10 @@ public class WateringCanItem extends Item {
     private static final int POUR_DELAY = 6;
     private static final int POUR_INTERVAL = 20;
     private static final float WATER_GROWTH_CHANCE = 0.33F;
+    public static final int RAIN_FILL_INTERVAL = 40;
+    private static final float RAIN_OXIDATION_CHANCE = 0.005F;
+    public static final int FERTILIZER_BAR_COLOR = 0xFF55C93A;
+    public static final int FERTILIZER_BAR_BACKGROUND = 0x64000000;
     public static final float SWAY_SPEED = Mth.TWO_PI / 30.0F;
 
     private static final int[][] AREA_OFFSETS = {
@@ -54,7 +74,7 @@ public class WateringCanItem extends Item {
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
-        return getWaterCharge(stack) > 0 || getBoneMealCharge(stack) > 0;
+        return getWaterCharge(stack) > 0;
     }
 
     @Override
@@ -64,10 +84,12 @@ public class WateringCanItem extends Item {
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        int totalCharge = getWaterCharge(stack) + getBoneMealCharge(stack);
-        return Math.round(13.0F * ((float) totalCharge / (MAX_WATER + MAX_BONEMEAL)));
+        return Math.round(13.0F * getWaterCharge(stack) / MAX_WATER);
     }
 
+    public static int getFertilizerBarWidth(ItemStack stack) {
+        return Math.round(13.0F * stack.getOrDefault(HHModDataComponents.BONEMEAL_LEVEL, 0) / MAX_BONEMEAL);
+    }
     @Override
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return slotChanged || !oldStack.is(newStack.getItem());
@@ -84,6 +106,36 @@ public class WateringCanItem extends Item {
     }
 
     @Override
+    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+        Player player = context.getPlayer();
+        if (player == null || player.isSecondaryUseActive() || getWaterCharge(stack) >= MAX_WATER) return InteractionResult.PASS;
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        BlockState state = level.getBlockState(pos);
+        if (state.is(Blocks.WATER_CAULDRON)) {
+            if (!level.isClientSide()) {
+                LayeredCauldronBlock.lowerFillLevel(state, level, pos);
+                fill(level, pos, stack, MAX_WATER);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide());
+        }
+        if (level.getFluidState(pos).is(FluidTags.WATER)) {
+            if (!level.isClientSide()) fill(level, pos, stack, MAX_WATER);
+            return InteractionResult.sidedSuccess(level.isClientSide());
+        }
+        IFluidHandler handler = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, context.getClickedFace());
+        if (handler == null) return InteractionResult.PASS;
+        FluidStack request = new FluidStack(Fluids.WATER, toMillibuckets(MAX_WATER - getWaterCharge(stack)));
+        FluidStack available = handler.drain(request, IFluidHandler.FluidAction.SIMULATE);
+        if (available.isEmpty()) return InteractionResult.PASS;
+        if (!level.isClientSide()) {
+            FluidStack drained = handler.drain(request, IFluidHandler.FluidAction.EXECUTE);
+            fill(level, pos, stack, toCharges(drained.getAmount()));
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    @Override
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
         if (player == null || !player.isSecondaryUseActive()) return InteractionResult.PASS;
@@ -91,7 +143,7 @@ public class WateringCanItem extends Item {
         if (!placeContext.canPlace()) return InteractionResult.PASS;
         Level level = context.getLevel();
         BlockPos pos = placeContext.getClickedPos();
-        BlockState state = HHModBlocks.WATERING_CAN.get().getStateForPlacement(placeContext);
+        BlockState state = WateringCans.blockFor(this).getStateForPlacement(placeContext);
         if (state == null || !level.isUnobstructed(state, pos, CollisionContext.of(player))) return InteractionResult.PASS;
         if (!level.isClientSide()) {
             level.setBlock(pos, state, Block.UPDATE_ALL_IMMEDIATE);
@@ -142,17 +194,14 @@ public class WateringCanItem extends Item {
                 }
             }
 
-            BlockHitResult hitResult = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
+            BlockHitResult hitResult = getPlayerPOVHitResult(level, player, ClipContext.Fluid.ANY);
             if (hitResult.getType() == HitResult.Type.BLOCK) {
                 BlockPos pos = hitResult.getBlockPos();
                 BlockState targetState = level.getBlockState(pos);
 
-                if (targetState.getBlock() == Blocks.WATER) {
+                if (level.getFluidState(pos).is(FluidTags.WATER)) {
                     if (getWaterCharge(canStack) < MAX_WATER) {
-                        if (!level.isClientSide()) {
-                            setWaterCharge(canStack, MAX_WATER);
-                            level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.PLAYERS, 1.0F, 1.0F);
-                        }
+                        if (!level.isClientSide()) fill(level, pos, canStack, MAX_WATER);
                         return InteractionResultHolder.sidedSuccess(canStack, level.isClientSide());
                     }
                 }
@@ -174,6 +223,11 @@ public class WateringCanItem extends Item {
                 }
             }
 
+            if (player.isInWater() && getWaterCharge(canStack) < MAX_WATER) {
+                if (!level.isClientSide()) fill(level, player.blockPosition(), canStack, MAX_WATER);
+                return InteractionResultHolder.sidedSuccess(canStack, level.isClientSide());
+            }
+
             if (getWaterCharge(canStack) > 0) {
                 player.startUsingItem(hand);
                 if (!level.isClientSide()) {
@@ -183,6 +237,110 @@ public class WateringCanItem extends Item {
             }
         }
         return InteractionResultHolder.pass(canStack);
+    }
+
+    @Override
+    public boolean overrideStackedOnOther(ItemStack stack, Slot slot, ClickAction action, Player player) {
+        if (action != ClickAction.SECONDARY || !slot.allowModification(player)) return false;
+        ItemStack waxed = wax(stack, slot.getItem(), player);
+        if (waxed != null) {
+            slot.set(slot.getItem().copyWithCount(slot.getItem().getCount() - 1));
+            player.containerMenu.setCarried(waxed);
+            return true;
+        }
+        ItemStack remainder = absorb(stack, slot.getItem(), player);
+        if (remainder == null) return false;
+        slot.set(remainder);
+        return true;
+    }
+
+    @Override
+    public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack other, Slot slot, ClickAction action, Player player, SlotAccess access) {
+        if (action != ClickAction.SECONDARY || !slot.allowModification(player)) return false;
+        ItemStack waxed = wax(stack, other, player);
+        if (waxed != null) {
+            access.set(other.copyWithCount(other.getCount() - 1));
+            slot.set(waxed);
+            return true;
+        }
+        ItemStack remainder = absorb(stack, other, player);
+        if (remainder == null) return false;
+        access.set(remainder);
+        return true;
+    }
+
+    @Nullable
+    private ItemStack wax(ItemStack can, ItemStack other, Player player) {
+        if (!other.is(Items.HONEYCOMB)) return null;
+        Item waxed = WateringCans.waxed(can.getItem()).orElse(null);
+        if (waxed == null) return null;
+        player.playSound(SoundEvents.HONEYCOMB_WAX_ON, 1.0F, 1.0F);
+        return can.transmuteCopy(waxed, 1);
+    }
+
+    @Nullable
+    private ItemStack absorb(ItemStack can, ItemStack other, Player player) {
+        if (other.isEmpty()) return null;
+        if (other.is(HHModTags.BONEMEAL_SUBSTITUTES)) {
+            int current = getBoneMealCharge(can);
+            if (current >= MAX_BONEMEAL || (current > 0 && getFertilizerItem(can) != other.getItem())) return null;
+            int added = Math.min(MAX_BONEMEAL - current, other.getCount());
+            setBoneMealCharge(can, current + added);
+            setFertilizerItem(can, other.getItem());
+            player.playSound(SoundEvents.BONE_MEAL_USE, 0.8F, 1.0F);
+            return other.copyWithCount(other.getCount() - added);
+        }
+        int missing = MAX_WATER - getWaterCharge(can);
+        if (missing <= 0 || other.getCount() != 1) return null;
+        ItemStack container = other.copy();
+        IFluidHandlerItem handler = container.getCapability(Capabilities.FluidHandler.ITEM);
+        if (handler == null) return null;
+        FluidStack drained = handler.drain(new FluidStack(Fluids.WATER, toMillibuckets(missing)), IFluidHandler.FluidAction.EXECUTE);
+        if (drained.isEmpty()) drained = handler.drain(new FluidStack(Fluids.WATER, HHFluidHandling.MB_BUCKET), IFluidHandler.FluidAction.EXECUTE);
+        if (drained.isEmpty()) return null;
+        addWater(can, toCharges(drained.getAmount()));
+        player.playSound(SoundEvents.BUCKET_FILL, 1.0F, 1.0F);
+        return handler.getContainer();
+    }
+
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        if (level.isClientSide() || level.getGameTime() % RAIN_FILL_INTERVAL != 0) return;
+        if (!level.isRainingAt(BlockPos.containing(entity.getEyePosition()))) return;
+        if (Config.WATERING_CAN_RAIN_FILL.get()) addWater(stack, 1);
+        if (!Config.WATERING_CAN_WEATHERING.get() || !(entity instanceof Player player) || player.isUsingItem() || level.random.nextFloat() >= RAIN_OXIDATION_CHANCE) return;
+        WateringCans.next(this).ifPresent(next -> replace(player.getInventory(), stack, stack.transmuteCopy(next, 1)));
+    }
+
+    private static void replace(Inventory inventory, ItemStack stack, ItemStack replacement) {
+        for (List<ItemStack> list : List.of(inventory.items, inventory.armor, inventory.offhand)) {
+            for (int i = 0; i < list.size(); i++) {
+                if (list.get(i) == stack) {
+                    list.set(i, replacement);
+                    return;
+                }
+            }
+        }
+    }
+
+    public static boolean addWater(ItemStack stack, int amount) {
+        int water = stack.getOrDefault(HHModDataComponents.WATER_LEVEL, 0);
+        if (water >= MAX_WATER) return false;
+        stack.set(HHModDataComponents.WATER_LEVEL, Math.min(MAX_WATER, water + amount));
+        return true;
+    }
+
+    private void fill(Level level, BlockPos pos, ItemStack stack, int amount) {
+        addWater(stack, amount);
+        level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.PLAYERS, 1.0F, 1.0F);
+    }
+
+    private static int toMillibuckets(int charges) {
+        return Mth.positiveCeilDiv(charges * HHFluidHandling.MB_BUCKET, MAX_WATER);
+    }
+
+    private static int toCharges(int millibuckets) {
+        return Mth.positiveCeilDiv(millibuckets * MAX_WATER, HHFluidHandling.MB_BUCKET);
     }
 
     @Override
@@ -244,6 +402,8 @@ public class WateringCanItem extends Item {
             plantPos.set(base.getX() + offset[0], base.getY(), base.getZ() + offset[1]);
             soilPos.set(plantPos.getX(), plantPos.getY() - 1, plantPos.getZ());
 
+            if (harden(level, plantPos) | harden(level, soilPos)) watered = true;
+
             BlockState soilState = level.getBlockState(soilPos);
             if (soilState.hasProperty(FarmBlock.MOISTURE)) {
                 watered = true;
@@ -270,7 +430,23 @@ public class WateringCanItem extends Item {
             }
         }
 
+        AABB area = new AABB(base.getX() - 1, base.getY() - 1, base.getZ() - 1, base.getX() + 2, base.getY() + 2, base.getZ() + 2);
+        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, area, LivingEntity::isOnFire)) {
+            target.clearFire();
+            level.playSound(null, target.blockPosition(), SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.PLAYERS, 0.7F, 1.6F);
+            watered = true;
+        }
+
         return watered ? used : -1;
+    }
+
+    private boolean harden(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof ConcretePowderBlock)) return false;
+        BlockState concrete = SprinklerBlockEntity.hardened(state);
+        if (concrete == null) return false;
+        level.setBlockAndUpdate(pos, concrete);
+        return true;
     }
 
     private boolean isExtinguishable(BlockState state) {
@@ -300,10 +476,6 @@ public class WateringCanItem extends Item {
 
     private int getWaterCharge(ItemStack stack) {
         return stack.getOrDefault(HHModDataComponents.WATER_LEVEL, 0);
-    }
-
-    private void setWaterCharge(ItemStack stack, int value) {
-        stack.set(HHModDataComponents.WATER_LEVEL, value);
     }
 
     private int getBoneMealCharge(ItemStack stack) {
@@ -343,6 +515,7 @@ public class WateringCanItem extends Item {
                         .append(Component.literal(": " + boneMealLevel + " / " + MAX_BONEMEAL))
                         .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC)
         );
+        tooltipComponents.add(Component.translatable("tooltip.hearthandharvest.watering_can.refill").withStyle(ChatFormatting.DARK_GRAY));
 
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
     }

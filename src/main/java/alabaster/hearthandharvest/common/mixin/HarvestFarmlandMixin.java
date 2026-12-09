@@ -1,6 +1,6 @@
 package alabaster.hearthandharvest.common.mixin;
 
-import alabaster.hearthandharvest.common.VillagerFarming;
+import alabaster.hearthandharvest.common.utilities.VillagerFarming;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.BlockPosTracker;

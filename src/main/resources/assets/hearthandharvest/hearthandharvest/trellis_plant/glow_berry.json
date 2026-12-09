@@ -1,0 +1,6 @@
+{
+  "stages": [
+    "hearthandharvest:block/glow_berry_vine",
+    "hearthandharvest:block/glow_berry_vine_ripe"
+  ]
+}

@@ -231,6 +231,10 @@ public class Advancements extends AdvancementProvider {
             task(robbery, "crows/stash_found", Items.GOLD_NUGGET, trigger(HHModTriggers.CROW_STASH_FOUND));
 
             hidden(scarecrow, "crows/murder_scene", HHModItems.CROW_FEATHER.get(), trigger(HHModTriggers.CROW_FLOCK_ALARM));
+            AdvancementHolder haunted = hidden(scarecrow, "crows/lightning_never_strikes_twice", HHModItems.SCARECROW.get(), trigger(HHModTriggers.HAUNTED_SCARECROW));
+            hidden(haunted, "crows/it_moved", HHModItems.SCARECROW.get(), trigger(HHModTriggers.SCARECROW_MOVED));
+            hidden(haunted, "crows/birds_of_a_feather", HHModItems.CROW_FEATHER.get(), trigger(HHModTriggers.SCARECROW_CROWS));
+            hidden(haunted, "crows/laid_to_rest", Items.HAY_BLOCK, trigger(HHModTriggers.SCARECROW_CURED));
             goal(scarecrow, "crows/trust_fall", HHModItems.CORN_KERNELS.get(), trigger(HHModTriggers.CROW_FULL_TRUST));
 
             AdvancementHolder tamed = goal(scarecrow, "crows/caw_panion", HHModItems.CORN_KERNELS.get(),

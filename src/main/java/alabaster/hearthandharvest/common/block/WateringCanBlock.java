@@ -1,8 +1,8 @@
 package alabaster.hearthandharvest.common.block;
 
 import alabaster.hearthandharvest.common.block.entity.WateringCanBlockEntity;
+import alabaster.hearthandharvest.common.item.WateringCans;
 import alabaster.hearthandharvest.common.registry.HHModBlockEntities;
-import alabaster.hearthandharvest.common.registry.HHModItems;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,6 +21,8 @@ import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -80,6 +82,11 @@ public class WateringCanBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!(newState.getBlock() instanceof WateringCanBlock)) super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!player.isShiftKeyDown() || !(level.getBlockEntity(pos) instanceof WateringCanBlockEntity can)) return InteractionResult.PASS;
         if (!level.isClientSide()) {
@@ -96,18 +103,24 @@ public class WateringCanBlock extends BaseEntityBlock {
         if (builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof WateringCanBlockEntity can) {
             return List.of(can.getCan());
         }
-        return List.of(new ItemStack(HHModItems.WATERING_CAN.get()));
+        return List.of(new ItemStack(WateringCans.itemFor(this)));
     }
 
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
         if (level.getBlockEntity(pos) instanceof WateringCanBlockEntity can) return can.getCan();
-        return new ItemStack(HHModItems.WATERING_CAN.get());
+        return new ItemStack(WateringCans.itemFor(this));
     }
 
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return HHModBlockEntities.WATERING_CAN.get().create(pos, state);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide() ? null : createTickerHelper(type, HHModBlockEntities.WATERING_CAN.get(), WateringCanBlockEntity::serverTick);
     }
 }

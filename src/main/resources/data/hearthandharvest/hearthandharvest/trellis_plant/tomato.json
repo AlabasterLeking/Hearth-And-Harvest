@@ -9,7 +9,7 @@
     "chance": 0.142857,
     "max_height": 3
   },
-  "soil": "#c:villager_farmlands",
+  "soil": "#neoforge:villager_farmlands",
   "harvest": {
     "item": "farmersdelight:tomato",
     "count": {
