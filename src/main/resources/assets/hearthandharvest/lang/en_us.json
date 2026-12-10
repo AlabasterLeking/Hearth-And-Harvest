@@ -106,6 +106,10 @@
   "hearthandharvest.jade.sprinkler.empty": "Out of water",
   "config.jade.plugin_hearthandharvest.sprinkler": "Sprinkler",
   "config.jade.plugin_hearthandharvest.scarecrow": "Scarecrows",
+  "hearthandharvest.jade.watering_can.water": "Water: %s / %s",
+  "hearthandharvest.jade.watering_can.fertilizer": "%s: %s / %s",
+  "hearthandharvest.jade.watering_can.raining": "Filling from the rain",
+  "config.jade.plugin_hearthandharvest.watering_can": "Watering Cans",
 
   "block.hearthandharvest.nest": "Nest",
   "block.hearthandharvest.hay_rug": "Hay Rug",
@@ -154,9 +158,12 @@
 
   "item.hearthandharvest.seed_pouch": "Seed Pouch",
   "tooltip.hearthandharvest.seed_pouch.empty": "Empty",
-  "tooltip.hearthandharvest.seed_pouch.contents": "%1$s: %2$s",
+  "tooltip.hearthandharvest.seed_pouch.contents": "%1$s: %2$s / %3$s",
   "tooltip.hearthandharvest.seed_pouch.area": "Area",
   "tooltip.hearthandharvest.seed_pouch.planting_area": "Planting area",
+  "tooltip.hearthandharvest.seed_pouch.refill": "Right-click with seeds to fill, or with an empty hand to take some out",
+  "tooltip.hearthandharvest.seed_pouch.change_area": "Sneak and use to change the planting area",
+  "tooltip.hearthandharvest.seed_pouch.empty_use": "The pouch needs more seeds",
 
   "item.hearthandharvest.horseshoe": "Horseshoe",
   "hearthandharvest.subtitles.horseshoe.throw": "Horseshoe thrown",

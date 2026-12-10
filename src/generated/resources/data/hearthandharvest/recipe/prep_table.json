@@ -8,13 +8,14 @@
     "C": {
       "item": "minecraft:crafting_table"
     },
-    "s": {
-      "item": "minecraft:smooth_stone_slab"
+    "i": {
+      "tag": "c:ingots/iron"
     }
   },
   "pattern": [
-    "sss",
-    "BCB"
+    "iii",
+    "BCB",
+    "BBB"
   ],
   "result": {
     "count": 1,

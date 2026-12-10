@@ -6,6 +6,7 @@ import alabaster.hearthandharvest.common.block.CrateBlock;
 import alabaster.hearthandharvest.common.block.JarBlock;
 import alabaster.hearthandharvest.common.block.ScarecrowBlock;
 import alabaster.hearthandharvest.common.block.SprinklerBlock;
+import alabaster.hearthandharvest.common.block.WateringCanBlock;
 import alabaster.hearthandharvest.common.block.trellis.TrellisBlock;
 import net.minecraft.resources.ResourceLocation;
 import snownee.jade.api.IWailaClientRegistration;
@@ -21,6 +22,7 @@ public class JadePlugin implements IWailaPlugin {
     public static final ResourceLocation CRATE = ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "crate");
     public static final ResourceLocation SCARECROW = ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "scarecrow");
     public static final ResourceLocation SPRINKLER = ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "sprinkler");
+    public static final ResourceLocation WATERING_CAN = ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "watering_can");
 
     @Override
     public void registerClient(IWailaClientRegistration registration) {
@@ -31,5 +33,6 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(CrateProvider.INSTANCE, CrateBlock.class);
         registration.registerBlockComponent(ScarecrowProvider.INSTANCE, ScarecrowBlock.class);
         registration.registerBlockComponent(SprinklerProvider.INSTANCE, SprinklerBlock.class);
+        registration.registerBlockComponent(WateringCanProvider.INSTANCE, WateringCanBlock.class);
     }
 }

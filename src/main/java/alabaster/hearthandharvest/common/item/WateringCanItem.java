@@ -52,8 +52,8 @@ import javax.annotation.Nullable;
 public class WateringCanItem extends Item {
 
     // Maximum water and bone meal charges.
-    private static final int MAX_WATER = 64;
-    private static final int MAX_BONEMEAL = 32;
+    public static final int MAX_WATER = 64;
+    public static final int MAX_BONEMEAL = 32;
     private static final int POUR_DELAY = 6;
     private static final int POUR_INTERVAL = 20;
     private static final float WATER_GROWTH_CHANCE = 0.33F;

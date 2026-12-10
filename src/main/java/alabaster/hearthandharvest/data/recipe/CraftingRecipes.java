@@ -155,11 +155,12 @@ public class CraftingRecipes
                 .unlockedBy("has_brick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.BRICK))
                 .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, HHModBlocks.PREP_TABLE.get())
-                .pattern("sss")
+                .pattern("iii")
                 .pattern("BCB")
-                .define('s', Items.SMOOTH_STONE_SLAB)
-                .define('B', Items.BRICK)
+                .pattern("BBB")
+                .define('i', Tags.Items.INGOTS_IRON)
                 .define('C', Items.CRAFTING_TABLE)
+                .define('B', Items.BRICK)
                 .unlockedBy("has_crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(Items.CRAFTING_TABLE))
                 .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, HHModBlocks.DRAWER.get())

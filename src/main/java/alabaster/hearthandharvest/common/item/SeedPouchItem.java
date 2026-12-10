@@ -58,7 +58,12 @@ public class SeedPouchItem extends Item {
             return InteractionResult.PASS;
         }
 
-        if (contents == null || contents.count() == 0) return InteractionResult.PASS;
+        if (contents == null || contents.count() == 0) {
+            if (level.isClientSide() && player != null) {
+                player.displayClientMessage(Component.translatable("tooltip.hearthandharvest.seed_pouch.empty_use"), true);
+            }
+            return InteractionResult.FAIL;
+        }
         if (level.isClientSide()) return InteractionResult.SUCCESS;
 
         Item seedItem = contents.seedType();
@@ -158,7 +163,7 @@ public class SeedPouchItem extends Item {
         SeedPouchContents contents = stack.get(HHModDataComponents.SEED_POUCH_CONTENTS.get());
         if (contents != null && contents.count() > 0) {
             components.add(Component.translatable("tooltip.hearthandharvest.seed_pouch.contents",
-                    Component.translatable(contents.seedType().getDescriptionId()), contents.count()).withStyle(ChatFormatting.GREEN));
+                    Component.translatable(contents.seedType().getDescriptionId()), contents.count(), SeedPouchContents.MAX_COUNT).withStyle(ChatFormatting.GREEN));
             components.add(
                     Component.translatable("tooltip.hearthandharvest.seed_pouch.area")
                             .append(Component.literal(": " + SeedPouchContents.AREA_NAMES[contents.plantRadius()]))
@@ -167,6 +172,8 @@ public class SeedPouchItem extends Item {
         } else {
             components.add(Component.translatable("tooltip.hearthandharvest.seed_pouch.empty").withStyle(ChatFormatting.GRAY));
         }
+        components.add(Component.translatable("tooltip.hearthandharvest.seed_pouch.refill").withStyle(ChatFormatting.DARK_GRAY));
+        components.add(Component.translatable("tooltip.hearthandharvest.seed_pouch.change_area").withStyle(ChatFormatting.DARK_GRAY));
         super.appendHoverText(stack, context, components, flag);
     }
 

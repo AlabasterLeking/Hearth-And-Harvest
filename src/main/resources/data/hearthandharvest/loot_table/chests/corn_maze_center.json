@@ -7,12 +7,12 @@
         {
           "type": "minecraft:item",
           "name": "hearthandharvest:corn_bread",
-          "weight": 10
+          "weight": 8
         },
         {
           "type": "minecraft:item",
           "name": "hearthandharvest:popcorn",
-          "weight": 10
+          "weight": 8
         },
         {
           "type": "minecraft:item",
@@ -29,6 +29,14 @@
         },
         {
           "type": "minecraft:item",
+          "name": "hearthandharvest:cooked_corn_on_the_cob",
+          "weight": 6,
+          "functions": [
+            { "function": "minecraft:set_count", "count": { "min": 1, "max": 3 } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
           "name": "hearthandharvest:corn_stew",
           "weight": 6
         },
@@ -39,31 +47,48 @@
         },
         {
           "type": "minecraft:item",
+          "name": "hearthandharvest:taco",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
           "name": "hearthandharvest:cider_donut",
           "weight": 7
         },
         {
           "type": "minecraft:item",
           "name": "hearthandharvest:caramel_apple",
-          "weight": 8
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:cotton_candy",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:smore",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:peanut_butter_cookie",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:trail_mix",
+          "weight": 4
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:pumpkin_pie",
-          "weight": 8
-        },
-        {
-          "type": "minecraft:item",
-          "name": "farmersdelight:rice",
-          "weight": 6,
-          "functions": [
-            { "function": "minecraft:set_count", "count": { "min": 2, "max": 5 } }
-          ]
+          "weight": 6
         },
         {
           "type": "minecraft:item",
           "name": "farmersdelight:straw",
-          "weight": 6,
+          "weight": 4,
           "functions": [
             { "function": "minecraft:set_count", "count": { "min": 2, "max": 5 } }
           ]
@@ -75,33 +100,43 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "hearthandharvest:moonshine",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
           "name": "hearthandharvest:hard_cider",
-          "weight": 12
-        },
-        {
-          "type": "minecraft:item",
-          "name": "hearthandharvest:corn_crate",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "hearthandharvest:apple_jam",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "hearthandharvest:watering_can",
+          "name": "hearthandharvest:moonshine",
           "weight": 8
         },
         {
           "type": "minecraft:item",
+          "name": "hearthandharvest:beer",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:mead",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:root_beer",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:corn_crate",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:apple_jam",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:emerald",
-          "weight": 8,
+          "weight": 10,
           "functions": [
             { "function": "minecraft:set_count", "count": { "min": 2, "max": 6 } }
           ]
@@ -109,7 +144,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_ingot",
-          "weight": 15,
+          "weight": 12,
           "functions": [
             { "function": "minecraft:set_count", "count": { "min": 2, "max": 6 } }
           ]
@@ -117,33 +152,107 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:gold_nugget",
-          "weight": 12,
+          "weight": 10,
           "functions": [
             { "function": "minecraft:set_count", "count": { "min": 3, "max": 8 } }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "farmersdelight:iron_knife",
-          "weight": 10
+          "name": "minecraft:name_tag",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:saddle",
+          "weight": 4
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_book",
+          "weight": 4,
+          "functions": [
+            { "function": "minecraft:enchant_randomly" }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:seed_pouch",
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "hearthandharvest:seed_pouch_contents": { "seed_type": "hearthandharvest:corn_kernels", "count": 64 }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:fertilizer_bag",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:farmers_hat",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:watering_can",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:exposed_watering_can",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:sprinkler",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:pitchfork",
+          "weight": 4,
+          "functions": [
+            { "function": "minecraft:set_damage", "damage": { "min": 0.5, "max": 0.9 } }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:golden_cleaver",
           "weight": 3,
           "functions": [
+            { "function": "minecraft:set_damage", "damage": { "min": 0.4, "max": 0.8 } },
             { "function": "minecraft:enchant_randomly" }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:name_tag",
-          "weight": 6
+          "name": "hearthandharvest:iron_cleaver",
+          "weight": 4,
+          "functions": [
+            { "function": "minecraft:set_damage", "damage": { "min": 0.2, "max": 0.5 } },
+            { "function": "minecraft:enchant_randomly" }
+          ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:saddle",
-          "weight": 5
+          "name": "minecraft:golden_apple",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hearthandharvest:scarecrow",
+          "weight": 2
         }
       ]
     }
