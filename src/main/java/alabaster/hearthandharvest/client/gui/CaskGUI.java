@@ -6,26 +6,15 @@ import alabaster.hearthandharvest.common.utilities.HHTextUtils;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
-import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ClickType;
-import net.minecraft.world.inventory.Slot;
 
-import javax.annotation.Nonnull;
 import java.awt.*;
-import java.util.function.BooleanSupplier;
 
-public class CaskGUI extends AbstractContainerScreen<CaskMenu> implements RecipeUpdateListener {
+public class CaskGUI extends HHRecipeBookScreen<CaskMenu> {
     private static final ResourceLocation BACKGROUND_TEXTURE = ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "textures/gui/cask_gui.png");
-
-    private static final WidgetSprites RECIPE_BUTTON = new WidgetSprites(ResourceLocation.withDefaultNamespace("recipe_book/button"), ResourceLocation.withDefaultNamespace("recipe_book/button_highlighted"));
 
     public static final Rectangle DIM_LIGHT = new Rectangle(72, 13, 13, 16);
     public static final Rectangle MEDIUM_LIGHT = new Rectangle(72, 13, 13, 16);
@@ -37,18 +26,12 @@ public class CaskGUI extends AbstractContainerScreen<CaskMenu> implements Recipe
     private static final int RIGHT_BUBBLE_U = 186;
     private static final int BUBBLE_V_BOTTOM = 111;
 
-    private final CaskRecipeBookComponent recipeBookComponent = new CaskRecipeBookComponent();
-    private boolean widthTooNarrow;
-
     private static final Rectangle TIMER_ICON = new Rectangle(94, 16, 8, 11);
 
     private static final int SEAL_BUTTON_X = 66;
     private static final int SEAL_BUTTON_Y = 56;
     private static final int SEAL_BUTTON_WIDTH = 44;
     private static final int SEAL_BUTTON_HEIGHT = 16;
-
-    private static final int RECIPE_BUTTON_X = 78;
-    private static final int RECIPE_BUTTON_Y = 33;
 
     private static final int LOCKED_AREA_SIZE = 36;
     private static final int LOCKED_SLOT_COLOR = 0x80C6C6C6;
@@ -60,23 +43,12 @@ public class CaskGUI extends AbstractContainerScreen<CaskMenu> implements Recipe
     private Button sealButton;
 
     public CaskGUI(CaskMenu menu, Inventory playerInventory, Component title) {
-        super(menu, playerInventory, title);
+        super(menu, playerInventory, title, new HHRecipeBookComponent("cask", "container.recipe_book.ageable"), 78, 33);
     }
 
     @Override
-    public void init() {
-        super.init();
-        this.widthTooNarrow = this.width < 379;
+    protected void initWidgets() {
         this.titleLabelX = 8;
-        this.recipeBookComponent.init(this.width, this.height, this.minecraft, this.widthTooNarrow, this.menu);
-        this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
-        this.addRenderableWidget(new RecipeBookToggle(this.leftPos + RECIPE_BUTTON_X, this.topPos + RECIPE_BUTTON_Y, this.recipeBookComponent::isVisible, (button) ->
-        {
-            this.recipeBookComponent.toggleVisibility();
-            this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
-            button.setPosition(this.leftPos + RECIPE_BUTTON_X, this.topPos + RECIPE_BUTTON_Y);
-            updateSealButton();
-        }));
         this.sealButton = this.addRenderableWidget(Button.builder(sealButtonLabel(), button -> {
                     if (this.minecraft != null && this.minecraft.gameMode != null) {
                         this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, CaskMenu.SEAL_BUTTON_ID);
@@ -85,14 +57,11 @@ public class CaskGUI extends AbstractContainerScreen<CaskMenu> implements Recipe
                 .bounds(this.leftPos + SEAL_BUTTON_X, this.topPos + SEAL_BUTTON_Y, SEAL_BUTTON_WIDTH, SEAL_BUTTON_HEIGHT)
                 .build());
         updateSealButton();
-        this.addWidget(this.recipeBookComponent);
-        this.setInitialFocus(this.recipeBookComponent);
     }
 
     @Override
-    protected void containerTick() {
-        super.containerTick();
-        this.recipeBookComponent.tick();
+    protected void onScreenMoved() {
+        updateSealButton();
     }
 
     @Override
@@ -145,18 +114,8 @@ public class CaskGUI extends AbstractContainerScreen<CaskMenu> implements Recipe
         int remaining = this.menu.getRemainingSeconds();
         Component text = remaining <= 0
                 ? Component.translatable("container.hearthandharvest.cask.idle")
-                : Component.translatable("container.hearthandharvest.cask.remaining", formatDuration(remaining));
+                : Component.translatable("container.hearthandharvest.cask.remaining", HHTextUtils.formatDuration(remaining));
         gui.renderTooltip(this.font, text, mouseX, mouseY);
-    }
-
-    private static Component formatDuration(int seconds) {
-        if (seconds >= 3600) {
-            return Component.translatable("container.hearthandharvest.cask.hours", seconds / 3600, (seconds % 3600) / 60);
-        }
-        if (seconds >= 60) {
-            return Component.translatable("container.hearthandharvest.cask.minutes", seconds / 60);
-        }
-        return Component.translatable("container.hearthandharvest.cask.seconds", seconds);
     }
 
     private void renderLightTooltip(GuiGraphics gui, int mouseX, int mouseY) {
@@ -172,7 +131,6 @@ public class CaskGUI extends AbstractContainerScreen<CaskMenu> implements Recipe
             gui.renderTooltip(font, HHTextUtils.getTranslation(key), mouseX, mouseY);
         }
     }
-
 
     private Component sealButtonLabel() {
         return Component.translatable(this.menu.blockEntity.isSealed()
@@ -190,21 +148,16 @@ public class CaskGUI extends AbstractContainerScreen<CaskMenu> implements Recipe
     }
 
     @Override
-    public void render(GuiGraphics gui, final int mouseX, final int mouseY, float partialTicks) {
+    public void render(GuiGraphics gui, int mouseX, int mouseY, float partialTicks) {
         updateSealButton();
-        if (this.recipeBookComponent.isVisible() && this.widthTooNarrow) {
-            this.renderBackground(gui, mouseX, mouseY, partialTicks);
-            this.recipeBookComponent.render(gui, mouseX, mouseY, partialTicks);
-        } else {
-            super.render(gui, mouseX, mouseY, partialTicks);
-            this.recipeBookComponent.render(gui, mouseX, mouseY, partialTicks);
-            this.recipeBookComponent.renderGhostRecipe(gui, this.leftPos, this.topPos, false, partialTicks);
-        }
+        super.render(gui, mouseX, mouseY, partialTicks);
+    }
+
+    @Override
+    protected void renderExtras(GuiGraphics gui, int mouseX, int mouseY) {
         this.renderLockedSlots(gui);
-        this.renderTooltip(gui, mouseX, mouseY);
         this.renderLightTooltip(gui, mouseX, mouseY);
         this.renderProgressTooltip(gui, mouseX, mouseY);
-        this.recipeBookComponent.renderTooltip(gui, this.leftPos, this.topPos, mouseX, mouseY);
     }
 
     @Override
@@ -217,54 +170,5 @@ public class CaskGUI extends AbstractContainerScreen<CaskMenu> implements Recipe
         super.renderLabels(gui, mouseX, mouseY);
         gui.drawString(this.font, this.playerInventoryTitle, 8, (this.imageHeight - 96 + 2), 4210752, false);
 
-    }
-
-    @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int buttonId) {
-        if (this.recipeBookComponent.mouseClicked(mouseX, mouseY, buttonId)) {
-            this.setFocused(this.recipeBookComponent);
-            return true;
-        }
-        return this.widthTooNarrow && this.recipeBookComponent.isVisible() || super.mouseClicked(mouseX, mouseY, buttonId);
-    }
-
-    @Override
-    protected boolean hasClickedOutside(double mouseX, double mouseY, int x, int y, int buttonIdx) {
-        boolean flag = mouseX < (double) x || mouseY < (double) y || mouseX >= (double) (x + this.imageWidth) || mouseY >= (double) (y + this.imageHeight);
-        return flag && this.recipeBookComponent.hasClickedOutside(mouseX, mouseY, this.leftPos, this.topPos, this.imageWidth, this.imageHeight, buttonIdx);
-    }
-
-    @Override
-    protected void slotClicked(Slot slot, int mouseX, int mouseY, ClickType clickType) {
-        super.slotClicked(slot, mouseX, mouseY, clickType);
-        this.recipeBookComponent.slotClicked(slot);
-    }
-
-    @Override
-    public void recipesUpdated() {
-        this.recipeBookComponent.recipesUpdated();
-    }
-
-    @Override
-    @Nonnull
-    public RecipeBookComponent getRecipeBookComponent() {
-        return this.recipeBookComponent;
-    }
-
-    private static class RecipeBookToggle extends ImageButton {
-        private static final ResourceLocation CLOSED = ResourceLocation.withDefaultNamespace("recipe_book/button");
-        private static final ResourceLocation OPEN = ResourceLocation.withDefaultNamespace("recipe_book/button_highlighted");
-
-        private final BooleanSupplier bookOpen;
-
-        RecipeBookToggle(int x, int y, BooleanSupplier bookOpen, OnPress onPress) {
-            super(x, y, 20, 18, RECIPE_BUTTON, onPress);
-            this.bookOpen = bookOpen;
-        }
-
-        @Override
-        public void renderWidget(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
-            gui.blitSprite(this.bookOpen.getAsBoolean() ? OPEN : CLOSED, this.getX(), this.getY(), this.width, this.height);
-        }
     }
 }

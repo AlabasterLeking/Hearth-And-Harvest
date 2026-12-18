@@ -7,6 +7,34 @@
     "hearthandharvest:apple_jam",
     "hearthandharvest:glow_berry_jam",
     "hearthandharvest:sweet_berry_jam",
-    "hearthandharvest:melon_jam"
+    "hearthandharvest:melon_jam",
+    {
+      "id": "hearthandharvest:plum_jam",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:currant_jam",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:orange_marmalade",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:strawberry_jam",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:passion_fruit_jam",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:dragon_fruit_jam",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:banana_jam",
+      "required": false
+    }
   ]
 }

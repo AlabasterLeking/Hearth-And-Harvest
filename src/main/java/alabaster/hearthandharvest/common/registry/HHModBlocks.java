@@ -1,13 +1,23 @@
 package alabaster.hearthandharvest.common.registry;
 
+import alabaster.hearthandharvest.integration.HHCompat;
 import alabaster.hearthandharvest.HearthAndHarvest;
+import alabaster.hearthandharvest.common.HHWoodTypes;
 import alabaster.hearthandharvest.common.block.*;
+import alabaster.hearthandharvest.common.block.tree.FruitLeavesBlock;
+import alabaster.hearthandharvest.common.block.tree.HangingFruitBlock;
+import alabaster.hearthandharvest.common.block.tree.PlacedFruitBlock;
+import alabaster.hearthandharvest.common.block.tree.ThinLogBlock;
 import alabaster.hearthandharvest.common.block.trellis.LegacyCropTrellisBlock;
 import alabaster.hearthandharvest.common.block.trellis.TrellisBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.*;
+import alabaster.hearthandharvest.common.worldgen.HHTreeGrowers;
+import alabaster.hearthandharvest.integration.SereneSeasonsCompat;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.fml.ModList;
@@ -33,21 +43,21 @@ public class HHModBlocks {
     public static final Supplier<Block> JUG = BLOCKS.register("jug",
             () -> new JugBlock(Block.Properties.ofFullCopy(Blocks.IRON_BARS).strength(2.0F, 3.0F).sound(SoundType.METAL)));
     public static final Supplier<Block> WATERING_CAN = BLOCKS.register("watering_can",
-            () -> new WeatheringWateringCanBlock(WeatheringCopper.WeatherState.UNAFFECTED, wateringCan(MapColor.COLOR_ORANGE).randomTicks()));
+            () -> new WeatheringWateringCanBlock(WeatheringCopper.WeatherState.UNAFFECTED, Block.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY).randomTicks()));
     public static final Supplier<Block> EXPOSED_WATERING_CAN = BLOCKS.register("exposed_watering_can",
-            () -> new WeatheringWateringCanBlock(WeatheringCopper.WeatherState.EXPOSED, wateringCan(MapColor.TERRACOTTA_LIGHT_GRAY).randomTicks()));
+            () -> new WeatheringWateringCanBlock(WeatheringCopper.WeatherState.EXPOSED, Block.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).strength(0.5F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY).randomTicks()));
     public static final Supplier<Block> WEATHERED_WATERING_CAN = BLOCKS.register("weathered_watering_can",
-            () -> new WeatheringWateringCanBlock(WeatheringCopper.WeatherState.WEATHERED, wateringCan(MapColor.WARPED_NYLIUM).randomTicks()));
+            () -> new WeatheringWateringCanBlock(WeatheringCopper.WeatherState.WEATHERED, Block.Properties.of().mapColor(MapColor.WARPED_NYLIUM).strength(0.5F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY).randomTicks()));
     public static final Supplier<Block> OXIDIZED_WATERING_CAN = BLOCKS.register("oxidized_watering_can",
-            () -> new WeatheringWateringCanBlock(WeatheringCopper.WeatherState.OXIDIZED, wateringCan(MapColor.WARPED_WART_BLOCK)));
+            () -> new WeatheringWateringCanBlock(WeatheringCopper.WeatherState.OXIDIZED, Block.Properties.of().mapColor(MapColor.WARPED_WART_BLOCK).strength(0.5F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final Supplier<Block> WAXED_WATERING_CAN = BLOCKS.register("waxed_watering_can",
-            () -> new WateringCanBlock(wateringCan(MapColor.COLOR_ORANGE)));
+            () -> new WateringCanBlock(Block.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final Supplier<Block> WAXED_EXPOSED_WATERING_CAN = BLOCKS.register("waxed_exposed_watering_can",
-            () -> new WateringCanBlock(wateringCan(MapColor.TERRACOTTA_LIGHT_GRAY)));
+            () -> new WateringCanBlock(Block.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_GRAY).strength(0.5F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final Supplier<Block> WAXED_WEATHERED_WATERING_CAN = BLOCKS.register("waxed_weathered_watering_can",
-            () -> new WateringCanBlock(wateringCan(MapColor.WARPED_NYLIUM)));
+            () -> new WateringCanBlock(Block.Properties.of().mapColor(MapColor.WARPED_NYLIUM).strength(0.5F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final Supplier<Block> WAXED_OXIDIZED_WATERING_CAN = BLOCKS.register("waxed_oxidized_watering_can",
-            () -> new WateringCanBlock(wateringCan(MapColor.WARPED_WART_BLOCK)));
+            () -> new WateringCanBlock(Block.Properties.of().mapColor(MapColor.WARPED_WART_BLOCK).strength(0.5F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final Supplier<Block> TROUGH = BLOCKS.register("trough",
             () -> new TroughBlock(Block.Properties.ofFullCopy(Blocks.CAULDRON)));
     public static final Supplier<Block> SPRINKLER = BLOCKS.register("sprinkler",
@@ -113,6 +123,8 @@ public class HHModBlocks {
             () -> new HalfCabinetBlock(Block.Properties.ofFullCopy(Blocks.BARREL).sound(SoundType.NETHER_WOOD)));
     public static final Supplier<Block> WARPED_HALF_CABINET = BLOCKS.register("warped_half_cabinet",
             () -> new HalfCabinetBlock(Block.Properties.ofFullCopy(Blocks.BARREL).sound(SoundType.NETHER_WOOD)));
+    public static final Supplier<Block> CINNAMON_HALF_CABINET = BLOCKS.register("cinnamon_half_cabinet",
+            () -> new HalfCabinetBlock(Block.Properties.ofFullCopy(Blocks.BARREL)));
 
     // Crabbers Delight Compat
     public static final Supplier<Block> PALM_HALF_CABINET = ModList.get().isLoaded("crabbersdelight")
@@ -146,12 +158,90 @@ public class HHModBlocks {
             () -> new BottleRackBlock(Block.Properties.ofFullCopy(Blocks.BARREL).sound(SoundType.NETHER_WOOD)));
     public static final Supplier<Block> WARPED_BOTTLE_RACK = BLOCKS.register("warped_bottle_rack",
             () -> new BottleRackBlock(Block.Properties.ofFullCopy(Blocks.BARREL).sound(SoundType.NETHER_WOOD)));
+    public static final Supplier<Block> CINNAMON_BOTTLE_RACK = BLOCKS.register("cinnamon_bottle_rack",
+            () -> new BottleRackBlock(Block.Properties.ofFullCopy(Blocks.BARREL)));
 
     // Crabbers Delight Compat
     public static final Supplier<Block> PALM_BOTTLE_RACK = ModList.get().isLoaded("crabbersdelight")
             ? BLOCKS.register("palm_bottle_rack",
             () -> new BottleRackBlock(Block.Properties.ofFullCopy(Blocks.BARREL)))
             : null;
+
+    // Cinnamon Tree
+    public static final Supplier<Block> CINNAMON_LOG = BLOCKS.register("cinnamon_log",
+            () -> new ThinLogBlock(() -> HHModItems.CINNAMON_STICK.get(), () -> HHModBlocks.STRIPPED_CINNAMON_LOG.get(), null, Block.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava()));
+    public static final Supplier<Block> STRIPPED_CINNAMON_LOG = BLOCKS.register("stripped_cinnamon_log",
+            () -> new ThinLogBlock(() -> HHModItems.CINNAMON_STICK.get(), null, () -> HHModBlocks.CINNAMON_LOG.get(), Block.Properties.of().mapColor(MapColor.TERRACOTTA_BROWN).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava()));
+    public static final Supplier<Block> CINNAMON_LEAVES = BLOCKS.register("cinnamon_leaves",
+            () -> new LeavesBlock(Block.Properties.ofFullCopy(Blocks.JUNGLE_LEAVES)));
+    public static final Supplier<Block> CINNAMON_SAPLING = BLOCKS.register("cinnamon_sapling",
+            () -> new SaplingBlock(HHTreeGrowers.CINNAMON, Block.Properties.ofFullCopy(Blocks.JUNGLE_SAPLING)));
+    public static final Supplier<Block> POTTED_CINNAMON_SAPLING = BLOCKS.register("potted_cinnamon_sapling",
+            () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, () -> HHModBlocks.CINNAMON_SAPLING.get(), Block.Properties.ofFullCopy(Blocks.POTTED_JUNGLE_SAPLING)));
+
+    // Apple Tree
+    public static final Supplier<Block> APPLE_LOG = BLOCKS.register("apple_log",
+            () -> new ThinLogBlock(null, () -> HHModBlocks.STRIPPED_APPLE_LOG.get(), null, Block.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava()));
+    public static final Supplier<Block> STRIPPED_APPLE_LOG = BLOCKS.register("stripped_apple_log",
+            () -> new ThinLogBlock(null, null, null, Block.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava()));
+    public static final Supplier<Block> APPLE_LEAVES = BLOCKS.register("apple_leaves",
+            () -> new FruitLeavesBlock(() -> HHModBlocks.HANGING_APPLE.get(), () -> HHModBlocks.HANGING_GOLDEN_APPLE.get(), 250, Block.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
+    public static final Supplier<Block> HANGING_APPLE = BLOCKS.register("hanging_apple",
+            () -> new HangingFruitBlock(() -> Items.APPLE, 1, SereneSeasonsCompat::isAutumn, HangingFruitBlock.APPLE_SHAPES, Block.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final Supplier<Block> HANGING_GOLDEN_APPLE = BLOCKS.register("hanging_golden_apple",
+            () -> new HangingFruitBlock(() -> Items.GOLDEN_APPLE, 1, SereneSeasonsCompat::isAutumn, HangingFruitBlock.APPLE_SHAPES, Block.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final Supplier<Block> PLACED_APPLE = BLOCKS.register("placed_apple",
+            () -> new PlacedFruitBlock(() -> Items.APPLE, Block.Properties.of().mapColor(MapColor.COLOR_RED).noCollission().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final Supplier<Block> PLACED_GOLDEN_APPLE = BLOCKS.register("placed_golden_apple",
+            () -> new PlacedFruitBlock(() -> Items.GOLDEN_APPLE, Block.Properties.of().mapColor(MapColor.GOLD).noCollission().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final Supplier<Block> APPLE_SAPLING = BLOCKS.register("apple_sapling",
+            () -> new SaplingBlock(HHTreeGrowers.APPLE, Block.Properties.ofFullCopy(Blocks.OAK_SAPLING)));
+    public static final Supplier<Block> POTTED_APPLE_SAPLING = BLOCKS.register("potted_apple_sapling",
+            () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, () -> HHModBlocks.APPLE_SAPLING.get(), Block.Properties.ofFullCopy(Blocks.POTTED_OAK_SAPLING)));
+
+    // Fruiting Cherry Tree
+    public static final Supplier<Block> FRUITING_CHERRY_LOG = BLOCKS.register("fruiting_cherry_log",
+            () -> new ThinLogBlock(null, () -> HHModBlocks.STRIPPED_FRUITING_CHERRY_LOG.get(), null, Block.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava()));
+    public static final Supplier<Block> STRIPPED_FRUITING_CHERRY_LOG = BLOCKS.register("stripped_fruiting_cherry_log",
+            () -> new ThinLogBlock(null, null, null, Block.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava()));
+    public static final Supplier<Block> FRUITING_CHERRY_LEAVES = BLOCKS.register("fruiting_cherry_leaves",
+            () -> new FruitLeavesBlock(() -> HHModBlocks.HANGING_CHERRIES.get(), Block.Properties.ofFullCopy(Blocks.CHERRY_LEAVES)));
+    public static final Supplier<Block> HANGING_CHERRIES = BLOCKS.register("hanging_cherries",
+            () -> new HangingFruitBlock(() -> HHModItems.CHERRY.get(), 3, SereneSeasonsCompat::isSummer, HangingFruitBlock.CHERRY_SHAPES, Block.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
+    public static final Supplier<Block> FRUITING_CHERRY_SAPLING = BLOCKS.register("fruiting_cherry_sapling",
+            () -> new SaplingBlock(HHTreeGrowers.FRUITING_CHERRY, Block.Properties.ofFullCopy(Blocks.CHERRY_SAPLING)));
+    public static final Supplier<Block> POTTED_FRUITING_CHERRY_SAPLING = BLOCKS.register("potted_fruiting_cherry_sapling",
+            () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, () -> HHModBlocks.FRUITING_CHERRY_SAPLING.get(), Block.Properties.ofFullCopy(Blocks.POTTED_CHERRY_SAPLING)));
+
+    // Cinnamon Wood
+    public static final Supplier<Block> CINNAMON_PLANKS = BLOCKS.register("cinnamon_planks",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.OAK_PLANKS).mapColor(MapColor.TERRACOTTA_ORANGE)));
+    public static final Supplier<Block> CINNAMON_STAIRS = BLOCKS.register("cinnamon_stairs",
+            () -> new StairBlock(HHModBlocks.CINNAMON_PLANKS.get().defaultBlockState(), Block.Properties.ofFullCopy(Blocks.OAK_STAIRS).mapColor(MapColor.TERRACOTTA_ORANGE)));
+    public static final Supplier<Block> CINNAMON_SLAB = BLOCKS.register("cinnamon_slab",
+            () -> new SlabBlock(Block.Properties.ofFullCopy(Blocks.OAK_SLAB).mapColor(MapColor.TERRACOTTA_ORANGE)));
+    public static final Supplier<Block> CINNAMON_FENCE = BLOCKS.register("cinnamon_fence",
+            () -> new FenceBlock(Block.Properties.ofFullCopy(Blocks.OAK_FENCE).mapColor(MapColor.TERRACOTTA_ORANGE)));
+    public static final Supplier<Block> CINNAMON_FENCE_GATE = BLOCKS.register("cinnamon_fence_gate",
+            () -> new FenceGateBlock(HHWoodTypes.CINNAMON, Block.Properties.ofFullCopy(Blocks.OAK_FENCE_GATE).mapColor(MapColor.TERRACOTTA_ORANGE)));
+    public static final Supplier<Block> CINNAMON_DOOR = BLOCKS.register("cinnamon_door",
+            () -> new DoorBlock(HHWoodTypes.CINNAMON_SET, Block.Properties.ofFullCopy(Blocks.OAK_DOOR).mapColor(MapColor.TERRACOTTA_ORANGE)));
+    public static final Supplier<Block> CINNAMON_TRAPDOOR = BLOCKS.register("cinnamon_trapdoor",
+            () -> new TrapDoorBlock(HHWoodTypes.CINNAMON_SET, Block.Properties.ofFullCopy(Blocks.OAK_TRAPDOOR).mapColor(MapColor.TERRACOTTA_ORANGE)));
+    public static final Supplier<Block> CINNAMON_BUTTON = BLOCKS.register("cinnamon_button",
+            () -> new ButtonBlock(HHWoodTypes.CINNAMON_SET, 30, Block.Properties.ofFullCopy(Blocks.OAK_BUTTON)));
+    public static final Supplier<Block> CINNAMON_PRESSURE_PLATE = BLOCKS.register("cinnamon_pressure_plate",
+            () -> new PressurePlateBlock(HHWoodTypes.CINNAMON_SET, Block.Properties.ofFullCopy(Blocks.OAK_PRESSURE_PLATE).mapColor(MapColor.TERRACOTTA_ORANGE)));
+    public static final Supplier<Block> CINNAMON_SIGN = BLOCKS.register("cinnamon_sign",
+            () -> new StandingSignBlock(HHWoodTypes.CINNAMON, Block.Properties.ofFullCopy(Blocks.OAK_SIGN).mapColor(MapColor.TERRACOTTA_ORANGE)));
+    public static final Supplier<Block> CINNAMON_WALL_SIGN = BLOCKS.register("cinnamon_wall_sign",
+            () -> new WallSignBlock(HHWoodTypes.CINNAMON, Block.Properties.ofFullCopy(Blocks.OAK_WALL_SIGN).mapColor(MapColor.TERRACOTTA_ORANGE).lootFrom(HHModBlocks.CINNAMON_SIGN)));
+    public static final Supplier<Block> CINNAMON_HANGING_SIGN = BLOCKS.register("cinnamon_hanging_sign",
+            () -> new CeilingHangingSignBlock(HHWoodTypes.CINNAMON, Block.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN).mapColor(MapColor.TERRACOTTA_ORANGE)));
+    public static final Supplier<Block> CINNAMON_WALL_HANGING_SIGN = BLOCKS.register("cinnamon_wall_hanging_sign",
+            () -> new WallHangingSignBlock(HHWoodTypes.CINNAMON, Block.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN).mapColor(MapColor.TERRACOTTA_ORANGE).lootFrom(HHModBlocks.CINNAMON_HANGING_SIGN)));
+    public static final Supplier<Block> CINNAMON_CABINET = BLOCKS.register("cinnamon_cabinet",
+            () -> new CabinetBlock(Block.Properties.ofFullCopy(Blocks.BARREL)));
 
     // Wild Crops
     public static final Supplier<Block> WILD_RED_GRAPES = BLOCKS.register("wild_red_grapes",
@@ -203,9 +293,9 @@ public class HHModBlocks {
 
     // Crops
     public static final Supplier<Block> RASPBERRY_BUSH = BLOCKS.register("raspberry_bush",
-            () -> new RaspberryBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
+            () -> new BerryBushBlock(() -> HHModItems.RASPBERRY.get(), () -> HHModItems.RASPBERRY_PIPS.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
     public static final Supplier<Block> BLUEBERRY_BUSH = BLOCKS.register("blueberry_bush",
-            () -> new BlueberryBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
+            () -> new BerryBushBlock(() -> HHModItems.BLUEBERRIES.get(), () -> HHModItems.BLUEBERRY_PIPS.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
     public static final Supplier<Block> PEANUT_CROP = BLOCKS.register("peanuts",
             () -> new PeanutBlock(Block.Properties.ofFullCopy(Blocks.WHEAT)));
     public static final Supplier<Block> COTTON_CROP = BLOCKS.register("cotton",
@@ -249,6 +339,8 @@ public class HHModBlocks {
     public static final Supplier<Block> SALT_BAG = BLOCKS.register("salt_bag",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL)));
     public static final Supplier<Block> SUGAR_BAG = BLOCKS.register("sugar_bag",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL)));
+    public static final Supplier<Block> GROUND_CINNAMON_BAG = BLOCKS.register("ground_cinnamon_bag",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL)));
     public static final Supplier<Block> COCOA_BEAN_BAG = BLOCKS.register("cocoa_bean_bag",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.WHITE_WOOL)));
@@ -348,6 +440,34 @@ public class HHModBlocks {
             () -> new Block(Block.Properties.ofFullCopy(Blocks.GLASS).strength(0.5F, 2.0F).sound(SoundType.GLASS).lightLevel(state -> 8).noOcclusion()));
     public static final Supplier<Block> MELON_JAM = BLOCKS.register("melon_jam",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.GLASS).strength(0.5F, 2.0F).sound(SoundType.GLASS).noOcclusion()));
+    public static final Supplier<Block> PLUM_JAM = HHCompat.isLoaded(HHCompat.ENVIRONMENTAL)
+            ? BLOCKS.register("plum_jam",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.GLASS).strength(0.5F, 2.0F).sound(SoundType.GLASS).noOcclusion()))
+            : null;
+    public static final Supplier<Block> CURRANT_JAM = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? BLOCKS.register("currant_jam",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.GLASS).strength(0.5F, 2.0F).sound(SoundType.GLASS).noOcclusion()))
+            : null;
+    public static final Supplier<Block> ORANGE_MARMALADE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? BLOCKS.register("orange_marmalade",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.GLASS).strength(0.5F, 2.0F).sound(SoundType.GLASS).noOcclusion()))
+            : null;
+    public static final Supplier<Block> STRAWBERRY_JAM = HHCompat.isLoaded(HHCompat.NEAPOLITAN)
+            ? BLOCKS.register("strawberry_jam",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.GLASS).strength(0.5F, 2.0F).sound(SoundType.GLASS).noOcclusion()))
+            : null;
+    public static final Supplier<Block> PASSION_FRUIT_JAM = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? BLOCKS.register("passion_fruit_jam",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.GLASS).strength(0.5F, 2.0F).sound(SoundType.GLASS).noOcclusion()))
+            : null;
+    public static final Supplier<Block> DRAGON_FRUIT_JAM = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? BLOCKS.register("dragon_fruit_jam",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.GLASS).strength(0.5F, 2.0F).sound(SoundType.GLASS).noOcclusion()))
+            : null;
+    public static final Supplier<Block> BANANA_JAM = HHCompat.isLoaded(HHCompat.NEAPOLITAN)
+            ? BLOCKS.register("banana_jam",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.GLASS).strength(0.5F, 2.0F).sound(SoundType.GLASS).noOcclusion()))
+            : null;
     public static final Supplier<Block> PEANUT_BUTTER = BLOCKS.register("peanut_butter",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.GLASS).strength(0.5F, 2.0F).sound(SoundType.GLASS).noOcclusion()));
     public static final Supplier<Block> PICKLED_BEETROOTS = BLOCKS.register("pickled_beetroots",
@@ -360,6 +480,10 @@ public class HHModBlocks {
             () -> new Block(Block.Properties.ofFullCopy(Blocks.GLASS).strength(0.5F, 2.0F).sound(SoundType.GLASS).noOcclusion()));
     public static final Supplier<Block> PICKLED_POTATOES = BLOCKS.register("pickled_potatoes",
             () -> new Block(Block.Properties.ofFullCopy(Blocks.GLASS).strength(0.5F, 2.0F).sound(SoundType.GLASS).noOcclusion()));
+    public static final Supplier<Block> PICKLED_BULLET_PEPPERS = HHCompat.isLoaded(HHCompat.MY_NETHERS_DELIGHT)
+            ? BLOCKS.register("pickled_bullet_peppers",
+            () -> new Block(Block.Properties.ofFullCopy(Blocks.GLASS).strength(0.5F, 2.0F).sound(SoundType.GLASS).noOcclusion()))
+            : null;
 
     // Cheese
     public static final Supplier<Block> UNRIPE_CHEESE_WHEEL = BLOCKS.register("unripe_cheese_wheel",
@@ -434,7 +558,15 @@ public class HHModBlocks {
     public static final Supplier<Block> POLISHED_MANURE_WALL = BLOCKS.register("polished_manure_wall",
             () -> new WallBlock(Block.Properties.ofFullCopy(HHModBlocks.POLISHED_MANURE.get())));
 
-    private static BlockBehaviour.Properties wateringCan(MapColor color) {
-        return BlockBehaviour.Properties.of().mapColor(color).strength(0.5F).sound(SoundType.COPPER).noOcclusion().pushReaction(PushReaction.DESTROY);
+    public static void registerFlammables() {
+        FireBlock fire = (FireBlock) Blocks.FIRE;
+        fire.setFlammable(CINNAMON_LEAVES.get(), 30, 60);
+        fire.setFlammable(APPLE_LEAVES.get(), 30, 60);
+        fire.setFlammable(FRUITING_CHERRY_LEAVES.get(), 30, 60);
+        fire.setFlammable(CINNAMON_PLANKS.get(), 5, 20);
+        fire.setFlammable(CINNAMON_SLAB.get(), 5, 20);
+        fire.setFlammable(CINNAMON_STAIRS.get(), 5, 20);
+        fire.setFlammable(CINNAMON_FENCE.get(), 5, 20);
+        fire.setFlammable(CINNAMON_FENCE_GATE.get(), 5, 20);
     }
 }

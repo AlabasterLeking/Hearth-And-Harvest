@@ -1,6 +1,6 @@
 package alabaster.hearthandharvest.integration;
 
-import alabaster.hearthandharvest.common.registry.HHModAttachments;
+import alabaster.hearthandharvest.common.entity.manure.ManureDropHelper;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import com.simibubi.create.content.equipment.potatoCannon.PotatoProjectileEntity;
 import net.minecraft.world.entity.LivingEntity;
@@ -20,6 +20,6 @@ public class CreateCompat {
         if (!(event.getRayTraceResult() instanceof EntityHitResult entityHit)) return;
         if (!(entityHit.getEntity() instanceof LivingEntity target)) return;
         if (target == proj.getOwner()) return;
-        target.setData(HHModAttachments.MANURE_FLY_TICKS.get(), 200);
+        ManureDropHelper.attractFlies(target, 200);
     }
 }

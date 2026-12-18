@@ -1,5 +1,17 @@
 {
   "values": [
-    "hearthandharvest:chocolate_bar"
+    "hearthandharvest:chocolate_bar",
+    {
+      "id": "#c:chocolate/bar",
+      "required": false
+    },
+    {
+      "id": "#c:foods/chocolate_bar",
+      "required": false
+    },
+    {
+      "id": "croptopia:chocolate",
+      "required": false
+    }
   ]
 }

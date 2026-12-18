@@ -29,7 +29,7 @@ import vectorwing.farmersdelight.common.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 
-@EventBusSubscriber(modid = HearthAndHarvest.MODID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = HearthAndHarvest.MODID)
 public class CapabilityRegistration {
 
     @SubscribeEvent
@@ -46,6 +46,8 @@ public class CapabilityRegistration {
             StompingBasinBlockEntity controller = be.getControllerBE();
             return controller != null ? controller.getItemHandler() : be.getItemHandler();
         });
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HHModBlockEntities.KEG.get(), (be, side) -> be.getItemHandler(side));
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HHModBlockEntities.CASK.get(), (be, side) -> be.getItemHandler(side));
     }
 
     private static void registerBlockFluidHandlers(RegisterCapabilitiesEvent event) {
@@ -55,6 +57,7 @@ public class CapabilityRegistration {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HHModBlockEntities.TREE_TAPPER.get(), (be, side) -> be.tank);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HHModBlockEntities.BASIN.get(), (be, side) -> be.tank);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HHModBlockEntities.SPRINKLER.get(), (be, side) -> be.tank);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HHModBlockEntities.KEG.get(), (be, side) -> be.getFluidHandler(side));
     }
 
     private static void registerItemFluidHandlers(RegisterCapabilitiesEvent event) {

@@ -1,6 +1,9 @@
 package alabaster.hearthandharvest.data;
 
+import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.data.loot.HHBlockLoot;
+import alabaster.hearthandharvest.data.recipe.Recipes;
+import alabaster.hearthandharvest.data.tags.*;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -15,10 +18,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-@EventBusSubscriber(
-        modid = "hearthandharvest",
-        bus = EventBusSubscriber.Bus.MOD
-)
+@EventBusSubscriber(modid = HearthAndHarvest.MODID)
 public class DataGenerators {
     public DataGenerators() {
     }

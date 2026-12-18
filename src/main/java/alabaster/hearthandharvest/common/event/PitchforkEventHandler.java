@@ -1,5 +1,6 @@
 package alabaster.hearthandharvest.common.event;
 
+import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
@@ -12,7 +13,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
-@EventBusSubscriber(modid = "hearthandharvest", bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = HearthAndHarvest.MODID)
 public class PitchforkEventHandler {
 
     @SubscribeEvent
@@ -31,7 +32,6 @@ public class PitchforkEventHandler {
     private static boolean isGrassOrCrop(BlockState state) {
         return state.is(Blocks.SHORT_GRASS)
                 || state.is(Blocks.TALL_GRASS)
-                || state.is(BlockTags.CROPS)
-                || state.is(Blocks.WHEAT);
+                || state.is(BlockTags.CROPS);
     }
 }

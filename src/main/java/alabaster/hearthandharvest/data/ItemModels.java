@@ -128,6 +128,14 @@ public class ItemModels extends ItemModelProvider
         items.remove(HHModItems.SWEET_BERRY_WINE.get());
         items.remove(HHModItems.GLOW_BERRY_WINE.get());
         items.remove(HHModItems.MELON_WINE.get());
+        items.remove(HHModItems.PLUM_WINE.get());
+        items.remove(HHModItems.MULBERRY_WINE.get());
+        items.remove(HHModItems.CURRANT_WINE.get());
+        items.remove(HHModItems.ORANGE_WINE.get());
+        items.remove(HHModItems.STRAWBERRY_WINE.get());
+        items.remove(HHModItems.PASSION_FRUIT_WINE.get());
+        items.remove(HHModItems.DRAGON_FRUIT_WINE.get());
+        items.remove(HHModItems.FOUL_BERRY_WINE.get());
         items.remove(HHModItems.MEAD.get());
         items.remove(HHModItems.HARD_CIDER.get());
         items.remove(HHModItems.ROOT_BEER.get());
@@ -135,6 +143,20 @@ public class ItemModels extends ItemModelProvider
 
         // Watering Can
         WateringCans.items().forEach(item -> items.remove(item.get()));
+
+        // Cinnamon Wood
+        blockBasedModel(HHModItems.CINNAMON_TRAPDOOR.get(), "_bottom");
+        items.remove(HHModItems.CINNAMON_TRAPDOOR.get());
+        blockBasedModel(HHModItems.CINNAMON_FENCE.get(), "_inventory");
+        items.remove(HHModItems.CINNAMON_FENCE.get());
+        blockBasedModel(HHModItems.CINNAMON_BUTTON.get(), "_inventory");
+        items.remove(HHModItems.CINNAMON_BUTTON.get());
+        itemGeneratedModel(HHModItems.CINNAMON_DOOR.get(), resourceItem("cinnamon_door"));
+        items.remove(HHModItems.CINNAMON_DOOR.get());
+        itemGeneratedModel(HHModItems.CINNAMON_SIGN.get(), resourceItem("cinnamon_sign"));
+        items.remove(HHModItems.CINNAMON_SIGN.get());
+        itemGeneratedModel(HHModItems.CINNAMON_HANGING_SIGN.get(), resourceItem("cinnamon_hanging_sign"));
+        items.remove(HHModItems.CINNAMON_HANGING_SIGN.get());
 
         // Slab Crates
         blockBasedModel(HHModItems.BROWN_MUSHROOM_CRATE.get(), "_bottom");
@@ -158,12 +180,20 @@ public class ItemModels extends ItemModelProvider
         items.remove(HHModItems.SWEET_BERRY_JAM.get());
         items.remove(HHModItems.GLOW_BERRY_JAM.get());
         items.remove(HHModItems.MELON_JAM.get());
+        items.remove(HHModItems.PLUM_JAM.get());
+        items.remove(HHModItems.CURRANT_JAM.get());
+        items.remove(HHModItems.ORANGE_MARMALADE.get());
+        items.remove(HHModItems.STRAWBERRY_JAM.get());
+        items.remove(HHModItems.PASSION_FRUIT_JAM.get());
+        items.remove(HHModItems.DRAGON_FRUIT_JAM.get());
+        items.remove(HHModItems.BANANA_JAM.get());
         items.remove(HHModItems.PEANUT_BUTTER.get());
         items.remove(HHModItems.PICKLED_BEETROOTS.get());
         items.remove(HHModItems.PICKLED_CABBAGE.get());
         items.remove(HHModItems.PICKLED_CARROTS.get());
         items.remove(HHModItems.PICKLED_ONIONS.get());
         items.remove(HHModItems.PICKLED_POTATOES.get());
+        items.remove(HHModItems.PICKLED_BULLET_PEPPERS.get());
 
         // Walls
         wallItemModel(HHModItems.SALT_WALL.get(), resourceBlock("salt_block"));
@@ -229,7 +259,10 @@ public class ItemModels extends ItemModelProvider
                 HHModItems.LIGHT_BLUE_MUM.get(),
                 HHModItems.PURPLE_MUM.get(),
                 HHModItems.PINK_MUM.get(),
-                HHModItems.WHITE_MUM.get()
+                HHModItems.WHITE_MUM.get(),
+                HHModItems.CINNAMON_SAPLING.get(),
+                HHModItems.APPLE_SAPLING.get(),
+                HHModItems.FRUITING_CHERRY_SAPLING.get()
         );
 
         takeAll(items, flatBlockItems.toArray(new Item[0])).forEach(item -> itemGeneratedModel(item, resourceBlock(itemName(item))));

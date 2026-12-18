@@ -1,0 +1,13 @@
+{
+  "values": [
+    "hearthandharvest:cinnamon_stick",
+    {
+      "id": "neapolitan:cinnamon_sticks",
+      "required": false
+    },
+    {
+      "id": "croptopia:cinnamon",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "hearthandharvest:block/thin_log_connection",
+  "textures": {
+    "side": "hearthandharvest:block/fruiting_cherry_log"
+  }
+}

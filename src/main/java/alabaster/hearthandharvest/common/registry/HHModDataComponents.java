@@ -1,5 +1,6 @@
 package alabaster.hearthandharvest.common.registry;
 
+import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.item.component.SeedPouchContents;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.component.DataComponentType;
@@ -14,7 +15,7 @@ import java.util.function.Supplier;
 
 public class HHModDataComponents {
     public static final DeferredRegister.DataComponents DATA_COMPONENTS =
-            DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, "hearthandharvest");
+            DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, HearthAndHarvest.MODID);
 
     public static final Supplier<DataComponentType<Integer>> COOK_TIME =
             DATA_COMPONENTS.registerComponentType("cook_time", builder ->

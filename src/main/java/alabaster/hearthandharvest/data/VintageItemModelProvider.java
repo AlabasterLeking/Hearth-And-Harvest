@@ -17,12 +17,14 @@ public class VintageItemModelProvider implements DataProvider {
     public static final List<String> BOTTLES = List.of(
             "mead", "hard_cider", "root_beer", "beer",
             "blueberry_wine", "cherry_wine", "raspberry_wine", "red_grape_wine",
-            "green_grape_wine", "sweet_berry_wine", "glow_berry_wine", "melon_wine"
+            "green_grape_wine", "sweet_berry_wine", "glow_berry_wine", "melon_wine",
+            "plum_wine", "mulberry_wine", "currant_wine", "orange_wine",
+            "strawberry_wine", "passion_fruit_wine", "dragon_fruit_wine", "foul_berry_wine"
     );
 
     public static final List<String> JARS = List.of(
             "pickled_beetroots", "pickled_cabbage", "pickled_carrots",
-            "pickled_onions", "pickled_potatoes"
+            "pickled_onions", "pickled_potatoes", "pickled_bullet_peppers"
     );
 
     private final PackOutput.PathProvider itemModelPath;

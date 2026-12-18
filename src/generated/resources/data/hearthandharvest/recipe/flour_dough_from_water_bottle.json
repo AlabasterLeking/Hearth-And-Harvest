@@ -4,10 +4,10 @@
   "group": "fd_dough",
   "ingredients": [
     {
-      "item": "hearthandharvest:flour"
+      "tag": "c:flours/wheat"
     },
     {
-      "item": "hearthandharvest:flour"
+      "tag": "c:flours/wheat"
     },
     {
       "tag": "c:dusts/salt"

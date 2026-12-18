@@ -1,0 +1,9 @@
+{
+  "values": [
+    "hearthandharvest:green_grapes",
+    {
+      "id": "#vinery:white_grape",
+      "required": false
+    }
+  ]
+}

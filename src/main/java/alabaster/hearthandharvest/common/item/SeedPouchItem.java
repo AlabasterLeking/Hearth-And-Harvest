@@ -1,5 +1,8 @@
 package alabaster.hearthandharvest.common.item;
 
+import alabaster.hearthandharvest.common.block.entity.TrellisBlockEntity;
+import alabaster.hearthandharvest.common.block.trellis.TrellisBlock;
+import alabaster.hearthandharvest.common.block.trellis.TrellisPlant;
 import alabaster.hearthandharvest.common.item.component.SeedPouchContents;
 import alabaster.hearthandharvest.common.registry.HHModDataComponents;
 import alabaster.hearthandharvest.common.registry.HHModItems;
@@ -9,6 +12,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -31,6 +35,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -54,7 +59,12 @@ public class SeedPouchItem extends Item {
         }
 
         BlockPos clickedPos = context.getClickedPos();
-        if (!level.getBlockState(clickedPos).is(Tags.Blocks.VILLAGER_FARMLANDS) || context.getClickedFace() != Direction.UP) {
+        if (level.getBlockState(clickedPos).getBlock() instanceof TrellisBlock) {
+            return plantTrellises(level, clickedPos, pouchStack, contents);
+        }
+        if (context.getClickedFace() != Direction.UP) return InteractionResult.PASS;
+        if (!level.getBlockState(clickedPos).is(Tags.Blocks.VILLAGER_FARMLANDS)
+                && !(contents != null && contents.seedType() instanceof BlockItem seedBlock && canPlantAt(level, clickedPos.above(), seedBlock))) {
             return InteractionResult.PASS;
         }
 
@@ -78,8 +88,8 @@ public class SeedPouchItem extends Item {
                 if (seedsLeft == 0) break outer;
                 BlockPos farmPos = clickedPos.offset(dx, 0, dz);
                 BlockPos plantPos = farmPos.above();
-                if (!level.getBlockState(farmPos).is(Tags.Blocks.VILLAGER_FARMLANDS)) continue;
                 if (!level.isEmptyBlock(plantPos)) continue;
+                if (!canPlantAt(level, plantPos, blockItem)) continue;
                 ItemStack seedStack = new ItemStack(seedItem, 1);
                 BlockHitResult hitResult = new BlockHitResult(Vec3.atBottomCenterOf(plantPos), Direction.UP, farmPos, false);
                 UseOnContext seedCtx = new UseOnContext(level, player, context.getHand(), seedStack, hitResult);
@@ -88,6 +98,39 @@ public class SeedPouchItem extends Item {
         }
 
         if (seedsLeft == contents.count()) return InteractionResult.PASS;
+        if (seedsLeft == 0) pouchStack.remove(HHModDataComponents.SEED_POUCH_CONTENTS.get());
+        else pouchStack.set(HHModDataComponents.SEED_POUCH_CONTENTS.get(), contents.withCount(seedsLeft));
+        return InteractionResult.SUCCESS;
+    }
+
+    private static boolean canPlantAt(Level level, BlockPos plantPos, BlockItem seedBlock) {
+        return seedBlock.getBlock().defaultBlockState().canSurvive(level, plantPos);
+    }
+
+    private InteractionResult plantTrellises(Level level, BlockPos clickedPos, ItemStack pouchStack, SeedPouchContents contents) {
+        if (contents == null || contents.count() == 0) return InteractionResult.PASS;
+        ResourceLocation plantId = TrellisPlant.findByPlantingItem(level.registryAccess(), new ItemStack(contents.seedType()));
+        if (plantId == null) return InteractionResult.PASS;
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
+
+        int radius = contents.plantRadius();
+        int seedsLeft = contents.count();
+
+        outer:
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dz = -radius; dz <= radius; dz++) {
+                if (seedsLeft == 0) break outer;
+                BlockPos pos = clickedPos.offset(dx, 0, dz);
+                if (!TrellisBlock.isEmpty(level, pos, level.getBlockState(pos))) continue;
+                if (level.getBlockEntity(pos) instanceof TrellisBlockEntity be) {
+                    be.setPlant(plantId, 0);
+                    seedsLeft--;
+                }
+            }
+        }
+
+        if (seedsLeft == contents.count()) return InteractionResult.PASS;
+        level.playSound(null, clickedPos, SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 1f, 1f);
         if (seedsLeft == 0) pouchStack.remove(HHModDataComponents.SEED_POUCH_CONTENTS.get());
         else pouchStack.set(HHModDataComponents.SEED_POUCH_CONTENTS.get(), contents.withCount(seedsLeft));
         return InteractionResult.SUCCESS;
@@ -195,18 +238,16 @@ public class SeedPouchItem extends Item {
                 for (BlockPos candidate : buildGrid(source.pos(), facing, radius)) {
                     if (seedsLeft == 0) break;
 
+                    BlockState cropState = ((BlockItem) seedItem).getBlock().defaultBlockState();
                     BlockPos plantPos;
-                    if (level.getBlockState(candidate).is(Tags.Blocks.VILLAGER_FARMLANDS)) {
+                    if (level.isEmptyBlock(candidate.above()) && cropState.canSurvive(level, candidate.above())) {
                         plantPos = candidate.above();
-                    } else if (level.getBlockState(candidate.below()).is(Tags.Blocks.VILLAGER_FARMLANDS)) {
+                    } else if (level.isEmptyBlock(candidate) && cropState.canSurvive(level, candidate)) {
                         plantPos = candidate;
                     } else {
                         continue;
                     }
 
-                    if (!level.isEmptyBlock(plantPos)) continue;
-                    BlockState cropState = ((BlockItem) seedItem).getBlock().defaultBlockState();
-                    if (!cropState.canSurvive(level, plantPos)) continue;
                     level.setBlock(plantPos, cropState, Block.UPDATE_ALL);
                     seedsLeft--;
                 }

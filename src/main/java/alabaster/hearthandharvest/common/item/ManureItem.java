@@ -3,7 +3,6 @@ package alabaster.hearthandharvest.common.item;
 import alabaster.hearthandharvest.common.entity.manure.ManureProjectile;
 import alabaster.hearthandharvest.common.registry.HHModParticleTypes;
 import alabaster.hearthandharvest.common.registry.HHModSounds;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;

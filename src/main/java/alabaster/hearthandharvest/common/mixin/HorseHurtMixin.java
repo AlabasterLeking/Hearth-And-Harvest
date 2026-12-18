@@ -1,6 +1,6 @@
 package alabaster.hearthandharvest.common.mixin;
 
-import alabaster.hearthandharvest.common.registry.HHModAttachments;
+import alabaster.hearthandharvest.common.event.HorseshoeEventHandler;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,7 +17,7 @@ public abstract class HorseHurtMixin {
     private void horseshoeProtection(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         LivingEntity self = (LivingEntity)(Object)this;
         if (!(self instanceof AbstractHorse horse)) return;
-        if (horse.getData(HHModAttachments.HORSESHOE_ITEM).isEmpty()) return;
+        if (HorseshoeEventHandler.getHorseshoe(horse).isEmpty()) return;
         if (source.is(DamageTypes.CACTUS) || source.is(DamageTypes.SWEET_BERRY_BUSH)) {
             cir.setReturnValue(false);
         }

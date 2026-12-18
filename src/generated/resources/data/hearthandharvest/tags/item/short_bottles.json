@@ -13,6 +13,26 @@
     "hearthandharvest:syrup_bottle",
     "hearthandharvest:chocolate_milk_bottle",
     "hearthandharvest:goat_milk_bottle",
-    "hearthandharvest:brine_bottle"
+    "hearthandharvest:brine_bottle",
+    {
+      "id": "neapolitan:milk_bottle",
+      "required": false
+    },
+    {
+      "id": "neapolitan:strawberry_banana_smoothie",
+      "required": false
+    },
+    {
+      "id": "autumnity:syrup_bottle",
+      "required": false
+    },
+    {
+      "id": "upgrade_aquatic:mulberry_jam_bottle",
+      "required": false
+    },
+    {
+      "id": "atmospheric:aloe_gel_bottle",
+      "required": false
+    }
   ]
 }

@@ -27,6 +27,15 @@
     "hearthandharvest:cherry_half_cabinet": {
       "burn_time": 300
     },
+    "hearthandharvest:cinnamon_bottle_rack": {
+      "burn_time": 300
+    },
+    "hearthandharvest:cinnamon_cabinet": {
+      "burn_time": 300
+    },
+    "hearthandharvest:cinnamon_half_cabinet": {
+      "burn_time": 300
+    },
     "hearthandharvest:corn_husk_bundle": {
       "burn_time": 4000
     },

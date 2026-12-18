@@ -1,5 +1,9 @@
 {
   "values": [
-    "hearthandharvest:caramel"
+    "hearthandharvest:caramel",
+    {
+      "id": "croptopia:caramel",
+      "required": false
+    }
   ]
 }

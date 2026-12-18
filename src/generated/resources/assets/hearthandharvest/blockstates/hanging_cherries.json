@@ -1,0 +1,140 @@
+{
+  "variants": {
+    "age=0,placed=false": [
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage0"
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage0",
+        "y": 90
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage0",
+        "y": 180
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage0",
+        "y": 270
+      }
+    ],
+    "age=0,placed=true": [
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage0"
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage0",
+        "y": 90
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage0",
+        "y": 180
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage0",
+        "y": 270
+      }
+    ],
+    "age=1,placed=false": [
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage1"
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage1",
+        "y": 90
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage1",
+        "y": 180
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage1",
+        "y": 270
+      }
+    ],
+    "age=1,placed=true": [
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage1"
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage1",
+        "y": 90
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage1",
+        "y": 180
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage1",
+        "y": 270
+      }
+    ],
+    "age=2,placed=false": [
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage2"
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage2",
+        "y": 90
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage2",
+        "y": 180
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage2",
+        "y": 270
+      }
+    ],
+    "age=2,placed=true": [
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage2"
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage2",
+        "y": 90
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage2",
+        "y": 180
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage2",
+        "y": 270
+      }
+    ],
+    "age=3,placed=false": [
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage3"
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage3",
+        "y": 90
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage3",
+        "y": 180
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage3",
+        "y": 270
+      }
+    ],
+    "age=3,placed=true": [
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage3"
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage3",
+        "y": 90
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage3",
+        "y": 180
+      },
+      {
+        "model": "hearthandharvest:block/hanging_cherries_stage3",
+        "y": 270
+      }
+    ]
+  }
+}

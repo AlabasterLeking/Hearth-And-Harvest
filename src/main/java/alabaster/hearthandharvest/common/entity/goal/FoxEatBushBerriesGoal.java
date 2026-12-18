@@ -1,6 +1,6 @@
 package alabaster.hearthandharvest.common.entity.goal;
 
-import alabaster.hearthandharvest.common.block.BerryBush;
+import alabaster.hearthandharvest.common.block.BerryBushBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -40,7 +40,7 @@ public class FoxEatBushBerriesGoal extends MoveToBlockGoal {
     @Override
     protected boolean isValidTarget(LevelReader level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        return state.getBlock() instanceof BerryBush && state.getValue(SweetBerryBushBlock.AGE) >= RIPE_AGE;
+        return state.getBlock() instanceof BerryBushBlock && state.getValue(SweetBerryBushBlock.AGE) >= RIPE_AGE;
     }
 
     @Override
@@ -77,7 +77,7 @@ public class FoxEatBushBerriesGoal extends MoveToBlockGoal {
         if (!EventHooks.canEntityGrief(level, fox)) return;
 
         BlockState state = level.getBlockState(blockPos);
-        if (!(state.getBlock() instanceof BerryBush bush)) return;
+        if (!(state.getBlock() instanceof BerryBushBlock bush)) return;
 
         int age = state.getValue(SweetBerryBushBlock.AGE);
         int count = 1 + level.random.nextInt(2) + (age == 3 ? 1 : 0);

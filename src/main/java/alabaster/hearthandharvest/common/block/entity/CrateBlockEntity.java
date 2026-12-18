@@ -2,20 +2,13 @@ package alabaster.hearthandharvest.common.block.entity;
 
 import alabaster.hearthandharvest.common.block.CrateBlock;
 import alabaster.hearthandharvest.common.registry.HHModBlockEntities;
-import alabaster.hearthandharvest.common.registry.HHModSounds;
 import alabaster.hearthandharvest.common.tag.HHModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.Clearable;
-import net.minecraft.world.Container;
-import net.minecraft.world.ContainerHelper;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,15 +18,13 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class CrateBlockEntity extends HHSyncedBlockEntity implements Clearable, Container {
+public class CrateBlockEntity extends DisplaySlotsBlockEntity {
 
     public static final int SLOTS_PER_HALF = 9;
     public static final int TOTAL_SLOTS = SLOTS_PER_HALF * 2;
 
-    private final NonNullList<ItemStack> items = NonNullList.withSize(TOTAL_SLOTS, ItemStack.EMPTY);
-
     public CrateBlockEntity(BlockPos pos, BlockState state) {
-        super(HHModBlockEntities.CRATE.get(), pos, state);
+        super(HHModBlockEntities.CRATE.get(), pos, state, TOTAL_SLOTS);
     }
 
     @Nullable
@@ -120,10 +111,6 @@ public class CrateBlockEntity extends HHSyncedBlockEntity implements Clearable, 
         @Override public boolean isItemValid(int slot, ItemStack s) { return false; }
     };
 
-    public NonNullList<ItemStack> getItems() {
-        return items;
-    }
-
     @Override
     public int getMaxStackSize() {
         return 1;
@@ -140,62 +127,10 @@ public class CrateBlockEntity extends HHSyncedBlockEntity implements Clearable, 
         return activeSlots();
     }
 
-    @Override public boolean isEmpty() {
-        return items.stream().allMatch(ItemStack::isEmpty);
-    }
-
-    @Override public ItemStack getItem(int index) {
-        return items.get(index);
-    }
-
-    @Override public boolean stillValid(Player player) {
-        return true;
-    }
-
-    @Override
-    public ItemStack removeItem(int index, int count) {
-        ItemStack result = ContainerHelper.removeItem(items, index, count);
-        if (!result.isEmpty()) setChanged();
-        return result;
-    }
-
-    @Override
-    public ItemStack removeItemNoUpdate(int index) {
-        return ContainerHelper.takeItem(items, index);
-    }
-
-    @Override
-    public void setItem(int index, ItemStack stack) {
-        boolean wasEmpty = items.get(index).isEmpty();
-        boolean willBeEmpty = stack.isEmpty();
-        items.set(index, stack);
-        if (stack.getCount() > getMaxStackSize()) stack.setCount(getMaxStackSize());
-        setChanged();
-        if (level != null && !level.isClientSide) {
-            if (wasEmpty && !willBeEmpty) {
-                level.playSound(null, worldPosition,
-                        HHModSounds.BOTTLE_INSERT.get(),
-                        SoundSource.BLOCKS, 0.6f,
-                        0.9f + level.random.nextFloat() * 0.2f);
-            } else if (!wasEmpty && willBeEmpty) {
-                level.playSound(null, worldPosition,
-                        HHModSounds.BOTTLE_REMOVE.get(),
-                        SoundSource.BLOCKS, 0.6f,
-                        0.9f + level.random.nextFloat() * 0.2f);
-            }
-        }
-    }
-
-    @Override public void clearContent() {
-        items.clear();
-    }
-
     @Override
     public void setChanged() {
         super.setChanged();
-        if (level != null && !level.isClientSide) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
-        }
+        syncToClient();
     }
 
     @Override
@@ -220,18 +155,4 @@ public class CrateBlockEntity extends HHSyncedBlockEntity implements Clearable, 
         super.removeComponentsFromTag(tag);
         tag.remove("Items");
     }
-
-    @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
-        super.saveAdditional(tag, lookup);
-        ContainerHelper.saveAllItems(tag, this.items, lookup);
-    }
-
-    @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider lookup) {
-        super.loadAdditional(tag, lookup);
-        this.items.clear();
-        ContainerHelper.loadAllItems(tag, this.items, lookup);
-    }
-
 }

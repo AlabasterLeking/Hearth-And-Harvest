@@ -45,18 +45,14 @@ public class TroughBlockEntity extends HHSyncedBlockEntity {
 
         @Override
         protected void onContentsChanged() {
-            setChanged();
-            syncToClient();
-            if (level != null && !level.isClientSide) {
-                level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
-            }
+            onTankChanged();
         }
     };
 
     private final ItemStackHandler itemHandler = new ItemStackHandler(1) {
         @Override
         protected void onContentsChanged(int slot) {
-            setChanged(); syncToClient();
+            markUpdated();
         }
 
         @Override
@@ -86,11 +82,12 @@ public class TroughBlockEntity extends HHSyncedBlockEntity {
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, TroughBlockEntity be) {
         // Rain fills the water trough if exposed to sky (1 bucket in ~4 min of rain)
-        if (level.getGameTime() % 20 == 0 && be.itemHandler.getStackInSlot(0).isEmpty() && level.isRainingAt(pos.above())) {
+        long tick = level.getGameTime() + pos.asLong();
+        if (Math.floorMod(tick, 20) == 0 && be.itemHandler.getStackInSlot(0).isEmpty() && level.isRainingAt(pos.above())) {
             be.fluidTank.fill(new FluidStack(Fluids.WATER, RAIN_FILL_PER_SECOND), IFluidHandler.FluidAction.EXECUTE);
         }
 
-        if (level.getGameTime() % 80 != 0) return;
+        if (Math.floorMod(tick, 80) != 0) return;
 
         AABB effectArea = AABB.ofSize(Vec3.atCenterOf(pos), 10, 4, 10);
 
@@ -167,12 +164,6 @@ public class TroughBlockEntity extends HHSyncedBlockEntity {
 
     public FluidTank getFluidTank() { return fluidTank; }
     public ItemStackHandler getItemHandler() { return itemHandler; }
-
-    void syncToClient() {
-        if (level != null && !level.isClientSide) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
-        }
-    }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {

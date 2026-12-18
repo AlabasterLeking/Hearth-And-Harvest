@@ -1,6 +1,7 @@
 package alabaster.hearthandharvest.common.entity.horseshoe;
 
 import alabaster.hearthandharvest.common.advancement.HHSimpleTrigger;
+import alabaster.hearthandharvest.common.entity.ThrownItemProjectile;
 import alabaster.hearthandharvest.common.registry.HHModTriggers;
 import alabaster.hearthandharvest.common.registry.HHModEntities;
 import alabaster.hearthandharvest.common.registry.HHModSounds;
@@ -15,43 +16,30 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
-import javax.annotation.Nullable;
 
-public class ThrownHorseshoe extends AbstractArrow {
+public class ThrownHorseshoe extends ThrownItemProjectile {
 
-    private static final EntityDataAccessor<ItemStack> DATA_ITEM =
-            SynchedEntityData.defineId(ThrownHorseshoe.class, EntityDataSerializers.ITEM_STACK);
     private static final EntityDataAccessor<Float> DATA_STUCK_ANGLE =
             SynchedEntityData.defineId(ThrownHorseshoe.class, EntityDataSerializers.FLOAT);
-
-    private boolean creativeThrown;
 
     public ThrownHorseshoe(EntityType<? extends ThrownHorseshoe> type, Level level) {
         super(type, level);
     }
 
     public ThrownHorseshoe(Level level, LivingEntity shooter, ItemStack stack) {
-        super(HHModEntities.THROWN_HORSESHOE.get(), shooter, level, stack.copyWithCount(1), null);
-        this.entityData.set(DATA_ITEM, stack.copyWithCount(1));
+        super(HHModEntities.THROWN_HORSESHOE.get(), level, shooter, stack, null);
         this.setBaseDamage(3.5);
-        this.pickup = Pickup.ALLOWED;
-        this.creativeThrown = shooter instanceof Player player && player.getAbilities().instabuild;
     }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
-        builder.define(DATA_ITEM, ItemStack.EMPTY);
         builder.define(DATA_STUCK_ANGLE, -1.0f);
     }
 
@@ -76,32 +64,8 @@ public class ThrownHorseshoe extends AbstractArrow {
         }
     }
 
-    @Nullable
-    @Override
-    protected ProjectileDeflection hitTargetOrDeflectSelf(HitResult hitResult) {
-        onHit(hitResult);
-        return null;
-    }
-
-    public ItemStack getHorseshoeStack() {
-        return this.entityData.get(DATA_ITEM);
-    }
-
     public float getStuckAngle() {
         return this.entityData.get(DATA_STUCK_ANGLE);
-    }
-
-    @Override
-    protected boolean tryPickup(Player player) {
-        if (player.getAbilities().instabuild) return true;
-        if (this.creativeThrown) return false;
-        return super.tryPickup(player);
-    }
-
-    @Override
-    protected ItemStack getDefaultPickupItem() {
-        ItemStack stack = getHorseshoeStack();
-        return stack.isEmpty() ? ItemStack.EMPTY : stack.copyWithCount(1);
     }
 
     @Override
@@ -112,20 +76,14 @@ public class ThrownHorseshoe extends AbstractArrow {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        ItemStack stack = getHorseshoeStack();
-        if (!stack.isEmpty()) tag.put("HorseshoeItem", stack.save(registryAccess()));
         float stuckAngle = this.entityData.get(DATA_STUCK_ANGLE);
         if (stuckAngle >= 0) tag.putFloat("StuckAngle", stuckAngle);
-        tag.putBoolean("CreativeThrown", this.creativeThrown);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        if (tag.contains("HorseshoeItem"))
-            entityData.set(DATA_ITEM, ItemStack.parseOptional(registryAccess(), tag.getCompound("HorseshoeItem")));
         if (tag.contains("StuckAngle"))
             entityData.set(DATA_STUCK_ANGLE, tag.getFloat("StuckAngle"));
-        this.creativeThrown = tag.getBoolean("CreativeThrown");
     }
 }

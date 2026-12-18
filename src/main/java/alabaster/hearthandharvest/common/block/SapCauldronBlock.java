@@ -1,6 +1,7 @@
 package alabaster.hearthandharvest.common.block;
 
 import alabaster.hearthandharvest.common.advancement.HHSimpleTrigger;
+import alabaster.hearthandharvest.common.registry.HHModBlocks;
 import alabaster.hearthandharvest.common.registry.HHModTriggers;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import com.mojang.serialization.MapCodec;
@@ -16,6 +17,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -43,6 +45,11 @@ public class SapCauldronBlock extends AbstractCauldronBlock {
     public SapCauldronBlock(Properties properties) {
         super(properties, CauldronInteraction.EMPTY);
         this.registerDefaultState(this.stateDefinition.any().setValue(SAP_LEVEL, 3));
+    }
+
+    public static void registerCauldronInteraction() {
+        CauldronInteraction.EMPTY.map().put(HHModItems.SAP_BUCKET.get(), (state, level, pos, player, hand, stack) ->
+                CauldronInteraction.emptyBucket(level, pos, player, hand, stack, HHModBlocks.SAP_CAULDRON.get().defaultBlockState().setValue(SAP_LEVEL, 3), SoundEvents.BUCKET_EMPTY));
     }
 
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
@@ -87,11 +94,7 @@ public class SapCauldronBlock extends AbstractCauldronBlock {
         if (heldItem.getItem() == Items.GLASS_BOTTLE && currentLevel == 1) {
             if (!level.isClientSide) {
                 level.setBlock(pos, Blocks.CAULDRON.defaultBlockState(), 3);
-                heldItem.shrink(1);
-                ItemStack syrupBottle = new ItemStack(HHModItems.SYRUP_BOTTLE.get());
-                if (!player.getInventory().add(syrupBottle)) {
-                    player.drop(syrupBottle, false);
-                }
+                player.setItemInHand(hand, ItemUtils.createFilledResult(heldItem, player, new ItemStack(HHModItems.SYRUP_BOTTLE.get())));
                 level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
                 HHSimpleTrigger.trigger(HHModTriggers.BOTTLED_SYRUP.get(), player);
             }

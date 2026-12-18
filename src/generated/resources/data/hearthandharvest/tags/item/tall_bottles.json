@@ -11,6 +11,38 @@
     "hearthandharvest:red_grape_wine",
     "hearthandharvest:sweet_berry_wine",
     "hearthandharvest:glow_berry_wine",
-    "hearthandharvest:melon_wine"
+    "hearthandharvest:melon_wine",
+    {
+      "id": "hearthandharvest:plum_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:mulberry_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:currant_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:orange_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:strawberry_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:passion_fruit_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:dragon_fruit_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:foul_berry_wine",
+      "required": false
+    }
   ]
 }

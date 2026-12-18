@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:item/generated",
+  "base": {
+    "children": {
+      "base": {
+        "parent": "hearthandharvest:block/plum_wine_bottle"
+      },
+      "seal": {
+        "parent": "hearthandharvest:display/vintage/bottle_reserve"
+      }
+    },
+    "loader": "neoforge:composite"
+  },
+  "loader": "neoforge:separate_transforms",
+  "perspectives": {
+    "fixed": {
+      "parent": "hearthandharvest:item/2d_plum_wine"
+    },
+    "ground": {
+      "parent": "hearthandharvest:item/2d_plum_wine"
+    },
+    "gui": {
+      "parent": "hearthandharvest:item/2d_plum_wine"
+    }
+  },
+  "textures": {
+    "particle": "hearthandharvest:item/plum_wine"
+  }
+}

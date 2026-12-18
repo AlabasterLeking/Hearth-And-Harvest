@@ -34,10 +34,10 @@ public class HorseshoeItem extends Item {
         if (!(target instanceof AbstractHorse horse)) return InteractionResult.PASS;
         if (!horse.isTamed()) return InteractionResult.PASS;
         if (player.level().isClientSide()) return InteractionResult.SUCCESS;
-        boolean shod = !horse.getData(HHModAttachments.HORSESHOE_ITEM).isEmpty();
+        boolean shod = !HorseshoeEventHandler.getHorseshoe(horse).isEmpty();
         if (shod && player.isCrouching()) {
-            ItemStack shoe = horse.getData(HHModAttachments.HORSESHOE_ITEM).copy();
-            horse.setData(HHModAttachments.HORSESHOE_ITEM, ItemStack.EMPTY);
+            ItemStack shoe = HorseshoeEventHandler.getHorseshoe(horse).copy();
+            horse.removeData(HHModAttachments.HORSESHOE_ITEM);
             AttributeInstance speedAttr = horse.getAttribute(Attributes.MOVEMENT_SPEED);
             if (speedAttr != null && speedAttr.hasModifier(HorseshoeEventHandler.SPEED_MODIFIER_ID))
                 speedAttr.removeModifier(HorseshoeEventHandler.SPEED_MODIFIER_ID);

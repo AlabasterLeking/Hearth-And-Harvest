@@ -1,6 +1,8 @@
 package alabaster.hearthandharvest.common.registry;
 
+import alabaster.hearthandharvest.integration.HHCompat;
 import alabaster.hearthandharvest.HearthAndHarvest;
+import alabaster.hearthandharvest.common.HHBoatTypes;
 import alabaster.hearthandharvest.common.HHFoodValues;
 import alabaster.hearthandharvest.common.block.trellis.TrellisMaterial;
 import alabaster.hearthandharvest.common.item.GoatMilkBucketItem;
@@ -177,6 +179,24 @@ public class HHModItems {
     public static final Supplier<Item> WILD_COTTON = registerWithTab("wild_cotton",
             () -> new BlockItem(HHModBlocks.WILD_COTTON.get(), basicItem()));
 
+    // Cinnamon Tree
+    public static final Supplier<Item> CINNAMON_SAPLING = registerWithTab("cinnamon_sapling",
+            () -> new BlockItem(HHModBlocks.CINNAMON_SAPLING.get(), basicItem()));
+    public static final Supplier<Item> CINNAMON_LEAVES = registerWithTab("cinnamon_leaves",
+            () -> new BlockItem(HHModBlocks.CINNAMON_LEAVES.get(), basicItem()));
+
+    // Apple Tree
+    public static final Supplier<Item> APPLE_SAPLING = registerWithTab("apple_sapling",
+            () -> new BlockItem(HHModBlocks.APPLE_SAPLING.get(), basicItem()));
+    public static final Supplier<Item> APPLE_LEAVES = registerWithTab("apple_leaves",
+            () -> new BlockItem(HHModBlocks.APPLE_LEAVES.get(), basicItem()));
+
+    // Fruiting Cherry Tree
+    public static final Supplier<Item> FRUITING_CHERRY_SAPLING = registerWithTab("fruiting_cherry_sapling",
+            () -> new BlockItem(HHModBlocks.FRUITING_CHERRY_SAPLING.get(), basicItem()));
+    public static final Supplier<Item> FRUITING_CHERRY_LEAVES = registerWithTab("fruiting_cherry_leaves",
+            () -> new BlockItem(HHModBlocks.FRUITING_CHERRY_LEAVES.get(), basicItem()));
+
     // Flowers
     public static final Supplier<Item> WHITE_MUM = registerWithTab("white_mum",
             () -> new BlockItem(HHModBlocks.WHITE_MUM.get(), basicItem()));
@@ -213,6 +233,10 @@ public class HHModItems {
     public static final Supplier<Item> FLOUR = registerWithTab("flour",
             () -> new Item(basicItem()));
     public static final Supplier<Item> CORN_MEAL = registerWithTab("corn_meal",
+            () -> new Item(basicItem()));
+    public static final Supplier<Item> CINNAMON_STICK = registerWithTab("cinnamon_stick",
+            () -> new Item(basicItem()));
+    public static final Supplier<Item> GROUND_CINNAMON = registerWithTab("ground_cinnamon",
             () -> new Item(basicItem()));
     public static final Supplier<Item> BUTTER = registerWithTab("butter",
             () -> new Item(basicItem()));
@@ -256,6 +280,8 @@ public class HHModItems {
             () -> new MilkBottleItem(drinkItem().food(HHFoodValues.GOAT_MILK_BOTTLE)));
     public static final Supplier<Item> CHOCOLATE_MILK_BOTTLE = registerWithTab("chocolate_milk_bottle",
             () -> new MilkBottleItem(drinkItem().food(HHFoodValues.CHOCOLATE_MILK_BOTTLE)));
+    public static final Supplier<Item> EGGNOG = registerWithTab("eggnog",
+            () -> new DrinkableItem(drinkItem().food(HHFoodValues.EGGNOG), true, false));
     public static final Supplier<Item> BLUEBERRY_JUICE = registerWithTab("blueberry_juice",
             () -> new DrinkableItem(drinkItem().food(HHFoodValues.BLUEBERRY_JUICE), true, false));
     public static final Supplier<Item> RASPBERRY_JUICE = registerWithTab("raspberry_juice",
@@ -270,6 +296,31 @@ public class HHModItems {
             () -> new DrinkableItem(drinkItem().food(HHFoodValues.SWEET_BERRY_JUICE), true, false));
     public static final Supplier<Item> GLOW_BERRY_JUICE = registerWithTab("glow_berry_juice",
             () -> new DrinkableItem(drinkItem().food(HHFoodValues.GLOW_BERRY_JUICE), true, false));
+    public static final Supplier<Item> PLUM_JUICE = HHCompat.isLoaded(HHCompat.ENVIRONMENTAL)
+            ? registerWithTab("plum_juice", () -> new DrinkableItem(drinkItem().food(HHFoodValues.PLUM_JUICE), true, false))
+            : null;
+    public static final Supplier<Item> MULBERRY_JUICE = HHCompat.isLoaded(HHCompat.UPGRADE_AQUATIC)
+            ? registerWithTab("mulberry_juice", () -> new DrinkableItem(drinkItem().food(HHFoodValues.MULBERRY_JUICE), true, false))
+            : null;
+    public static final Supplier<Item> CURRANT_JUICE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? registerWithTab("currant_juice", () -> new DrinkableItem(drinkItem().food(HHFoodValues.CURRANT_JUICE), true, false))
+            : null;
+    public static final Supplier<Item> ORANGE_JUICE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? registerWithTab("orange_juice", () -> new DrinkableItem(drinkItem().food(HHFoodValues.ORANGE_JUICE), true, false))
+            : null;
+    public static final Supplier<Item> STRAWBERRY_JUICE = HHCompat.isLoaded(HHCompat.NEAPOLITAN)
+            ? registerWithTab("strawberry_juice", () -> new DrinkableItem(drinkItem().food(HHFoodValues.STRAWBERRY_JUICE), true, false))
+            : null;
+    public static final Supplier<Item> PASSION_FRUIT_JUICE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? registerWithTab("passion_fruit_juice", () -> new DrinkableItem(drinkItem().food(HHFoodValues.PASSION_FRUIT_JUICE), true, false))
+            : null;
+    public static final Supplier<Item> DRAGON_FRUIT_JUICE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? registerWithTab("dragon_fruit_juice", () -> new DrinkableItem(drinkItem().food(HHFoodValues.DRAGON_FRUIT_JUICE), true, false))
+            : null;
+    public static final Supplier<Item> MULLED_WINE = registerWithTab("mulled_wine",
+            () -> new DrinkableItem(drinkItem().food(HHFoodValues.MULLED_WINE), true, false));
+    public static final Supplier<Item> MULLED_CIDER = registerWithTab("mulled_cider",
+            () -> new DrinkableItem(drinkItem().food(HHFoodValues.MULLED_CIDER), true, false));
 
     // Wines and Brews
     public static final Supplier<Item> BLUEBERRY_WINE = registerWithTab("blueberry_wine",
@@ -288,6 +339,30 @@ public class HHModItems {
             () -> new WineBottleItem(HHModFluids.GLOW_BERRY_WINE.source()::get, drinkItem().food(HHFoodValues.GLOW_BERRY_WINE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), true, false).glasses(4));
     public static final Supplier<Item> MELON_WINE = registerWithTab("melon_wine",
             () -> new WineBottleItem(HHModFluids.MELON_WINE.source()::get, drinkItem().food(HHFoodValues.MELON_WINE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), true, false).glasses(4));
+    public static final Supplier<Item> PLUM_WINE = HHCompat.isLoaded(HHCompat.ENVIRONMENTAL)
+            ? registerWithTab("plum_wine", () -> new WineBottleItem(HHModFluids.PLUM_WINE.source()::get, drinkItem().food(HHFoodValues.PLUM_WINE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), true, false).glasses(4))
+            : null;
+    public static final Supplier<Item> MULBERRY_WINE = HHCompat.isLoaded(HHCompat.UPGRADE_AQUATIC)
+            ? registerWithTab("mulberry_wine", () -> new WineBottleItem(HHModFluids.MULBERRY_WINE.source()::get, drinkItem().food(HHFoodValues.MULBERRY_WINE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), true, false).glasses(4))
+            : null;
+    public static final Supplier<Item> CURRANT_WINE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? registerWithTab("currant_wine", () -> new WineBottleItem(HHModFluids.CURRANT_WINE.source()::get, drinkItem().food(HHFoodValues.CURRANT_WINE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), true, false).glasses(4))
+            : null;
+    public static final Supplier<Item> ORANGE_WINE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? registerWithTab("orange_wine", () -> new WineBottleItem(HHModFluids.ORANGE_WINE.source()::get, drinkItem().food(HHFoodValues.ORANGE_WINE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), true, false).glasses(4))
+            : null;
+    public static final Supplier<Item> STRAWBERRY_WINE = HHCompat.isLoaded(HHCompat.NEAPOLITAN)
+            ? registerWithTab("strawberry_wine", () -> new WineBottleItem(HHModFluids.STRAWBERRY_WINE.source()::get, drinkItem().food(HHFoodValues.STRAWBERRY_WINE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), true, false).glasses(4))
+            : null;
+    public static final Supplier<Item> PASSION_FRUIT_WINE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? registerWithTab("passion_fruit_wine", () -> new WineBottleItem(HHModFluids.PASSION_FRUIT_WINE.source()::get, drinkItem().food(HHFoodValues.PASSION_FRUIT_WINE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), true, false).glasses(4))
+            : null;
+    public static final Supplier<Item> DRAGON_FRUIT_WINE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? registerWithTab("dragon_fruit_wine", () -> new WineBottleItem(HHModFluids.DRAGON_FRUIT_WINE.source()::get, drinkItem().food(HHFoodValues.DRAGON_FRUIT_WINE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), true, false).glasses(4))
+            : null;
+    public static final Supplier<Item> FOUL_BERRY_WINE = HHCompat.isLoaded(HHCompat.AUTUMNITY)
+            ? registerWithTab("foul_berry_wine", () -> new WineBottleItem(HHModFluids.FOUL_BERRY_WINE.source()::get, drinkItem().food(HHFoodValues.FOUL_BERRY_WINE).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), true, false).glasses(4))
+            : null;
     public static final Supplier<Item> HARD_CIDER = registerWithTab("hard_cider",
             () -> new WineBottleItem(HHModFluids.HARD_CIDER.source()::get, drinkItem().food(HHFoodValues.HARD_CIDER).stacksTo(16).craftRemainder(Items.GLASS_BOTTLE), true, false).glasses(4));
     public static final Supplier<Item> MEAD = registerWithTab("mead",
@@ -318,6 +393,27 @@ public class HHModItems {
             () -> new JarBlockItem(HHModBlocks.EMPTY_JAR_DISPLAY.get(), HHModBlocks.GLOW_BERRY_JAM.get(), jarItem(HHFoodValues.GLOW_BERRY_JAM)));
     public static final Supplier<Item> MELON_JAM = registerWithTab("melon_jam",
             () -> new JarBlockItem(HHModBlocks.EMPTY_JAR_DISPLAY.get(), HHModBlocks.MELON_JAM.get(), jarItem(HHFoodValues.MELON_JAM)));
+    public static final Supplier<Item> PLUM_JAM = HHCompat.isLoaded(HHCompat.ENVIRONMENTAL)
+            ? registerWithTab("plum_jam", () -> new JarBlockItem(HHModBlocks.EMPTY_JAR_DISPLAY.get(), HHModBlocks.PLUM_JAM.get(), jarItem(HHFoodValues.PLUM_JAM)))
+            : null;
+    public static final Supplier<Item> CURRANT_JAM = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? registerWithTab("currant_jam", () -> new JarBlockItem(HHModBlocks.EMPTY_JAR_DISPLAY.get(), HHModBlocks.CURRANT_JAM.get(), jarItem(HHFoodValues.CURRANT_JAM)))
+            : null;
+    public static final Supplier<Item> ORANGE_MARMALADE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? registerWithTab("orange_marmalade", () -> new JarBlockItem(HHModBlocks.EMPTY_JAR_DISPLAY.get(), HHModBlocks.ORANGE_MARMALADE.get(), jarItem(HHFoodValues.ORANGE_MARMALADE)))
+            : null;
+    public static final Supplier<Item> STRAWBERRY_JAM = HHCompat.isLoaded(HHCompat.NEAPOLITAN)
+            ? registerWithTab("strawberry_jam", () -> new JarBlockItem(HHModBlocks.EMPTY_JAR_DISPLAY.get(), HHModBlocks.STRAWBERRY_JAM.get(), jarItem(HHFoodValues.STRAWBERRY_JAM)))
+            : null;
+    public static final Supplier<Item> PASSION_FRUIT_JAM = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? registerWithTab("passion_fruit_jam", () -> new JarBlockItem(HHModBlocks.EMPTY_JAR_DISPLAY.get(), HHModBlocks.PASSION_FRUIT_JAM.get(), jarItem(HHFoodValues.PASSION_FRUIT_JAM)))
+            : null;
+    public static final Supplier<Item> DRAGON_FRUIT_JAM = HHCompat.isLoaded(HHCompat.ATMOSPHERIC)
+            ? registerWithTab("dragon_fruit_jam", () -> new JarBlockItem(HHModBlocks.EMPTY_JAR_DISPLAY.get(), HHModBlocks.DRAGON_FRUIT_JAM.get(), jarItem(HHFoodValues.DRAGON_FRUIT_JAM)))
+            : null;
+    public static final Supplier<Item> BANANA_JAM = HHCompat.isLoaded(HHCompat.NEAPOLITAN)
+            ? registerWithTab("banana_jam", () -> new JarBlockItem(HHModBlocks.EMPTY_JAR_DISPLAY.get(), HHModBlocks.BANANA_JAM.get(), jarItem(HHFoodValues.BANANA_JAM)))
+            : null;
     public static final Supplier<Item> PEANUT_BUTTER = registerWithTab("peanut_butter",
             () -> new JarBlockItem(HHModBlocks.EMPTY_JAR_DISPLAY.get(), HHModBlocks.PEANUT_BUTTER.get(), jarItem(HHFoodValues.PEANUT_BUTTER)));
     public static final Supplier<Item> PICKLED_BEETROOTS = registerWithTab("pickled_beetroots",
@@ -332,6 +428,9 @@ public class HHModItems {
             () -> new JarBlockItem(HHModBlocks.EMPTY_JAR_DISPLAY.get(), HHModBlocks.PICKLED_ONIONS.get(), jarItem(HHFoodValues.PICKLED_ONIONS)));
     public static final Supplier<Item> PICKLED_POTATOES = registerWithTab("pickled_potatoes",
             () -> new JarBlockItem(HHModBlocks.EMPTY_JAR_DISPLAY.get(), HHModBlocks.PICKLED_POTATOES.get(), jarItem(HHFoodValues.PICKLED_POTATOES)));
+    public static final Supplier<Item> PICKLED_BULLET_PEPPERS = HHCompat.isLoaded(HHCompat.MY_NETHERS_DELIGHT)
+            ? registerWithTab("pickled_bullet_peppers", () -> new JarBlockItem(HHModBlocks.EMPTY_JAR_DISPLAY.get(), HHModBlocks.PICKLED_BULLET_PEPPERS.get(), jarItem(HHFoodValues.PICKLED_BULLET_PEPPERS)))
+            : null;
 
     // Snacks and Sweets
     public static final Supplier<Item> RAISINS = registerWithTab("raisins",
@@ -390,6 +489,8 @@ public class HHModItems {
             () -> new ConsumableItem(foodItem(HHFoodValues.CROISSANT)));
     public static final Supplier<Item> CIDER_DONUT = registerWithTab("cider_donut",
             () -> new ConsumableItem(foodItem(HHFoodValues.CIDER_DONUT)));
+    public static final Supplier<Item> CINNAMON_ROLL = registerWithTab("cinnamon_roll",
+            () -> new ConsumableItem(foodItem(HHFoodValues.CINNAMON_ROLL)));
     public static final Supplier<Item> PEANUT_BUTTER_COOKIE = registerWithTab("peanut_butter_cookie",
             () -> new ConsumableItem(foodItem(HHFoodValues.PEANUT_BUTTER_COOKIE)));
     public static final Supplier<Item> MAPLE_COOKIE = registerWithTab("maple_cookie",
@@ -501,6 +602,8 @@ public class HHModItems {
             () -> new ConsumableItem(bowlFoodItem(HHFoodValues.BISCUITS_AND_GRAVY)));
     public static final Supplier<Item> GLAZED_CARROTS = registerWithTab("glazed_carrots",
             () -> new ConsumableItem(bowlFoodItem(HHFoodValues.GLAZED_CARROTS)));
+    public static final Supplier<Item> APPLESAUCE = registerWithTab("applesauce",
+            () -> new ConsumableItem(bowlFoodItem(HHFoodValues.APPLESAUCE)));
     public static final Supplier<Item> HOPS_SALAD = registerWithTab("hops_salad",
             () -> new ConsumableItem(bowlFoodItem(HHFoodValues.HOPS_SALAD), true));
 
@@ -537,6 +640,8 @@ public class HHModItems {
             () -> new BlockItem(HHModBlocks.CRIMSON_HALF_CABINET.get(), basicItem()));
     public static final Supplier<Item> WARPED_HALF_CABINET = registerWithBlockTab("warped_half_cabinet",
             () -> new BlockItem(HHModBlocks.WARPED_HALF_CABINET.get(), basicItem()));
+    public static final Supplier<Item> CINNAMON_HALF_CABINET = registerWithBlockTab("cinnamon_half_cabinet",
+            () -> new BlockItem(HHModBlocks.CINNAMON_HALF_CABINET.get(), basicItem()));
     // Crabbers Delight Compat
     public static final Supplier<Item> PALM_HALF_CABINET = ModList.get().isLoaded("crabbersdelight")
             ? registerWithBlockTab("palm_half_cabinet",
@@ -566,11 +671,55 @@ public class HHModItems {
             () -> new BlockItem(HHModBlocks.CRIMSON_BOTTLE_RACK.get(), basicItem()));
     public static final Supplier<Item> WARPED_BOTTLE_RACK = registerWithBlockTab("warped_bottle_rack",
             () -> new BlockItem(HHModBlocks.WARPED_BOTTLE_RACK.get(), basicItem()));
+    public static final Supplier<Item> CINNAMON_BOTTLE_RACK = registerWithBlockTab("cinnamon_bottle_rack",
+            () -> new BlockItem(HHModBlocks.CINNAMON_BOTTLE_RACK.get(), basicItem()));
     // Crabbers Delight Compat
     public static final Supplier<Item> PALM_BOTTLE_RACK = ModList.get().isLoaded("crabbersdelight")
             ? registerWithBlockTab("palm_bottle_rack",
             () -> new BlockItem(HHModBlocks.PALM_BOTTLE_RACK.get(), basicItem()))
             : null;
+
+    // Cinnamon Wood
+    public static final Supplier<Item> CINNAMON_LOG = registerWithBlockTab("cinnamon_log",
+            () -> new BlockItem(HHModBlocks.CINNAMON_LOG.get(), basicItem()));
+    public static final Supplier<Item> STRIPPED_CINNAMON_LOG = registerWithBlockTab("stripped_cinnamon_log",
+            () -> new BlockItem(HHModBlocks.STRIPPED_CINNAMON_LOG.get(), basicItem()));
+    public static final Supplier<Item> APPLE_LOG = registerWithBlockTab("apple_log",
+            () -> new BlockItem(HHModBlocks.APPLE_LOG.get(), basicItem()));
+    public static final Supplier<Item> STRIPPED_APPLE_LOG = registerWithBlockTab("stripped_apple_log",
+            () -> new BlockItem(HHModBlocks.STRIPPED_APPLE_LOG.get(), basicItem()));
+    public static final Supplier<Item> FRUITING_CHERRY_LOG = registerWithBlockTab("fruiting_cherry_log",
+            () -> new BlockItem(HHModBlocks.FRUITING_CHERRY_LOG.get(), basicItem()));
+    public static final Supplier<Item> STRIPPED_FRUITING_CHERRY_LOG = registerWithBlockTab("stripped_fruiting_cherry_log",
+            () -> new BlockItem(HHModBlocks.STRIPPED_FRUITING_CHERRY_LOG.get(), basicItem()));
+    public static final Supplier<Item> CINNAMON_PLANKS = registerWithBlockTab("cinnamon_planks",
+            () -> new BlockItem(HHModBlocks.CINNAMON_PLANKS.get(), basicItem()));
+    public static final Supplier<Item> CINNAMON_STAIRS = registerWithBlockTab("cinnamon_stairs",
+            () -> new BlockItem(HHModBlocks.CINNAMON_STAIRS.get(), basicItem()));
+    public static final Supplier<Item> CINNAMON_SLAB = registerWithBlockTab("cinnamon_slab",
+            () -> new BlockItem(HHModBlocks.CINNAMON_SLAB.get(), basicItem()));
+    public static final Supplier<Item> CINNAMON_FENCE = registerWithBlockTab("cinnamon_fence",
+            () -> new BlockItem(HHModBlocks.CINNAMON_FENCE.get(), basicItem()));
+    public static final Supplier<Item> CINNAMON_FENCE_GATE = registerWithBlockTab("cinnamon_fence_gate",
+            () -> new BlockItem(HHModBlocks.CINNAMON_FENCE_GATE.get(), basicItem()));
+    public static final Supplier<Item> CINNAMON_DOOR = registerWithBlockTab("cinnamon_door",
+            () -> new DoubleHighBlockItem(HHModBlocks.CINNAMON_DOOR.get(), basicItem()));
+    public static final Supplier<Item> CINNAMON_TRAPDOOR = registerWithBlockTab("cinnamon_trapdoor",
+            () -> new BlockItem(HHModBlocks.CINNAMON_TRAPDOOR.get(), basicItem()));
+    public static final Supplier<Item> CINNAMON_BUTTON = registerWithBlockTab("cinnamon_button",
+            () -> new BlockItem(HHModBlocks.CINNAMON_BUTTON.get(), basicItem()));
+    public static final Supplier<Item> CINNAMON_PRESSURE_PLATE = registerWithBlockTab("cinnamon_pressure_plate",
+            () -> new BlockItem(HHModBlocks.CINNAMON_PRESSURE_PLATE.get(), basicItem()));
+    public static final Supplier<Item> CINNAMON_CABINET = registerWithBlockTab("cinnamon_cabinet",
+            () -> new BlockItem(HHModBlocks.CINNAMON_CABINET.get(), basicItem()));
+    public static final Supplier<Item> CINNAMON_SIGN = registerWithTab("cinnamon_sign",
+            () -> new SignItem(basicItem().stacksTo(16), HHModBlocks.CINNAMON_SIGN.get(), HHModBlocks.CINNAMON_WALL_SIGN.get()));
+    public static final Supplier<Item> CINNAMON_HANGING_SIGN = registerWithTab("cinnamon_hanging_sign",
+            () -> new HangingSignItem(HHModBlocks.CINNAMON_HANGING_SIGN.get(), HHModBlocks.CINNAMON_WALL_HANGING_SIGN.get(), basicItem().stacksTo(16)));
+    public static final Supplier<Item> CINNAMON_BOAT = registerWithTab("cinnamon_boat",
+            () -> new BoatItem(false, HHBoatTypes.CINNAMON.getValue(), basicItem().stacksTo(1)));
+    public static final Supplier<Item> CINNAMON_CHEST_BOAT = registerWithTab("cinnamon_chest_boat",
+            () -> new BoatItem(true, HHBoatTypes.CINNAMON.getValue(), basicItem().stacksTo(1)));
 
     // Farm Decor
     public static final Supplier<Item> HAY_RUG = registerWithBlockTab("hay_rug",
@@ -637,6 +786,8 @@ public class HHModItems {
             () -> new BlockItem(HHModBlocks.SALT_BAG.get(), basicItem()));
     public static final Supplier<Item> SUGAR_BAG = registerWithBlockTab("sugar_bag",
             () -> new BlockItem(HHModBlocks.SUGAR_BAG.get(), basicItem()));
+    public static final Supplier<Item> GROUND_CINNAMON_BAG = registerWithBlockTab("ground_cinnamon_bag",
+            () -> new BlockItem(HHModBlocks.GROUND_CINNAMON_BAG.get(), basicItem()));
     public static final Supplier<Item> FLOUR_BAG = registerWithBlockTab("flour_bag",
             () -> new BlockItem(HHModBlocks.FLOUR_BAG.get(), basicItem()));
     public static final Supplier<Item> CORN_KERNEL_BAG = registerWithBlockTab("corn_kernel_bag",

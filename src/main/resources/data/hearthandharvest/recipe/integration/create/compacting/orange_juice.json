@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "atmospheric"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "tag": "hearthandharvest:oranges"
+    },
+    {
+      "tag": "hearthandharvest:oranges"
+    },
+    {
+      "tag": "hearthandharvest:oranges"
+    },
+    {
+      "tag": "hearthandharvest:oranges"
+    }
+  ],
+  "results": [
+    {
+      "amount": 500,
+      "id": "hearthandharvest:orange_juice"
+    }
+  ]
+}

@@ -1,6 +1,10 @@
 {
   "values": [
     "hearthandharvest:cheese_slice",
-    "hearthandharvest:goat_cheese_slice"
+    "hearthandharvest:goat_cheese_slice",
+    {
+      "id": "croptopia:cheese",
+      "required": false
+    }
   ]
 }

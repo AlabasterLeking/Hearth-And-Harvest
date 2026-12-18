@@ -1,5 +1,11 @@
 {
   "values": {
+    "hearthandharvest:apple_leaves": {
+      "chance": 0.3
+    },
+    "hearthandharvest:apple_sapling": {
+      "chance": 0.3
+    },
     "hearthandharvest:blue_mum": {
       "chance": 0.65
     },
@@ -39,6 +45,15 @@
     "hearthandharvest:chocolate_cake_slice": {
       "chance": 0.85
     },
+    "hearthandharvest:cinnamon_leaves": {
+      "chance": 0.3
+    },
+    "hearthandharvest:cinnamon_roll": {
+      "chance": 0.85
+    },
+    "hearthandharvest:cinnamon_sapling": {
+      "chance": 0.3
+    },
     "hearthandharvest:corn": {
       "chance": 0.3
     },
@@ -58,6 +73,12 @@
       "chance": 0.5
     },
     "hearthandharvest:cotton_seeds": {
+      "chance": 0.3
+    },
+    "hearthandharvest:fruiting_cherry_leaves": {
+      "chance": 0.3
+    },
+    "hearthandharvest:fruiting_cherry_sapling": {
       "chance": 0.3
     },
     "hearthandharvest:grape_pie": {

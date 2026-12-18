@@ -4,6 +4,9 @@ import alabaster.hearthandharvest.client.recipebook.CaskRecipeBookTab;
 import alabaster.hearthandharvest.common.registry.HHModFluids;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import alabaster.hearthandharvest.data.builder.KegRecipeBuilder;
+import alabaster.hearthandharvest.integration.HHCompat;
+import net.minecraft.tags.TagKey;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.NeoForgeMod;
@@ -13,6 +16,9 @@ import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.fluids.FluidStack;
 import vectorwing.farmersdelight.common.registry.ModItems;
+import alabaster.hearthandharvest.common.tag.HHModTags;
+import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.advancements.critereon.ItemPredicate;
 
 public class KegRecipes {
     private static final int BOTTLE = 250;
@@ -47,6 +53,13 @@ public class KegRecipes {
         wine(output, "glow_berry_wine", HHModFluids.GLOW_BERRY_JUICE, HHModFluids.GLOW_BERRY_WINE, HHModItems.GLOW_BERRY_JUICE.get());
         wine(output, "melon_wine", HHModFluids.MELON_JUICE, HHModFluids.MELON_WINE, ModItems.MELON_JUICE.get());
         wine(output, "hard_cider", HHModFluids.APPLE_CIDER, HHModFluids.HARD_CIDER, ModItems.APPLE_CIDER.get());
+        wine(output.withConditions(new ModLoadedCondition(HHCompat.ENVIRONMENTAL)), "plum_wine", HHModFluids.PLUM_JUICE, HHModFluids.PLUM_WINE, HHModItems.PLUM_JUICE.get());
+        wine(output.withConditions(new ModLoadedCondition(HHCompat.UPGRADE_AQUATIC)), "mulberry_wine", HHModFluids.MULBERRY_JUICE, HHModFluids.MULBERRY_WINE, HHModItems.MULBERRY_JUICE.get());
+        wine(output.withConditions(new ModLoadedCondition(HHCompat.ATMOSPHERIC)), "currant_wine", HHModFluids.CURRANT_JUICE, HHModFluids.CURRANT_WINE, HHModItems.CURRANT_JUICE.get());
+        wine(output.withConditions(new ModLoadedCondition(HHCompat.ATMOSPHERIC)), "orange_wine", HHModFluids.ORANGE_JUICE, HHModFluids.ORANGE_WINE, HHModItems.ORANGE_JUICE.get());
+        wine(output.withConditions(new ModLoadedCondition(HHCompat.NEAPOLITAN)), "strawberry_wine", HHModFluids.STRAWBERRY_JUICE, HHModFluids.STRAWBERRY_WINE, HHModItems.STRAWBERRY_JUICE.get());
+        wine(output.withConditions(new ModLoadedCondition(HHCompat.ATMOSPHERIC)), "passion_fruit_wine", HHModFluids.PASSION_FRUIT_JUICE, HHModFluids.PASSION_FRUIT_WINE, HHModItems.PASSION_FRUIT_JUICE.get());
+        wine(output.withConditions(new ModLoadedCondition(HHCompat.ATMOSPHERIC)), "dragon_fruit_wine", HHModFluids.DRAGON_FRUIT_JUICE, HHModFluids.DRAGON_FRUIT_WINE, HHModItems.DRAGON_FRUIT_JUICE.get());
 
         brews(output);
         brine(output);
@@ -91,6 +104,15 @@ public class KegRecipes {
                 .setRecipeBookTab(CaskRecipeBookTab.DRINKS)
                 .unlockedByItems("has_corn_meal", HHModItems.CORN_MEAL.get())
                 .build(output, "moonshine");
+
+        new KegRecipeBuilder(BREW_TIME, BREW_EXP)
+                .inputFluid(new FluidStack(Fluids.WATER, BOTTLE))
+                .addIngredient(HHModTags.FOUL_BERRIES, 2)
+                .addIngredient(Items.SUGAR)
+                .resultFluid(new FluidStack(HHModFluids.FOUL_BERRY_WINE.source().get(), BOTTLE))
+                .setRecipeBookTab(CaskRecipeBookTab.DRINKS)
+                .unlockedBy("has_foul_berries", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(HHModTags.FOUL_BERRIES)))
+                .build(output.withConditions(new ModLoadedCondition(HHCompat.AUTUMNITY)), "foul_berry_wine");
     }
 
     private static void brine(RecipeOutput output) {
@@ -109,6 +131,7 @@ public class KegRecipes {
         pickle(output, HHModItems.PICKLED_ONIONS.get(), ModItems.ONION.get());
         pickle(output, HHModItems.PICKLED_CABBAGE.get(), ModItems.CABBAGE.get());
         pickle(output, HHModItems.PICKLED_BEETROOTS.get(), Items.BEETROOT);
+        pickle(output.withConditions(new ModLoadedCondition(HHCompat.MY_NETHERS_DELIGHT)), HHModItems.PICKLED_BULLET_PEPPERS.get(), HHCommonTags.CROPS_BULLET_PEPPER);
     }
 
     private static void pickle(RecipeOutput output, Item result, Item vegetable) {
@@ -119,6 +142,17 @@ public class KegRecipes {
                 .resultItem(result, 1)
                 .setRecipeBookTab(CaskRecipeBookTab.MEALS)
                 .unlockedByItems("has_vegetable", vegetable)
+                .build(output);
+    }
+
+    private static void pickle(RecipeOutput output, Item result, TagKey<Item> vegetable) {
+        new KegRecipeBuilder(PICKLE_TIME, PICKLE_EXP)
+                .inputFluid(new FluidStack(HHModFluids.BRINE.source().get(), BOTTLE))
+                .addIngredient(vegetable, 2)
+                .addIngredient(HHModItems.JAR.get())
+                .resultItem(result, 1)
+                .setRecipeBookTab(CaskRecipeBookTab.MEALS)
+                .unlockedByItems("has_jar", HHModItems.JAR.get())
                 .build(output);
     }
 

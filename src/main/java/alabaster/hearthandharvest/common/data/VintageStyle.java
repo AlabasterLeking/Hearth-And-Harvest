@@ -1,5 +1,6 @@
 package alabaster.hearthandharvest.common.data;
 
+import alabaster.hearthandharvest.HearthAndHarvest;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.resources.ResourceLocation;
@@ -11,7 +12,7 @@ import java.util.Optional;
 public record VintageStyle(boolean ageable, boolean showFresh, String overlay, boolean drawModel,
                            Map<String, ResourceLocation> models, Optional<ResourceLocation> mark) {
     public static final String NO_OVERLAY = "none";
-    public static final String DEFAULT_NAMESPACE = "hearthandharvest";
+    public static final String DEFAULT_NAMESPACE = HearthAndHarvest.MODID;
 
     public static final Codec<VintageStyle> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(

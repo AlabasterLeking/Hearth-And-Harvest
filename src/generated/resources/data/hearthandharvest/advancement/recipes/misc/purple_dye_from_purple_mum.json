@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_purple_mum": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hearthandharvest:purple_mum"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "hearthandharvest:purple_dye_from_purple_mum"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_purple_mum"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "hearthandharvest:purple_dye_from_purple_mum"
+    ]
+  }
+}

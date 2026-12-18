@@ -23,7 +23,6 @@ import javax.annotation.Nullable;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
-@EventBusSubscriber(modid = HearthAndHarvest.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class HHDataMaps {
 
     public static final int BOTTLE_VOLUME = 250;
@@ -55,7 +54,6 @@ public class HHDataMaps {
 
     private static volatile Map<Item, Fluid> BOTTLE_TO_FLUID = Map.of();
 
-    @SubscribeEvent
     public static void registerDataMaps(RegisterDataMapTypesEvent event) {
         event.register(FLUID_BOTTLE);
         event.register(VINTAGE_STYLE);

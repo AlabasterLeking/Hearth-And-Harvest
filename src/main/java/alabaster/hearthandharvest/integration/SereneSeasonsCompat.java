@@ -40,6 +40,9 @@ public final class SereneSeasonsCompat {
     private static Field fertilityConfig;
     private static Field seasonalCrops;
     private static Field outOfSeasonBehavior;
+    private static boolean seasonInitialized;
+    private static MethodHandle getSeasonState;
+    private static MethodHandle getSeason;
 
     public enum Result {
         GROW, SKIP, KILL
@@ -66,6 +69,30 @@ public final class SereneSeasonsCompat {
             LOGGER.warn("Serene Seasons fertility check failed, trellis plants will ignore seasons", e);
             available = false;
             return Result.GROW;
+        }
+    }
+
+    public static boolean isSpring(Level level) {
+        return isSeason(level, "SPRING");
+    }
+
+    public static boolean isSummer(Level level) {
+        return isSeason(level, "SUMMER");
+    }
+
+    public static boolean isAutumn(Level level) {
+        return isSeason(level, "AUTUMN");
+    }
+
+    private static boolean isSeason(Level level, String name) {
+        if (!isSeasonAvailable()) return true;
+        try {
+            Object season = getSeason.invoke(getSeasonState.invoke(level));
+            return name.equals(((Enum<?>) season).name());
+        } catch (Throwable e) {
+            LOGGER.warn("Serene Seasons season check failed, fruit trees will ignore seasons", e);
+            getSeasonState = null;
+            return true;
         }
     }
 
@@ -103,6 +130,24 @@ public final class SereneSeasonsCompat {
             if (level.getBlockState(pos.above(i)).is(GREENHOUSE_GLASS)) return true;
         }
         return false;
+    }
+
+    private static boolean isSeasonAvailable() {
+        if (!seasonInitialized) {
+            seasonInitialized = true;
+            if (ModList.get().isLoaded(MODID)) {
+                try {
+                    Class<?> helper = Class.forName("sereneseasons.api.season.SeasonHelper");
+                    Class<?> state = Class.forName("sereneseasons.api.season.ISeasonState");
+                    Class<?> season = Class.forName("sereneseasons.api.season.Season");
+                    getSeasonState = MethodHandles.publicLookup().findStatic(helper, "getSeasonState", MethodType.methodType(state, Level.class));
+                    getSeason = MethodHandles.publicLookup().findVirtual(state, "getSeason", MethodType.methodType(season));
+                } catch (Throwable e) {
+                    LOGGER.warn("Couldn't hook into Serene Seasons, fruit trees will ignore seasons", e);
+                }
+            }
+        }
+        return getSeasonState != null && getSeason != null;
     }
 
     private static boolean isAvailable() {

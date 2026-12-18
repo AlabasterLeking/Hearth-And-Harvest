@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "moonlight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "upgrade_aquatic"
+    }
+  ],
+  "still_texture": "hearthandharvest:block/fluid/mulberry_wine_still",
+  "flowing_texture": "hearthandharvest:block/fluid/mulberry_wine_flow",
+  "tint_method": "no_tint",
+  "translation_key": "fluid_type.hearthandharvest.mulberry_wine",
+  "containers": [
+    {
+      "empty": "minecraft:glass_bottle",
+      "filled": [
+        "hearthandharvest:mulberry_wine"
+      ],
+      "capacity": 4
+    }
+  ],
+  "food": {
+    "item": "hearthandharvest:mulberry_wine",
+    "divider": 1
+  },
+  "preserved_components_from_item": [
+    "hearthandharvest:vintage"
+  ]
+}

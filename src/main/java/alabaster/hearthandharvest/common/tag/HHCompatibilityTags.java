@@ -26,6 +26,13 @@ public class HHCompatibilityTags {
     public static final String CARRYON = "carryon";
     public static final TagKey<Block> CARRYON_BLOCK_BLACKLIST = externalBlockTag(CARRYON, "block_blacklist");
 
+    // Vinery
+    public static final String VINERY = "vinery";
+    public static final TagKey<Item> VINERY_RED_GRAPE = externalItemTag(VINERY, "red_grape");
+    public static final TagKey<Item> VINERY_WHITE_GRAPE = externalItemTag(VINERY, "white_grape");
+    public static final TagKey<Item> VINERY_RED_GRAPEJUICE = externalItemTag(VINERY, "red_grapejuice");
+    public static final TagKey<Item> VINERY_WHITE_GRAPEJUICE = externalItemTag(VINERY, "white_grapejuice");
+
     private static TagKey<Item> externalItemTag(String modId, String path) {
         return ItemTags.create(ResourceLocation.fromNamespaceAndPath(modId, path));
     }

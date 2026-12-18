@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "item": "hearthandharvest:cinnamon_trapdoor"
+    },
+    "_": {
+      "item": "hearthandharvest:cinnamon_slab"
+    }
+  },
+  "pattern": [
+    "___",
+    "D D",
+    "___"
+  ],
+  "result": {
+    "count": 1,
+    "id": "hearthandharvest:cinnamon_cabinet"
+  }
+}

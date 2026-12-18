@@ -1,0 +1,9 @@
+{
+  "parent": "hearthandharvest:block/half_cabinet",
+  "textures": {
+    "back": "hearthandharvest:block/cinnamon_cabinet_side",
+    "front": "hearthandharvest:block/cinnamon_cabinet_front_open",
+    "side": "hearthandharvest:block/cinnamon_half_cabinet_side",
+    "top": "hearthandharvest:block/cinnamon_half_cabinet_top"
+  }
+}

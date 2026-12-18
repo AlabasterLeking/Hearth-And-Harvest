@@ -7,6 +7,7 @@ import alabaster.hearthandharvest.common.utilities.HHTextUtils;
 import alabaster.hearthandharvest.integration.jei.HHRecipeTypes;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.drawable.IDrawableAnimated;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -83,7 +84,10 @@ public class StompingRecipeCategory implements IRecipeCategory<RecipeHolder<Stom
     public Component getTitle() { return title; }
 
     @Override
-    public IDrawable getBackground() { return background; }
+    public int getWidth() { return background.getWidth(); }
+
+    @Override
+    public int getHeight() { return background.getHeight(); }
 
     @Override
     public IDrawable getIcon() { return icon; }
@@ -143,16 +147,16 @@ public class StompingRecipeCategory implements IRecipeCategory<RecipeHolder<Stom
 
     @Override
     public void draw(RecipeHolder<StompingBasinRecipe> holder, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+        background.draw(guiGraphics);
         arrow.draw(guiGraphics, ARROW_X, ARROW_Y);
     }
 
     @Override
-    public List<Component> getTooltipStrings(RecipeHolder<StompingBasinRecipe> holder, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
+    public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<StompingBasinRecipe> holder, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
         if (mouseX >= ARROW_X && mouseX <= ARROW_X + 24 &&
                 mouseY >= 2 && mouseY <= ARROW_Y + 20) {
-            return List.of(Component.translatable("hearthandharvest.jei.stomping.tooltip"));
+            tooltip.add(Component.translatable("hearthandharvest.jei.stomping.tooltip"));
         }
-        return List.of();
     }
 
     private static List<Map.Entry<List<ItemStack>, Integer>> groupIngredients(NonNullList<Ingredient> ingredients) {

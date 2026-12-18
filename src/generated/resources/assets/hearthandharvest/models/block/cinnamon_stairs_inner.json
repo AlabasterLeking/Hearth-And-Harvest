@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "hearthandharvest:block/cinnamon_planks",
+    "side": "hearthandharvest:block/cinnamon_planks",
+    "top": "hearthandharvest:block/cinnamon_planks"
+  }
+}

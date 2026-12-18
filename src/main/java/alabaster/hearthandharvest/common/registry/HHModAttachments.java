@@ -1,5 +1,6 @@
 package alabaster.hearthandharvest.common.registry;
 
+import alabaster.hearthandharvest.HearthAndHarvest;
 import com.mojang.serialization.Codec;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.attachment.AttachmentType;
@@ -11,17 +12,18 @@ import java.util.function.Supplier;
 public class HHModAttachments {
 
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
-            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "hearthandharvest");
+            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, HearthAndHarvest.MODID);
 
-    // Ticks remaining until a fed animal drops manure. 0 = no pending drop.
-    public static final Supplier<AttachmentType<Integer>> MANURE_POOP_TIMER =
+    // Game time a fed animal drops manure. Only present while a drop is pending.
+    public static final Supplier<AttachmentType<Long>> MANURE_POOP_AT =
             ATTACHMENT_TYPES.register("manure_poop_timer", () ->
-                    AttachmentType.builder(() -> 0).serialize(Codec.INT).build()
+                    AttachmentType.builder(() -> 0L).serialize(Codec.LONG).build()
             );
 
-    public static final Supplier<AttachmentType<Integer>> MANURE_POOP_COOLDOWN =
+    // Game time an entity can poop again. Only present while on cooldown.
+    public static final Supplier<AttachmentType<Long>> MANURE_COOLDOWN_UNTIL =
             ATTACHMENT_TYPES.register("manure_poop_cooldown", () ->
-                    AttachmentType.builder(() -> 0).serialize(Codec.INT).build()
+                    AttachmentType.builder(() -> 0L).serialize(Codec.LONG).build()
             );
 
     // Game time of the player's last manual poop. -300 default = no cooldown on first use.
@@ -30,16 +32,16 @@ public class HHModAttachments {
                     AttachmentType.builder(() -> -300L).serialize(Codec.LONG).build()
             );
 
-    // Ticks remaining for fly particles to follow an entity hit by a manure projectile.
-    public static final Supplier<AttachmentType<Integer>> MANURE_FLY_TICKS =
+    // Game time fly particles stop following an entity hit by manure. Only present while flies are active.
+    public static final Supplier<AttachmentType<Long>> MANURE_FLIES_UNTIL =
             ATTACHMENT_TYPES.register("manure_fly_ticks", () ->
-                    AttachmentType.builder(() -> 0).serialize(Codec.INT).build()
+                    AttachmentType.builder(() -> 0L).serialize(Codec.LONG).build()
             );
 
-    // Ticks remaining before a chicken can be plucked again. 0 = ready.
-    public static final Supplier<AttachmentType<Integer>> PLUCK_COOLDOWN =
+    // Game time a chicken can be plucked again.
+    public static final Supplier<AttachmentType<Long>> PLUCK_COOLDOWN_UNTIL =
             ATTACHMENT_TYPES.register("pluck_cooldown", () ->
-                    AttachmentType.builder(() -> 0).serialize(Codec.INT).build()
+                    AttachmentType.builder(() -> 0L).serialize(Codec.LONG).build()
             );
 
     // Packed position of the nest a chicken is walking to. 0 = no claim. Not saved.

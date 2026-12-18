@@ -26,7 +26,7 @@ import net.neoforged.api.distmarker.Dist;
 
 import java.util.Optional;
 
-@EventBusSubscriber(modid = HearthAndHarvest.MODID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
+@EventBusSubscriber(modid = HearthAndHarvest.MODID, value = Dist.CLIENT)
 public class TrellisGhostRenderer {
 
     @SubscribeEvent

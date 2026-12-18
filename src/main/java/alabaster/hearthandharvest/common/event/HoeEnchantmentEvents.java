@@ -1,5 +1,6 @@
 package alabaster.hearthandharvest.common.event;
 
+import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.advancement.HHSimpleTrigger;
 import alabaster.hearthandharvest.common.registry.HHModTriggers;
 import alabaster.hearthandharvest.common.block.IHarvestable;
@@ -38,7 +39,7 @@ import java.util.Deque;
 import java.util.HashSet;
 import java.util.Set;
 
-@EventBusSubscriber(modid = "hearthandharvest")
+@EventBusSubscriber(modid = HearthAndHarvest.MODID)
 public class HoeEnchantmentEvents {
 
     @SubscribeEvent

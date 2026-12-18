@@ -22,8 +22,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 
 import javax.annotation.Nullable;
@@ -31,11 +29,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-@EventBusSubscriber(modid = HearthAndHarvest.MODID, bus = EventBusSubscriber.Bus.MOD)
-public record TrellisPlant(Ingredient plantingItem, int maxAge, float growthChance, Optional<Spread> spread,
-                           Optional<TagKey<Block>> soil, Optional<Harvest> harvest, Optional<ItemStack> shearDrop,
-                           boolean bonemealable, boolean crowEdible, Optional<Item> seasonItem,
-                           Optional<ContactEffect> contactEffect, Optional<Glow> glow) {
+public record TrellisPlant(Ingredient plantingItem, int maxAge, float growthChance, Optional<Spread> spread, Optional<TagKey<Block>> soil, Optional<Harvest> harvest, Optional<ItemStack> shearDrop, boolean bonemealable, boolean crowEdible, Optional<Item> seasonItem, Optional<ContactEffect> contactEffect, Optional<Glow> glow) {
 
     public static final Codec<TrellisPlant> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Ingredient.CODEC_NONEMPTY.fieldOf("planting_item").forGetter(TrellisPlant::plantingItem),
@@ -55,7 +49,6 @@ public record TrellisPlant(Ingredient plantingItem, int maxAge, float growthChan
     public static final ResourceKey<Registry<TrellisPlant>> REGISTRY_KEY =
             ResourceKey.createRegistryKey(ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "trellis_plant"));
 
-    @SubscribeEvent
     public static void onNewRegistry(DataPackRegistryEvent.NewRegistry event) {
         event.dataPackRegistry(REGISTRY_KEY, CODEC, CODEC);
     }

@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "environmental"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_plum_wine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hearthandharvest:plum_wine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "hearthandharvest:aging/plum_wine_reserve"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_plum_wine"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "hearthandharvest:aging/plum_wine_reserve"
+    ]
+  }
+}

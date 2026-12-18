@@ -4,7 +4,6 @@ import alabaster.hearthandharvest.common.registry.HHModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -22,13 +21,9 @@ public class BasinBlockEntity extends HHSyncedBlockEntity {
 
         @Override
         protected void onContentsChanged() {
-            setChanged();
-            if (level != null && !level.isClientSide) {
-                level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
-                level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
-                if (tank.getFluidAmount() < CAPACITY) {
-                    level.scheduleTick(worldPosition, getBlockState().getBlock(), 60);
-                }
+            onTankChanged();
+            if (level != null && !level.isClientSide && tank.getFluidAmount() < CAPACITY) {
+                level.scheduleTick(worldPosition, getBlockState().getBlock(), 60);
             }
         }
     };
@@ -51,12 +46,4 @@ public class BasinBlockEntity extends HHSyncedBlockEntity {
         super.loadAdditional(tag, registries);
         if (tag.contains("Tank")) tank.readFromNBT(registries, tag.getCompound("Tank"));
     }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = new CompoundTag();
-        tag.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
-        return tag;
-    }
-
 }

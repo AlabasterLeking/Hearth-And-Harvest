@@ -1,5 +1,6 @@
 package alabaster.hearthandharvest.common.network;
 
+import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.advancement.HHSimpleTrigger;
 import alabaster.hearthandharvest.common.registry.HHModTriggers;
 import alabaster.hearthandharvest.Config;
@@ -16,7 +17,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
-@EventBusSubscriber(modid = "hearthandharvest", bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = HearthAndHarvest.MODID)
 public class HHModNetworking {
 
     private static final int POOP_COOLDOWN_TICKS = 300; // 15 seconds

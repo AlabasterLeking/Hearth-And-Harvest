@@ -6,7 +6,7 @@
       "item": "hearthandharvest:roasted_marshmallow_stick"
     },
     {
-      "item": "hearthandharvest:chocolate_bar"
+      "tag": "c:foods/chocolate"
     },
     {
       "item": "minecraft:cookie"

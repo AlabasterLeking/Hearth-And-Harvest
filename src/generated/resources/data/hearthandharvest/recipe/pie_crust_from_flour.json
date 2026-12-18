@@ -3,10 +3,10 @@
   "category": "misc",
   "key": {
     "b": {
-      "item": "hearthandharvest:butter"
+      "tag": "c:butter"
     },
     "f": {
-      "item": "hearthandharvest:flour"
+      "tag": "c:flours/wheat"
     }
   },
   "pattern": [

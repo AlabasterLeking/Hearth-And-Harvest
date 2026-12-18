@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:foods/orange",
+      "required": false
+    },
+    {
+      "id": "atmospheric:blood_orange",
+      "required": false
+    }
+  ]
+}

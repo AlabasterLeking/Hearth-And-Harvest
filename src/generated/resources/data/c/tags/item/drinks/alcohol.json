@@ -1,5 +1,7 @@
 {
   "values": [
+    "hearthandharvest:mulled_wine",
+    "hearthandharvest:mulled_cider",
     "hearthandharvest:blueberry_wine",
     "hearthandharvest:raspberry_wine",
     "hearthandharvest:green_grape_wine",
@@ -12,6 +14,38 @@
     "hearthandharvest:root_beer",
     "hearthandharvest:beer",
     "hearthandharvest:hard_cider",
-    "hearthandharvest:moonshine"
+    "hearthandharvest:moonshine",
+    {
+      "id": "hearthandharvest:plum_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:mulberry_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:currant_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:orange_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:strawberry_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:passion_fruit_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:dragon_fruit_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:foul_berry_wine",
+      "required": false
+    }
   ]
 }

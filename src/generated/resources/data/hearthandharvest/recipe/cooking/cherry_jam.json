@@ -8,13 +8,13 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "item": "hearthandharvest:cherry"
+      "tag": "c:fruits/cherry"
     },
     {
-      "item": "hearthandharvest:cherry"
+      "tag": "c:fruits/cherry"
     },
     {
-      "item": "hearthandharvest:cherry"
+      "tag": "c:fruits/cherry"
     },
     {
       "item": "minecraft:sugar"

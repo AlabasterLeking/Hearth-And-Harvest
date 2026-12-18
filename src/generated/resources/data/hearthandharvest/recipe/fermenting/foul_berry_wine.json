@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "autumnity"
+    }
+  ],
+  "type": "hearthandharvest:fermenting",
+  "experience": 0.35,
+  "ferment_time": 1200,
+  "ingredients": [
+    {
+      "tag": "hearthandharvest:foul_berries"
+    },
+    {
+      "tag": "hearthandharvest:foul_berries"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "input_fluid": {
+    "amount": 250,
+    "fluid": "minecraft:water"
+  },
+  "recipe_book_tab": "drinks",
+  "result_fluid": {
+    "amount": 250,
+    "id": "hearthandharvest:foul_berry_wine"
+  }
+}

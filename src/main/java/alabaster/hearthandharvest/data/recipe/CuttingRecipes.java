@@ -3,7 +3,6 @@ package alabaster.hearthandharvest.data.recipe;
 import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.crafting.VintageIngredient;
 import alabaster.hearthandharvest.common.item.VintageHelper;
-import alabaster.hearthandharvest.common.tag.HHModTags;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeOutput;
@@ -14,16 +13,13 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.common.Tags;
 import vectorwing.farmersdelight.common.crafting.CuttingBoardRecipe;
 import vectorwing.farmersdelight.common.crafting.ingredient.ChanceResult;
 import vectorwing.farmersdelight.common.crafting.ingredient.ItemAbilityIngredient;
-import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.tag.CommonTags;
 import vectorwing.farmersdelight.data.builder.CuttingBoardRecipeBuilder;
 
 import java.util.Optional;
-
 
 public class CuttingRecipes {
     public static void register(RecipeOutput output) {
@@ -68,6 +64,8 @@ public class CuttingRecipes {
                 .addResult(HHModItems.CORN_HUSK.get())
                 .save(output);
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(HHModItems.CORN_KERNELS.get()), Ingredient.of(CommonTags.Items.TOOLS_KNIFE), HHModItems.CORN_MEAL.get(), 1)
+                .save(output);
+        CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(HHModItems.CINNAMON_STICK.get()), Ingredient.of(CommonTags.Items.TOOLS_KNIFE), HHModItems.GROUND_CINNAMON.get(), 2)
                 .save(output);
         CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(Items.WHEAT), Ingredient.of(CommonTags.Items.TOOLS_KNIFE), HHModItems.FLOUR.get(), 2)
                 .setNamespace(HearthAndHarvest.MODID)

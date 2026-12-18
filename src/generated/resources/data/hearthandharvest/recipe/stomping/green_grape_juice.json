@@ -2,16 +2,16 @@
   "type": "hearthandharvest:stomping",
   "ingredients": [
     {
-      "item": "hearthandharvest:green_grapes"
+      "tag": "hearthandharvest:green_grapes"
     },
     {
-      "item": "hearthandharvest:green_grapes"
+      "tag": "hearthandharvest:green_grapes"
     },
     {
-      "item": "hearthandharvest:green_grapes"
+      "tag": "hearthandharvest:green_grapes"
     },
     {
-      "item": "hearthandharvest:green_grapes"
+      "tag": "hearthandharvest:green_grapes"
     }
   ],
   "result_fluid": {

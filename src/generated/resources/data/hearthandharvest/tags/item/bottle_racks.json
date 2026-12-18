@@ -14,6 +14,7 @@
     {
       "id": "hearthandharvest:palm_bottle_rack",
       "required": false
-    }
+    },
+    "hearthandharvest:cinnamon_bottle_rack"
   ]
 }

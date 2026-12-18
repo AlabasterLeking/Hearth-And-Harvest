@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "atmospheric"
+    }
+  ],
+  "type": "hearthandharvest:stomping",
+  "ingredients": [
+    {
+      "tag": "c:foods/dragon_fruit"
+    },
+    {
+      "tag": "c:foods/dragon_fruit"
+    },
+    {
+      "tag": "c:foods/dragon_fruit"
+    },
+    {
+      "tag": "c:foods/dragon_fruit"
+    }
+  ],
+  "result_fluid": {
+    "amount": 500,
+    "id": "hearthandharvest:dragon_fruit_juice"
+  }
+}

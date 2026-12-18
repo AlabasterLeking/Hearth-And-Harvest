@@ -13,7 +13,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -23,8 +22,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
@@ -33,20 +30,22 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 
-public class ScarecrowBlockEntity extends BlockEntity {
+public class ScarecrowBlockEntity extends HHSyncedBlockEntity {
     public static final String CROW_EXPIRY = "hearthandharvest:scarecrow_crow_expiry";
     public static final Vec3[] PERCHES = {new Vec3(15.5D, 22.2D, 8.0D), new Vec3(3.0D, 29.0D, 9.5D)};
     public static final float[] PERCH_YAWS = {-90.0F, 110.0F};
     private static final DustParticleOptions CROW_DUST = new DustParticleOptions(new Vector3f(0.08F, 0.08F, 0.1F), 0.8F);
 
     private static final Map<Level, Set<BlockPos>> HAUNTED = new WeakHashMap<>();
-    private static final Map<UUID, Long> BELL_DAYS = new HashMap<>();
+    private static final Map<Level, Set<BlockPos>> SCARECROWS = new WeakHashMap<>();
+    private static final String BELL_DAY = "hearthandharvest:scarecrow_bell_day";
 
     private static final double WATCH_RANGE = 32.0D;
     private static final double WATCH_DOT = 0.35D;
@@ -102,15 +101,34 @@ public class ScarecrowBlockEntity extends BlockEntity {
         if (set == null || set.isEmpty()) return null;
         BlockPos nearest = null;
         double best = radius * radius;
-        for (BlockPos pos : List.copyOf(set)) {
+        Iterator<BlockPos> iterator = set.iterator();
+        while (iterator.hasNext()) {
+            BlockPos pos = iterator.next();
             double dist = Vec3.atBottomCenterOf(pos).add(0.0D, 1.0D, 0.0D).distanceToSqr(center);
             if (dist > best) continue;
             if (!level.isLoaded(pos) || !isHaunted(level, pos)) {
-                set.remove(pos);
+                iterator.remove();
                 continue;
             }
             best = dist;
             nearest = pos;
+        }
+        return nearest;
+    }
+
+    @Nullable
+    public static BlockPos nearestScarecrow(Level level, BlockPos center, int radius, int height) {
+        Set<BlockPos> set = SCARECROWS.get(level);
+        if (set == null || set.isEmpty()) return null;
+        BlockPos nearest = null;
+        double best = Double.MAX_VALUE;
+        for (BlockPos pos : set) {
+            if (Math.abs(pos.getX() - center.getX()) > radius || Math.abs(pos.getZ() - center.getZ()) > radius || Math.abs(pos.getY() - center.getY()) > height) continue;
+            double dist = pos.distSqr(center);
+            if (dist < best) {
+                best = dist;
+                nearest = pos;
+            }
         }
         return nearest;
     }
@@ -133,13 +151,18 @@ public class ScarecrowBlockEntity extends BlockEntity {
     @Override
     public void onLoad() {
         super.onLoad();
-        if (level != null && getBlockState().getValue(ScarecrowBlock.HAUNTED)) track(level, worldPosition);
+        if (level == null || level.isClientSide) return;
+        SCARECROWS.computeIfAbsent(level, l -> new HashSet<>()).add(worldPosition.immutable());
+        if (getBlockState().getValue(ScarecrowBlock.HAUNTED)) track(level, worldPosition);
     }
 
     @Override
     public void setRemoved() {
         super.setRemoved();
-        if (level != null && !level.isClientSide) untrack(level, worldPosition);
+        if (level == null || level.isClientSide) return;
+        untrack(level, worldPosition);
+        Set<BlockPos> set = SCARECROWS.get(level);
+        if (set != null) set.remove(worldPosition);
     }
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, ScarecrowBlockEntity scarecrow) {
@@ -293,7 +316,7 @@ public class ScarecrowBlockEntity extends BlockEntity {
         vanishCrows(level, worldPosition, getBlockState());
         unwatched.clear();
         stareUntil = 0L;
-        sync();
+        markUpdated();
     }
 
     public static void poof(ServerLevel level, double x, double y, double z) {
@@ -325,9 +348,10 @@ public class ScarecrowBlockEntity extends BlockEntity {
 
         stareTarget = target.getId();
         stareUntil = level.getGameTime() + STARE_DURATION;
-        sync();
-        if (!Long.valueOf(day).equals(BELL_DAYS.get(target.getUUID()))) {
-            BELL_DAYS.put(target.getUUID(), day);
+        markUpdated();
+        CompoundTag data = target.getPersistentData();
+        if (!data.contains(BELL_DAY) || data.getLong(BELL_DAY) != day) {
+            data.putLong(BELL_DAY, day);
             target.playNotifySound(SoundEvents.BELL_BLOCK, SoundSource.AMBIENT, 2.0F, 0.5F);
         }
     }
@@ -346,12 +370,7 @@ public class ScarecrowBlockEntity extends BlockEntity {
 
     private void setPerchedCrows(int count) {
         perchedCrows = count;
-        sync();
-    }
-
-    private void sync() {
-        setChanged();
-        if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        markUpdated();
     }
 
     public int getPerchedCrows() {
@@ -384,15 +403,9 @@ public class ScarecrowBlockEntity extends BlockEntity {
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = new CompoundTag();
-        saveAdditional(tag, registries);
+        CompoundTag tag = super.getUpdateTag(registries);
         tag.putInt("StareTarget", stareTarget);
         tag.putLong("StareUntil", stareUntil);
         return tag;
-    }
-
-    @Override
-    public ClientboundBlockEntityDataPacket getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
     }
 }

@@ -27,14 +27,10 @@ public class EffectEvents {
         }
 
         // Drunk
-        if (incoming.getEffect().is(HHModEffects.DRUNK.getKey())) return;
+        if (incoming.getEffect().is(HHModEffects.DRUNK)) return;
         if (incoming.getEffect().value().getCategory() != MobEffectCategory.BENEFICIAL) return;
 
-        MobEffectInstance drunkInstance = entity.getActiveEffects().stream()
-                .filter(e -> e.getEffect().is(HHModEffects.DRUNK.getKey()))
-                .findFirst()
-                .orElse(null);
-
+        MobEffectInstance drunkInstance = entity.getEffect(HHModEffects.DRUNK);
         if (drunkInstance != null && drunkInstance.getAmplifier() >= 4) {
             event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
         }

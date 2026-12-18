@@ -1,0 +1,51 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "botanypots"
+    }
+  ],
+  "type": "botanypots:block_derived_crop",
+  "block": "hearthandharvest:corn_stalk",
+  "input": {
+    "item": "hearthandharvest:corn_kernels"
+  },
+  "display": [
+    {
+      "type": "botanypots:simple",
+      "block_state": {
+        "block": "hearthandharvest:corn_stalk",
+        "properties": {
+          "section": "bottom",
+          "age": "5"
+        }
+      }
+    },
+    {
+      "type": "botanypots:simple",
+      "block_state": {
+        "block": "hearthandharvest:corn_stalk",
+        "properties": {
+          "section": "middle",
+          "age": "5"
+        }
+      }
+    },
+    {
+      "type": "botanypots:simple",
+      "block_state": {
+        "block": "hearthandharvest:corn_stalk",
+        "properties": {
+          "section": "top",
+          "age": "5"
+        }
+      }
+    }
+  ],
+  "drops": [
+    {
+      "type": "botanypots:loot_table",
+      "table_id": "hearthandharvest:integration/botanypots/corn"
+    }
+  ]
+}

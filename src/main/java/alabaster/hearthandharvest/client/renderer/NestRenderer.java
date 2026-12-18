@@ -42,7 +42,11 @@ public class NestRenderer implements BlockEntityRenderer<NestBlockEntity> {
             if (stack.isEmpty()) continue;
 
             float[] corner = CORNERS[slot];
-            BakedModel model = stack.is(Tags.Items.EGGS) ? DisplayModels.get(EGG_MODEL) : null;
+            BakedModel model = null;
+            if (stack.is(Tags.Items.EGGS)) {
+                model = DisplayModels.get(stack);
+                if (model == null) model = DisplayModels.get(EGG_MODEL);
+            }
 
             poseStack.pushPose();
             poseStack.translate(0.5F + corner[0], model != null ? EGG_HEIGHT : ITEM_HEIGHT, 0.5F + corner[1]);

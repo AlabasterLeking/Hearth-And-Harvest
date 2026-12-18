@@ -7,7 +7,7 @@
       "item": "hearthandharvest:batter"
     },
     {
-      "item": "hearthandharvest:butter"
+      "tag": "c:butter"
     }
   ],
   "recipe_book_tab": "meals",

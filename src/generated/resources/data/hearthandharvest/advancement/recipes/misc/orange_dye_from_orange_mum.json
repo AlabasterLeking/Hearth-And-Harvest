@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_orange_mum": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hearthandharvest:orange_mum"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "hearthandharvest:orange_dye_from_orange_mum"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_orange_mum"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "hearthandharvest:orange_dye_from_orange_mum"
+    ]
+  }
+}

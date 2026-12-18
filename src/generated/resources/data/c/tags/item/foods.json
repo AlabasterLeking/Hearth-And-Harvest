@@ -86,6 +86,36 @@
     "hearthandharvest:glazed_carrots",
     "hearthandharvest:raspberry_scone",
     "hearthandharvest:maple_cookie",
-    "hearthandharvest:baked_apple"
+    "hearthandharvest:baked_apple",
+    "hearthandharvest:cinnamon_roll",
+    "hearthandharvest:applesauce",
+    {
+      "id": "hearthandharvest:plum_jam",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:currant_jam",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:orange_marmalade",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:strawberry_jam",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:passion_fruit_jam",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:dragon_fruit_jam",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:banana_jam",
+      "required": false
+    }
   ]
 }

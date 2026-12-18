@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "atmospheric"
+    }
+  ],
+  "type": "hearthandharvest:stomping",
+  "ingredients": [
+    {
+      "tag": "hearthandharvest:oranges"
+    },
+    {
+      "tag": "hearthandharvest:oranges"
+    },
+    {
+      "tag": "hearthandharvest:oranges"
+    },
+    {
+      "tag": "hearthandharvest:oranges"
+    }
+  ],
+  "result_fluid": {
+    "amount": 500,
+    "id": "hearthandharvest:orange_juice"
+  }
+}

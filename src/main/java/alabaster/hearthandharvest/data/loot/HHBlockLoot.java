@@ -2,14 +2,17 @@ package alabaster.hearthandharvest.data.loot;
 
 import alabaster.hearthandharvest.common.block.FoodStackBlock;
 import alabaster.hearthandharvest.common.block.ScarecrowBlock;
+import alabaster.hearthandharvest.common.block.tree.HangingFruitBlock;
+import alabaster.hearthandharvest.common.block.tree.PlacedFruitBlock;
 import alabaster.hearthandharvest.common.registry.HHModBlocks;
-import alabaster.hearthandharvest.common.registry.HHModDataComponents;
 import alabaster.hearthandharvest.common.registry.HHModItems;
+import alabaster.hearthandharvest.common.registry.HHModDataComponents;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -20,6 +23,7 @@ import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -91,6 +95,7 @@ public class HHBlockLoot extends BlockLootSubProvider {
         dropSelf(HHModBlocks.SWEET_BERRY_CRATE.get());
         dropSelf(HHModBlocks.SALT_BAG.get());
         dropSelf(HHModBlocks.SUGAR_BAG.get());
+        dropSelf(HHModBlocks.GROUND_CINNAMON_BAG.get());
         dropSelf(HHModBlocks.COCOA_BEAN_BAG.get());
         dropSelf(HHModBlocks.GUNPOWDER_BAG.get());
         dropSelf(HHModBlocks.CORN_KERNEL_BAG.get());
@@ -121,6 +126,42 @@ public class HHBlockLoot extends BlockLootSubProvider {
         dropPottedContents(HHModBlocks.POTTED_PURPLE_MUM.get());
         dropPottedContents(HHModBlocks.POTTED_PINK_MUM.get());
         dropPottedContents(HHModBlocks.POTTED_WHITE_MUM.get());
+        dropSelf(HHModBlocks.CINNAMON_LOG.get());
+        dropSelf(HHModBlocks.STRIPPED_CINNAMON_LOG.get());
+        add(HHModBlocks.CINNAMON_LEAVES.get(), createLeavesDrops(HHModBlocks.CINNAMON_LEAVES.get(), HHModBlocks.CINNAMON_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        dropSelf(HHModBlocks.CINNAMON_SAPLING.get());
+        dropPottedContents(HHModBlocks.POTTED_CINNAMON_SAPLING.get());
+
+        dropSelf(HHModBlocks.APPLE_LOG.get());
+        dropSelf(HHModBlocks.STRIPPED_APPLE_LOG.get());
+        add(HHModBlocks.APPLE_LEAVES.get(), createLeavesDrops(HHModBlocks.APPLE_LEAVES.get(), HHModBlocks.APPLE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        hangingFruitDrops(HHModBlocks.HANGING_APPLE.get(), Items.APPLE, 1);
+        hangingFruitDrops(HHModBlocks.HANGING_GOLDEN_APPLE.get(), Items.GOLDEN_APPLE, 1);
+        placedFruitDrops(HHModBlocks.PLACED_APPLE.get(), Items.APPLE);
+        placedFruitDrops(HHModBlocks.PLACED_GOLDEN_APPLE.get(), Items.GOLDEN_APPLE);
+        dropSelf(HHModBlocks.APPLE_SAPLING.get());
+        dropPottedContents(HHModBlocks.POTTED_APPLE_SAPLING.get());
+
+        dropSelf(HHModBlocks.FRUITING_CHERRY_LOG.get());
+        dropSelf(HHModBlocks.STRIPPED_FRUITING_CHERRY_LOG.get());
+        add(HHModBlocks.FRUITING_CHERRY_LEAVES.get(), createLeavesDrops(HHModBlocks.FRUITING_CHERRY_LEAVES.get(), HHModBlocks.FRUITING_CHERRY_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
+        hangingFruitDrops(HHModBlocks.HANGING_CHERRIES.get(), HHModItems.CHERRY.get(), 3);
+        dropSelf(HHModBlocks.FRUITING_CHERRY_SAPLING.get());
+        dropPottedContents(HHModBlocks.POTTED_FRUITING_CHERRY_SAPLING.get());
+        dropSelf(HHModBlocks.CINNAMON_PLANKS.get());
+        dropSelf(HHModBlocks.CINNAMON_STAIRS.get());
+        add(HHModBlocks.CINNAMON_SLAB.get(), createSlabItemTable(HHModBlocks.CINNAMON_SLAB.get()));
+        dropSelf(HHModBlocks.CINNAMON_FENCE.get());
+        dropSelf(HHModBlocks.CINNAMON_FENCE_GATE.get());
+        add(HHModBlocks.CINNAMON_DOOR.get(), createDoorTable(HHModBlocks.CINNAMON_DOOR.get()));
+        dropSelf(HHModBlocks.CINNAMON_TRAPDOOR.get());
+        dropSelf(HHModBlocks.CINNAMON_BUTTON.get());
+        dropSelf(HHModBlocks.CINNAMON_PRESSURE_PLATE.get());
+        dropSelf(HHModBlocks.CINNAMON_SIGN.get());
+        dropSelf(HHModBlocks.CINNAMON_HANGING_SIGN.get());
+        dropNamedContainer(HHModBlocks.CINNAMON_CABINET.get());
+        dropNamedContainer(HHModBlocks.CINNAMON_HALF_CABINET.get());
+        dropSelf(HHModBlocks.CINNAMON_BOTTLE_RACK.get());
         foodStackDrops(HHModBlocks.WAFFLE.get());
         foodStackDrops(HHModBlocks.PANCAKE.get());
         dropSelf(HHModBlocks.POLISHED_SALT_BLOCK.get());
@@ -163,6 +204,28 @@ public class HHBlockLoot extends BlockLootSubProvider {
                                 SetItemCountFunction.setCount(ConstantValue.exactly(count))
                                         .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
                                                 .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(FoodStackBlock.COUNT, count))))))));
+    }
+
+    private void hangingFruitDrops(Block block, Item fruit, int max) {
+        add(block, LootTable.lootTable().withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(HangingFruitBlock.AGE, HangingFruitBlock.MAX_AGE)))
+                .add(applyExplosionDecay(block, LootItem.lootTableItem(fruit)
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, max)))
+                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1.0F))
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(HangingFruitBlock.PLACED, true))))))));
+    }
+
+    private void placedFruitDrops(Block block, Item fruit) {
+        add(block, LootTable.lootTable().withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .add(applyExplosionDecay(block, LootItem.lootTableItem(fruit)
+                        .apply(IntStream.rangeClosed(2, PlacedFruitBlock.MAX_COUNT).boxed().toList(), count ->
+                                SetItemCountFunction.setCount(ConstantValue.exactly(count))
+                                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(PlacedFruitBlock.COUNT, count))))))));
     }
 
     private LootTable.Builder sprinkler() {

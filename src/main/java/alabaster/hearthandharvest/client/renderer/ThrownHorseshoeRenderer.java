@@ -1,6 +1,5 @@
 package alabaster.hearthandharvest.client.renderer;
 
-import alabaster.hearthandharvest.common.entity.cleaver.ThrownCleaver;
 import alabaster.hearthandharvest.common.entity.horseshoe.ThrownHorseshoe;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -38,7 +37,7 @@ public class ThrownHorseshoeRenderer extends EntityRenderer<ThrownHorseshoe> {
 
         poseStack.scale(0.5f, 0.5f, 0.5f);
 
-        itemRenderer.renderStatic(null, entity.getHorseshoeStack(), ItemDisplayContext.FIXED,
+        itemRenderer.renderStatic(null, entity.getThrownStack(), ItemDisplayContext.FIXED,
                 false, poseStack, buffer, entity.level(), packedLight, OverlayTexture.NO_OVERLAY, entity.getId());
 
         poseStack.popPose();

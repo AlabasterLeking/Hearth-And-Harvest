@@ -2,6 +2,7 @@ package alabaster.hearthandharvest.common.registry;
 
 import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.fluid.HHFluidType;
+import alabaster.hearthandharvest.integration.HHCompat;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.material.Fluid;
@@ -90,4 +91,19 @@ public class HHModFluids {
     public static final FluidEntry SWEET_BERRY_WINE = registerFluid("sweet_berry_wine");
     public static final FluidEntry GLOW_BERRY_WINE = registerFluid("glow_berry_wine");
     public static final FluidEntry MELON_WINE = registerFluid("melon_wine");
+    public static final FluidEntry PLUM_JUICE = HHCompat.isLoaded(HHCompat.ENVIRONMENTAL) ? registerFluid("plum_juice") : null;
+    public static final FluidEntry MULBERRY_JUICE = HHCompat.isLoaded(HHCompat.UPGRADE_AQUATIC) ? registerFluid("mulberry_juice") : null;
+    public static final FluidEntry CURRANT_JUICE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC) ? registerFluid("currant_juice") : null;
+    public static final FluidEntry ORANGE_JUICE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC) ? registerFluid("orange_juice") : null;
+    public static final FluidEntry STRAWBERRY_JUICE = HHCompat.isLoaded(HHCompat.NEAPOLITAN) ? registerFluid("strawberry_juice") : null;
+    public static final FluidEntry PASSION_FRUIT_JUICE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC) ? registerFluid("passion_fruit_juice") : null;
+    public static final FluidEntry DRAGON_FRUIT_JUICE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC) ? registerFluid("dragon_fruit_juice") : null;
+    public static final FluidEntry PLUM_WINE = HHCompat.isLoaded(HHCompat.ENVIRONMENTAL) ? registerFluid("plum_wine") : null;
+    public static final FluidEntry MULBERRY_WINE = HHCompat.isLoaded(HHCompat.UPGRADE_AQUATIC) ? registerFluid("mulberry_wine") : null;
+    public static final FluidEntry CURRANT_WINE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC) ? registerFluid("currant_wine") : null;
+    public static final FluidEntry ORANGE_WINE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC) ? registerFluid("orange_wine") : null;
+    public static final FluidEntry STRAWBERRY_WINE = HHCompat.isLoaded(HHCompat.NEAPOLITAN) ? registerFluid("strawberry_wine") : null;
+    public static final FluidEntry PASSION_FRUIT_WINE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC) ? registerFluid("passion_fruit_wine") : null;
+    public static final FluidEntry DRAGON_FRUIT_WINE = HHCompat.isLoaded(HHCompat.ATMOSPHERIC) ? registerFluid("dragon_fruit_wine") : null;
+    public static final FluidEntry FOUL_BERRY_WINE = HHCompat.isLoaded(HHCompat.AUTUMNITY) ? registerFluid("foul_berry_wine") : null;
 }

@@ -91,11 +91,7 @@ public class SprinklerBlockEntity extends HHSyncedBlockEntity {
 
         @Override
         protected void onContentsChanged() {
-            setChanged();
-            if (level != null && !level.isClientSide) {
-                level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
-                level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
-            }
+            onTankChanged();
         }
     };
 
@@ -126,14 +122,9 @@ public class SprinklerBlockEntity extends HHSyncedBlockEntity {
 
         if (++be.hydrateTimer >= HYDRATE_INTERVAL) {
             be.hydrateTimer = 0;
-            if (be.tank.getFluidAmount() >= WATER_PER_CYCLE)
-                be.hydrateFarmland((ServerLevel) level, pos);
+            be.waterArea((ServerLevel) level, pos);
             if (be.tank.getFluidAmount() >= WATER_PER_GROWTH)
                 be.boostGrowth((ServerLevel) level, pos);
-            if (be.tank.getFluidAmount() >= WATER_PER_FIRE)
-                be.extinguishFires((ServerLevel) level, pos);
-            if (be.tank.getFluidAmount() >= WATER_PER_CYCLE)
-                be.soakArea((ServerLevel) level, pos);
             if (be.tank.getFluidAmount() >= WATER_PER_CYCLE)
                 be.washManure((ServerLevel) level, pos);
             if (be.tank.getFluidAmount() >= WATER_PER_CYCLE)
@@ -268,26 +259,44 @@ public class SprinklerBlockEntity extends HHSyncedBlockEntity {
         return false;
     }
 
-    private boolean hydrateFarmland(ServerLevel level, BlockPos center) {
+    private void waterArea(ServerLevel level, BlockPos center) {
+        boolean wet = tank.getFluidAmount() >= WATER_PER_CYCLE;
         boolean hydrated = false;
+        boolean extinguished = false;
+        boolean soaked = false;
         List<BlockPos> splashTargets = new ArrayList<>();
-        for (BlockPos scan : BlockPos.betweenClosed(
-                center.offset(-radius, -1, -radius),
-                center.offset(radius, 1, radius))) {
-            BlockState s = level.getBlockState(scan);
-            if (s.hasProperty(BlockStateProperties.MOISTURE) && s.getValue(BlockStateProperties.MOISTURE) < 7) {
-                level.setBlock(scan, s.setValue(BlockStateProperties.MOISTURE, 7), Block.UPDATE_CLIENTS);
+        for (BlockPos scan : BlockPos.betweenClosed(center.offset(-radius, -1, -radius), center.offset(radius, 3, radius))) {
+            int dy = scan.getY() - center.getY();
+            BlockState state = level.getBlockState(scan);
+            if (state.getBlock() instanceof BaseFireBlock) {
+                if (tank.getFluidAmount() < WATER_PER_FIRE) continue;
+                level.removeBlock(scan, false);
+                level.playSound(null, scan, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.0f, 1.0f);
+                tank.drain(WATER_PER_FIRE, IFluidHandler.FluidAction.EXECUTE);
+                extinguished = true;
+            } else if (wet && dy <= 1 && state.hasProperty(BlockStateProperties.MOISTURE) && state.getValue(BlockStateProperties.MOISTURE) < 7) {
+                level.setBlock(scan, state.setValue(BlockStateProperties.MOISTURE, 7), Block.UPDATE_CLIENTS);
                 hydrated = true;
                 if (splashTargets.size() < 6) splashTargets.add(scan.immutable());
+            } else if (wet && dy <= 2) {
+                BlockState soakedState = soak(level, state);
+                if (soakedState == null) continue;
+                level.setBlockAndUpdate(scan, soakedState);
+                soaked = true;
             }
         }
-        if (!hydrated) return false;
-        tank.drain(WATER_PER_CYCLE, IFluidHandler.FluidAction.EXECUTE);
-        for (BlockPos wp : splashTargets)
-            level.sendParticles(ParticleTypes.SPLASH,
-                    wp.getX() + 0.5, wp.getY() + 1.0, wp.getZ() + 0.5,
-                    15, 0.4, 0.05, 0.4, 0.1);
-        return true;
+        if (hydrated) {
+            tank.drain(WATER_PER_CYCLE, IFluidHandler.FluidAction.EXECUTE);
+            for (BlockPos wp : splashTargets)
+                level.sendParticles(ParticleTypes.SPLASH,
+                        wp.getX() + 0.5, wp.getY() + 1.0, wp.getZ() + 0.5,
+                        15, 0.4, 0.05, 0.4, 0.1);
+        }
+        if (soaked) tank.drain(WATER_PER_CYCLE, IFluidHandler.FluidAction.EXECUTE);
+        if (extinguished) {
+            HHSimpleTrigger.trigger(HHModTriggers.SPRINKLER_EXTINGUISHED.get(),
+                    level.getNearestPlayer(center.getX() + 0.5D, center.getY() + 0.5D, center.getZ() + 0.5D, 32.0D, EntitySelector.NO_SPECTATORS));
+        }
     }
 
     private void boostGrowth(ServerLevel level, BlockPos center) {
@@ -309,35 +318,6 @@ public class SprinklerBlockEntity extends HHSyncedBlockEntity {
                 break;
             }
         }
-    }
-
-    private void extinguishFires(ServerLevel level, BlockPos center) {
-        boolean extinguished = false;
-        for (BlockPos scan : BlockPos.betweenClosed(
-                center.offset(-radius, -1, -radius),
-                center.offset(radius, 3, radius))) {
-            if (tank.getFluidAmount() < WATER_PER_FIRE) break;
-            if (!(level.getBlockState(scan).getBlock() instanceof BaseFireBlock)) continue;
-            level.removeBlock(scan, false);
-            level.playSound(null, scan, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.0f, 1.0f);
-            tank.drain(WATER_PER_FIRE, IFluidHandler.FluidAction.EXECUTE);
-            extinguished = true;
-        }
-        if (extinguished) {
-            HHSimpleTrigger.trigger(HHModTriggers.SPRINKLER_EXTINGUISHED.get(),
-                    level.getNearestPlayer(center.getX() + 0.5D, center.getY() + 0.5D, center.getZ() + 0.5D, 32.0D, EntitySelector.NO_SPECTATORS));
-        }
-    }
-
-    private void soakArea(ServerLevel level, BlockPos center) {
-        boolean soaked = false;
-        for (BlockPos scan : BlockPos.betweenClosed(center.offset(-radius, -1, -radius), center.offset(radius, 2, radius))) {
-            BlockState soakedState = soak(level, level.getBlockState(scan));
-            if (soakedState == null) continue;
-            level.setBlockAndUpdate(scan, soakedState);
-            soaked = true;
-        }
-        if (soaked) tank.drain(WATER_PER_CYCLE, IFluidHandler.FluidAction.EXECUTE);
     }
 
     @Nullable

@@ -1,0 +1,46 @@
+{
+  "values": [
+    "hearthandharvest:sweet_berry_wine",
+    "hearthandharvest:blueberry_wine",
+    "hearthandharvest:raspberry_wine",
+    "hearthandharvest:red_grape_wine",
+    "hearthandharvest:green_grape_wine",
+    "hearthandharvest:cherry_wine",
+    "hearthandharvest:glow_berry_wine",
+    "hearthandharvest:melon_wine",
+    "hearthandharvest:mulled_wine",
+    "hearthandharvest:mulled_cider",
+    {
+      "id": "hearthandharvest:plum_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:mulberry_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:currant_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:orange_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:strawberry_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:passion_fruit_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:dragon_fruit_wine",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:foul_berry_wine",
+      "required": false
+    }
+  ]
+}

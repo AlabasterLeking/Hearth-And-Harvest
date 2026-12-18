@@ -1,6 +1,5 @@
 package alabaster.hearthandharvest.common.block.entity;
 
-import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.block.CaskBlock;
 import alabaster.hearthandharvest.common.block.entity.container.CaskMenu;
 import alabaster.hearthandharvest.common.block.entity.inventory.CaskItemHandler;
@@ -39,10 +38,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
@@ -57,7 +52,6 @@ import java.util.Map;
 import java.util.List;
 import java.util.Optional;
 
-@EventBusSubscriber(modid = HearthAndHarvest.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class CaskBlockEntity extends SyncedBlockEntity implements MenuProvider, Nameable, RecipeCraftingHolder, Clearable
 {
     public static final int INPUT_SLOTS = 4;
@@ -77,7 +71,7 @@ public class CaskBlockEntity extends SyncedBlockEntity implements MenuProvider, 
     private int lastComparatorOutput;
     private Component customName;
 
-    protected final ContainerData cookingPotData;
+    protected final ContainerData caskData;
     private final Object2IntOpenHashMap<ResourceLocation> usedRecipeTracker;
 
     private final RecipeManager.CachedCheck<RecipeWrapper, CaskRecipe> quickCheck;
@@ -90,24 +84,16 @@ public class CaskBlockEntity extends SyncedBlockEntity implements MenuProvider, 
         for (Direction d : Direction.Plane.HORIZONTAL) {
             this.sideHandlers.put(d, new CaskItemHandler(inventory, d, this::isSealed));
         }
-        this.cookingPotData = createIntArray();
+        this.caskData = createIntArray();
         this.usedRecipeTracker = new Object2IntOpenHashMap<>();
         this.quickCheck = RecipeManager.createCheck(HHModRecipeTypes.AGING.get());
     }
 
-    @SubscribeEvent
-    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(
-                Capabilities.ItemHandler.BLOCK,
-                HHModBlockEntities.CASK.get(),
-                (be, context) -> {
-                    if (context == null || context == Direction.UP) return be.inputHandler;
-                    if (context == Direction.DOWN) return be.outputHandler;
-                    return be.sideHandlers.get(context);
-                }
-        );
+    public IItemHandler getItemHandler(@Nullable Direction side) {
+        if (side == null || side == Direction.UP) return inputHandler;
+        if (side == Direction.DOWN) return outputHandler;
+        return sideHandlers.get(side);
     }
-
 
     @Override
     public void loadAdditional(CompoundTag compound, HolderLookup.Provider registries) {
@@ -151,7 +137,7 @@ public class CaskBlockEntity extends SyncedBlockEntity implements MenuProvider, 
         return compound;
     }
 
-    public static void cookingTick(Level level, BlockPos pos, BlockState state, CaskBlockEntity caskBlock) {
+    public static void agingTick(Level level, BlockPos pos, BlockState state, CaskBlockEntity caskBlock) {
         if (level.isClientSide) return;
 
         caskBlock.syncSealedState();
@@ -165,7 +151,7 @@ public class CaskBlockEntity extends SyncedBlockEntity implements MenuProvider, 
         } else if (caskBlock.hasInput()) {
             Optional<RecipeHolder<CaskRecipe>> recipe = caskBlock.getMatchingRecipe(new RecipeWrapper(caskBlock.inventory));
             if (recipe.isPresent() && caskBlock.canCook(recipe.get().value())) {
-                didInventoryChange = caskBlock.processCooking(recipe.get(), caskBlock);
+                didInventoryChange = caskBlock.processAging(recipe.get(), caskBlock);
             } else {
                 caskBlock.ageTime = 0;
             }
@@ -265,7 +251,7 @@ public class CaskBlockEntity extends SyncedBlockEntity implements MenuProvider, 
         return level != null ? level.getBrightness(LightLayer.SKY, worldPosition) : 7;
     }
 
-    public boolean processCooking(RecipeHolder<CaskRecipe> recipe, CaskBlockEntity cask) {
+    public boolean processAging(RecipeHolder<CaskRecipe> recipe, CaskBlockEntity cask) {
         if (level == null) return false;
 
         if (!advanceAging(recipe.value().getCookTime())) {
@@ -432,12 +418,7 @@ public class CaskBlockEntity extends SyncedBlockEntity implements MenuProvider, 
 
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory player, Player entity) {
-        return new CaskMenu(id, player, this, cookingPotData);
-    }
-
-    @Override
-    public void setRemoved() {
-        super.setRemoved();
+        return new CaskMenu(id, player, this, caskData);
     }
 
     @Override

@@ -9,16 +9,19 @@ import alabaster.hearthandharvest.client.particle.FeatherParticle;
 import alabaster.hearthandharvest.client.particle.FliesParticle;
 import alabaster.hearthandharvest.client.recipebook.RecipeCategories;
 import alabaster.hearthandharvest.client.renderer.*;
-import alabaster.hearthandharvest.common.entity.crow.CrowModel;
-import alabaster.hearthandharvest.common.entity.crow.CrowOnShoulderLayer;
-import alabaster.hearthandharvest.common.entity.crow.CrowRenderer;
-import alabaster.hearthandharvest.common.entity.pitchfork.ThrownPitchforkModel;
+import alabaster.hearthandharvest.common.HHWoodTypes;
+import alabaster.hearthandharvest.client.renderer.crow.CrowModel;
+import alabaster.hearthandharvest.client.renderer.crow.CrowOnShoulderLayer;
+import alabaster.hearthandharvest.client.renderer.crow.CrowRenderer;
+import alabaster.hearthandharvest.client.renderer.ThrownPitchforkModel;
 import alabaster.hearthandharvest.common.item.VintageHelper;
 import alabaster.hearthandharvest.common.item.WateringCanItem;
 import alabaster.hearthandharvest.common.item.WateringCans;
+import net.minecraft.core.BlockPos;
 import net.minecraft.client.renderer.item.ItemProperties;
 import alabaster.hearthandharvest.common.item.component.SeedPouchContents;
 import alabaster.hearthandharvest.common.network.PlayerPoopPacket;
+import alabaster.hearthandharvest.client.HHKeyBindings;
 import alabaster.hearthandharvest.common.registry.*;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -27,14 +30,15 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -52,31 +56,40 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import javax.annotation.Nullable;
+
 @SuppressWarnings("unused")
-@EventBusSubscriber(modid = HearthAndHarvest.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = HearthAndHarvest.MODID, value = Dist.CLIENT)
 public class ClientEventHandler {
     @SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
-        event.register((state, level, pos, tintIndex) -> {
-            boolean inWorld = level != null && pos != null;
-            if (tintIndex == 0) return inWorld ? BiomeColors.getAverageFoliageColor(level, pos) : FoliageColor.getDefaultColor();
-            if (tintIndex == 1) return inWorld ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor();
-            return -1;
+        event.register((state, level, pos, tintIndex) -> switch (tintIndex) {
+            case 0 -> foliageColor(level, pos);
+            case 1 -> grassColor(level, pos);
+            default -> -1;
         }, HHModBlocks.TRELLIS.get(), HHModBlocks.CROP_TRELLIS.get()); // TEMP: CROP_TRELLIS only until legacy trellises are gone
 
-        event.register((state, level, pos, tintIndex) -> {
-            if (tintIndex != 0) return -1;
-            if (level != null && pos != null) {
-                return BiomeColors.getAverageGrassColor(level, pos);
-            }
-            return GrassColor.getDefaultColor();
-        }, HHModBlocks.WILD_COTTON.get());
+        event.register((state, level, pos, tintIndex) -> tintIndex == 0 ? grassColor(level, pos) : -1,
+                HHModBlocks.WILD_COTTON.get());
+
+        event.register((state, level, pos, tintIndex) -> tintIndex == 0 ? foliageColor(level, pos) : -1,
+                HHModBlocks.CINNAMON_LEAVES.get(), HHModBlocks.APPLE_LEAVES.get());
+    }
+
+    private static int foliageColor(@Nullable BlockAndTintGetter level, @Nullable BlockPos pos) {
+        return level != null && pos != null ? BiomeColors.getAverageFoliageColor(level, pos) : FoliageColor.getDefaultColor();
+    }
+
+    private static int grassColor(@Nullable BlockAndTintGetter level, @Nullable BlockPos pos) {
+        return level != null && pos != null ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor();
     }
 
     @SubscribeEvent
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tintIndex) -> tintIndex == 0 ? FastColor.ARGB32.opaque(GrassColor.getDefaultColor()) : -1,
                 HHModItems.WILD_COTTON.get());
+        event.register((stack, tintIndex) -> tintIndex == 0 ? FastColor.ARGB32.opaque(FoliageColor.getDefaultColor()) : -1,
+                HHModItems.CINNAMON_LEAVES.get(), HHModItems.APPLE_LEAVES.get());
     }
 
     @SubscribeEvent
@@ -228,6 +241,21 @@ public class ClientEventHandler {
         registerFluidTextures(event, "glow_berry_wine", HHModFluids.GLOW_BERRY_WINE.type().get());
         registerFluidTextures(event, "melon_wine", HHModFluids.MELON_WINE.type().get());
         registerFluidTextures(event, "goat_milk", HHModFluids.GOAT_MILK.type().get());
+        if (HHModFluids.PLUM_JUICE != null) registerFluidTextures(event, "plum_juice", HHModFluids.PLUM_JUICE.type().get());
+        if (HHModFluids.MULBERRY_JUICE != null) registerFluidTextures(event, "mulberry_juice", HHModFluids.MULBERRY_JUICE.type().get());
+        if (HHModFluids.CURRANT_JUICE != null) registerFluidTextures(event, "currant_juice", HHModFluids.CURRANT_JUICE.type().get());
+        if (HHModFluids.ORANGE_JUICE != null) registerFluidTextures(event, "orange_juice", HHModFluids.ORANGE_JUICE.type().get());
+        if (HHModFluids.STRAWBERRY_JUICE != null) registerFluidTextures(event, "strawberry_juice", HHModFluids.STRAWBERRY_JUICE.type().get());
+        if (HHModFluids.PASSION_FRUIT_JUICE != null) registerFluidTextures(event, "passion_fruit_juice", HHModFluids.PASSION_FRUIT_JUICE.type().get());
+        if (HHModFluids.DRAGON_FRUIT_JUICE != null) registerFluidTextures(event, "dragon_fruit_juice", HHModFluids.DRAGON_FRUIT_JUICE.type().get());
+        if (HHModFluids.PLUM_WINE != null) registerFluidTextures(event, "plum_wine", HHModFluids.PLUM_WINE.type().get());
+        if (HHModFluids.MULBERRY_WINE != null) registerFluidTextures(event, "mulberry_wine", HHModFluids.MULBERRY_WINE.type().get());
+        if (HHModFluids.CURRANT_WINE != null) registerFluidTextures(event, "currant_wine", HHModFluids.CURRANT_WINE.type().get());
+        if (HHModFluids.ORANGE_WINE != null) registerFluidTextures(event, "orange_wine", HHModFluids.ORANGE_WINE.type().get());
+        if (HHModFluids.STRAWBERRY_WINE != null) registerFluidTextures(event, "strawberry_wine", HHModFluids.STRAWBERRY_WINE.type().get());
+        if (HHModFluids.PASSION_FRUIT_WINE != null) registerFluidTextures(event, "passion_fruit_wine", HHModFluids.PASSION_FRUIT_WINE.type().get());
+        if (HHModFluids.DRAGON_FRUIT_WINE != null) registerFluidTextures(event, "dragon_fruit_wine", HHModFluids.DRAGON_FRUIT_WINE.type().get());
+        if (HHModFluids.FOUL_BERRY_WINE != null) registerFluidTextures(event, "foul_berry_wine", HHModFluids.FOUL_BERRY_WINE.type().get());
     }
 
     private static void registerFluidTextures(RegisterClientExtensionsEvent event, String name, FluidType type) {
@@ -330,6 +358,7 @@ public class ClientEventHandler {
                 ItemProperties.register(can, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "pouring"),
                         (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && ItemStack.isSameItem(entity.getUseItem(), stack) ? 1.0F : 0.0F);
             }
+            Sheets.addWoodType(HHWoodTypes.CINNAMON);
             EntityRenderers.register(HHModEntities.CROW.get(), CrowRenderer::new);
             EntityRenderers.register(HHModEntities.MANURE_PROJECTILE.get(), ThrownItemRenderer::new);
             EntityRenderers.register(HHModEntities.MANURE_PILE.get(), ManurePileRenderer::new);

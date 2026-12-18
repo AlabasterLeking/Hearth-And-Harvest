@@ -9,7 +9,7 @@
       "item": "minecraft:wheat"
     },
     {
-      "item": "hearthandharvest:syrup_bottle"
+      "tag": "c:drinks/syrup"
     }
   ],
   "result": {

@@ -1,5 +1,13 @@
 {
   "values": [
-    "hearthandharvest:corn"
+    "hearthandharvest:corn",
+    {
+      "id": "extradelight:corn_on_cob",
+      "required": false
+    },
+    {
+      "id": "croptopia:corn",
+      "required": false
+    }
   ]
 }

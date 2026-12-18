@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hearthandharvest:cinnamon_cabinet"
+    },
+    {
+      "item": "hearthandharvest:cinnamon_cabinet"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "hearthandharvest:cinnamon_half_cabinet"
+  }
+}

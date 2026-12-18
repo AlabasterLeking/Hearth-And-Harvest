@@ -1,0 +1,7 @@
+{
+	"parent": "hearthandharvest:block/placed_apple_2",
+	"textures": {
+		"particle": "hearthandharvest:block/hanging_golden_apple",
+		"fruit": "hearthandharvest:block/hanging_golden_apple"
+	}
+}

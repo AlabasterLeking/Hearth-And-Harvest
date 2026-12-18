@@ -1,5 +1,9 @@
 {
   "values": [
-    "hearthandharvest:salt"
+    "hearthandharvest:salt",
+    {
+      "id": "croptopia:salt",
+      "required": false
+    }
   ]
 }

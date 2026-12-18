@@ -1,0 +1,123 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "hearthandharvest:block/fruiting_cherry_log"
+      },
+      "when": {
+        "axis": "y"
+      }
+    },
+    {
+      "apply": {
+        "model": "hearthandharvest:block/fruiting_cherry_log",
+        "x": 90
+      },
+      "when": {
+        "axis": "z"
+      }
+    },
+    {
+      "apply": {
+        "model": "hearthandharvest:block/fruiting_cherry_log",
+        "x": 90,
+        "y": 90
+      },
+      "when": {
+        "axis": "x"
+      }
+    },
+    {
+      "apply": {
+        "model": "hearthandharvest:block/fruiting_cherry_log_branch"
+      },
+      "when": {
+        "axis": "y",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "hearthandharvest:block/fruiting_cherry_log_branch",
+        "y": 90
+      },
+      "when": {
+        "axis": "y",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "hearthandharvest:block/fruiting_cherry_log_branch",
+        "y": 180
+      },
+      "when": {
+        "axis": "y",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "hearthandharvest:block/fruiting_cherry_log_branch",
+        "y": 270
+      },
+      "when": {
+        "axis": "y",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "hearthandharvest:block/fruiting_cherry_log_connection",
+        "x": 90
+      },
+      "when": {
+        "down_log": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "hearthandharvest:block/fruiting_cherry_log_connection",
+        "x": 270
+      },
+      "when": {
+        "up_log": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "hearthandharvest:block/fruiting_cherry_log_connection"
+      },
+      "when": {
+        "north_log": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "hearthandharvest:block/fruiting_cherry_log_connection",
+        "y": 180
+      },
+      "when": {
+        "south_log": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "hearthandharvest:block/fruiting_cherry_log_connection",
+        "y": 270
+      },
+      "when": {
+        "west_log": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "hearthandharvest:block/fruiting_cherry_log_connection",
+        "y": 90
+      },
+      "when": {
+        "east_log": "true"
+      }
+    }
+  ]
+}

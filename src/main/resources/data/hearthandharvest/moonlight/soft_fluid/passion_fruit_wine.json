@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "moonlight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "atmospheric"
+    }
+  ],
+  "still_texture": "hearthandharvest:block/fluid/passion_fruit_wine_still",
+  "flowing_texture": "hearthandharvest:block/fluid/passion_fruit_wine_flow",
+  "tint_method": "no_tint",
+  "translation_key": "fluid_type.hearthandharvest.passion_fruit_wine",
+  "containers": [
+    {
+      "empty": "minecraft:glass_bottle",
+      "filled": [
+        "hearthandharvest:passion_fruit_wine"
+      ],
+      "capacity": 4
+    }
+  ],
+  "food": {
+    "item": "hearthandharvest:passion_fruit_wine",
+    "divider": 1
+  },
+  "preserved_components_from_item": [
+    "hearthandharvest:vintage"
+  ]
+}

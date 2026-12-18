@@ -1,0 +1,15 @@
+{
+  "item": {
+    "items": [
+      "hearthandharvest:blueberry_juice",
+      "hearthandharvest:raspberry_juice",
+      "hearthandharvest:cherry_juice",
+      "hearthandharvest:red_grape_juice",
+      "hearthandharvest:green_grape_juice",
+      "hearthandharvest:glow_berry_juice",
+      "hearthandharvest:sweet_berry_juice"
+    ]
+  },
+  "temperature": -8,
+  "duration": 600
+}

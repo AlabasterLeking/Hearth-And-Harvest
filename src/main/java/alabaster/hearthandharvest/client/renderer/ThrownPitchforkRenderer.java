@@ -2,7 +2,6 @@ package alabaster.hearthandharvest.client.renderer;
 
 import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.entity.pitchfork.ThrownPitchfork;
-import alabaster.hearthandharvest.common.entity.pitchfork.ThrownPitchforkModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;

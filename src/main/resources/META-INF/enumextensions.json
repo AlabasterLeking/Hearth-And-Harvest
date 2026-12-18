@@ -92,6 +92,15 @@
         "class": "alabaster/hearthandharvest/client/renderer/WateringCanArmPose",
         "field": "POURING"
       }
+    },
+    {
+      "enum": "net/minecraft/world/entity/vehicle/Boat$Type",
+      "name": "HEARTHANDHARVEST_CINNAMON",
+      "constructor": "(Ljava/util/function/Supplier;Ljava/lang/String;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Ljava/util/function/Supplier;Z)V",
+      "parameters": {
+        "class": "alabaster/hearthandharvest/common/HHBoatTypes",
+        "field": "CINNAMON"
+      }
     }
   ]
 }

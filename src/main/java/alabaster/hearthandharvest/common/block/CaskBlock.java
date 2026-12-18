@@ -169,6 +169,6 @@ public class CaskBlock extends BaseEntityBlock {
 
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntity) {
-        return createTickerHelper(blockEntity, HHModBlockEntities.CASK.get(), CaskBlockEntity::cookingTick);
+        return createTickerHelper(blockEntity, HHModBlockEntities.CASK.get(), CaskBlockEntity::agingTick);
     }
 }

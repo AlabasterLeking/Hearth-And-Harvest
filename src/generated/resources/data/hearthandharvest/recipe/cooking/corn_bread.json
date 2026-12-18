@@ -4,16 +4,16 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "item": "hearthandharvest:corn_meal"
+      "tag": "c:flours/corn"
     },
     {
-      "item": "hearthandharvest:corn_meal"
+      "tag": "c:flours/corn"
     },
     {
       "tag": "c:dusts/salt"
     },
     {
-      "item": "minecraft:egg"
+      "tag": "c:eggs"
     },
     {
       "tag": "c:drinks/milk"

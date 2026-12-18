@@ -1,0 +1,7 @@
+{
+  "parent": "hearthandharvest:block/thin_log",
+  "textures": {
+    "end": "hearthandharvest:block/apple_log_top",
+    "side": "hearthandharvest:block/apple_log"
+  }
+}

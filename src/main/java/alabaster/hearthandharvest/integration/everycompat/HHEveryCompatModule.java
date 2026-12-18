@@ -1,5 +1,6 @@
 package alabaster.hearthandharvest.integration.everycompat;
 
+import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.block.BottleRackBlock;
 import alabaster.hearthandharvest.common.block.HalfCabinetBlock;
 import alabaster.hearthandharvest.common.registry.HHModBlockEntities;
@@ -36,7 +37,7 @@ import static net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodChildKeys.TRAP
 
 public class HHEveryCompatModule extends EveryCompatModule {
 
-    private static final String HH = "hearthandharvest";
+    private static final String HH = HearthAndHarvest.MODID;
     private static final String FD_CABINET = "farmersdelight:cabinet";
 
     public final SimpleEntrySet<WoodType, HalfCabinetBlock> halfCabinets;

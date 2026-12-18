@@ -1,6 +1,6 @@
 {
   "values": [
-    "hearthandharvest:flour",
-    "hearthandharvest:corn_meal"
+    "#c:flours/wheat",
+    "#c:flours/corn"
   ]
 }

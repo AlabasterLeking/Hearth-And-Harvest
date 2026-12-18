@@ -11,6 +11,7 @@ import net.neoforged.neoforge.common.data.DataMapProvider;
 import alabaster.hearthandharvest.HearthAndHarvest;
 import net.minecraft.resources.ResourceLocation;
 import alabaster.hearthandharvest.common.data.VintageStyle;
+import alabaster.hearthandharvest.integration.HHCompat;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
 import net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel;
@@ -28,7 +29,7 @@ public class DataMaps extends DataMapProvider
     }
 
     @Override
-    protected void gather() {
+    protected void gather(HolderLookup.Provider provider) {
 
         // Watering can weathering
         builder(NeoForgeDataMaps.OXIDIZABLES)
@@ -53,6 +54,12 @@ public class DataMaps extends DataMapProvider
                 .add(HHModItems.RASPBERRY.get().asItem().builtInRegistryHolder(), new Compostable(0.3F), false)
                 .add(HHModItems.CORN.get().asItem().builtInRegistryHolder(), new Compostable(0.3F), false)
                 .add(HHModItems.CORN_KERNELS.get().asItem().builtInRegistryHolder(), new Compostable(0.3F), false)
+                .add(HHModItems.CINNAMON_LEAVES.get().builtInRegistryHolder(), new Compostable(0.3F), false)
+                .add(HHModItems.CINNAMON_SAPLING.get().builtInRegistryHolder(), new Compostable(0.3F), false)
+                .add(HHModItems.APPLE_LEAVES.get().builtInRegistryHolder(), new Compostable(0.3F), false)
+                .add(HHModItems.APPLE_SAPLING.get().builtInRegistryHolder(), new Compostable(0.3F), false)
+                .add(HHModItems.FRUITING_CHERRY_LEAVES.get().builtInRegistryHolder(), new Compostable(0.3F), false)
+                .add(HHModItems.FRUITING_CHERRY_SAPLING.get().builtInRegistryHolder(), new Compostable(0.3F), false)
 
                 // 50% chance
                 .add(HHModItems.CORN_HUSK_BUNDLE.get().asItem().builtInRegistryHolder(), new Compostable(0.5F), false)
@@ -90,6 +97,7 @@ public class DataMaps extends DataMapProvider
                 .add(HHModItems.CARROT_CAKE_SLICE.get().asItem().builtInRegistryHolder(), new Compostable(0.85F), false)
                 .add(HHModItems.CHERRY_PIE_SLICE.get().asItem().builtInRegistryHolder(), new Compostable(0.85F), false)
                 .add(HHModItems.CHOCOLATE_CAKE_SLICE.get().asItem().builtInRegistryHolder(), new Compostable(0.85F), false)
+                .add(HHModItems.CINNAMON_ROLL.get().asItem().builtInRegistryHolder(), new Compostable(0.85F), false)
 
                 // 100% chance
                 .add(HHModItems.BLUEBERRY_PIE.get().asItem().builtInRegistryHolder(), new Compostable(1.0F), false)
@@ -106,6 +114,9 @@ public class DataMaps extends DataMapProvider
         builder(NeoForgeDataMaps.FURNACE_FUELS)
                 // Half-Cabinets
                 .add(HHModItems.OAK_HALF_CABINET.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.CINNAMON_HALF_CABINET.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.CINNAMON_CABINET.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
+                .add(HHModItems.CINNAMON_BOTTLE_RACK.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
                 .add(HHModItems.SPRUCE_HALF_CABINET.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
                 .add(HHModItems.BIRCH_HALF_CABINET.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
                 .add(HHModItems.JUNGLE_HALF_CABINET.get().asItem().builtInRegistryHolder(), new FurnaceFuel(300), false)
@@ -167,6 +178,21 @@ public class DataMaps extends DataMapProvider
                 .add(HHModFluids.SWEET_BERRY_WINE.source().get().builtInRegistryHolder(), HHModItems.SWEET_BERRY_WINE.get().asItem(), false)
                 .add(HHModFluids.GLOW_BERRY_WINE.source().get().builtInRegistryHolder(), HHModItems.GLOW_BERRY_WINE.get().asItem(), false)
                 .add(HHModFluids.MELON_WINE.source().get().builtInRegistryHolder(), HHModItems.MELON_WINE.get().asItem(), false)
+                .add(HHModFluids.PLUM_JUICE.source().get().builtInRegistryHolder(), HHModItems.PLUM_JUICE.get().asItem(), false, new ModLoadedCondition(HHCompat.ENVIRONMENTAL))
+                .add(HHModFluids.MULBERRY_JUICE.source().get().builtInRegistryHolder(), HHModItems.MULBERRY_JUICE.get().asItem(), false, new ModLoadedCondition(HHCompat.UPGRADE_AQUATIC))
+                .add(HHModFluids.CURRANT_JUICE.source().get().builtInRegistryHolder(), HHModItems.CURRANT_JUICE.get().asItem(), false, new ModLoadedCondition(HHCompat.ATMOSPHERIC))
+                .add(HHModFluids.ORANGE_JUICE.source().get().builtInRegistryHolder(), HHModItems.ORANGE_JUICE.get().asItem(), false, new ModLoadedCondition(HHCompat.ATMOSPHERIC))
+                .add(HHModFluids.STRAWBERRY_JUICE.source().get().builtInRegistryHolder(), HHModItems.STRAWBERRY_JUICE.get().asItem(), false, new ModLoadedCondition(HHCompat.NEAPOLITAN))
+                .add(HHModFluids.PASSION_FRUIT_JUICE.source().get().builtInRegistryHolder(), HHModItems.PASSION_FRUIT_JUICE.get().asItem(), false, new ModLoadedCondition(HHCompat.ATMOSPHERIC))
+                .add(HHModFluids.DRAGON_FRUIT_JUICE.source().get().builtInRegistryHolder(), HHModItems.DRAGON_FRUIT_JUICE.get().asItem(), false, new ModLoadedCondition(HHCompat.ATMOSPHERIC))
+                .add(HHModFluids.PLUM_WINE.source().get().builtInRegistryHolder(), HHModItems.PLUM_WINE.get().asItem(), false, new ModLoadedCondition(HHCompat.ENVIRONMENTAL))
+                .add(HHModFluids.MULBERRY_WINE.source().get().builtInRegistryHolder(), HHModItems.MULBERRY_WINE.get().asItem(), false, new ModLoadedCondition(HHCompat.UPGRADE_AQUATIC))
+                .add(HHModFluids.CURRANT_WINE.source().get().builtInRegistryHolder(), HHModItems.CURRANT_WINE.get().asItem(), false, new ModLoadedCondition(HHCompat.ATMOSPHERIC))
+                .add(HHModFluids.ORANGE_WINE.source().get().builtInRegistryHolder(), HHModItems.ORANGE_WINE.get().asItem(), false, new ModLoadedCondition(HHCompat.ATMOSPHERIC))
+                .add(HHModFluids.STRAWBERRY_WINE.source().get().builtInRegistryHolder(), HHModItems.STRAWBERRY_WINE.get().asItem(), false, new ModLoadedCondition(HHCompat.NEAPOLITAN))
+                .add(HHModFluids.PASSION_FRUIT_WINE.source().get().builtInRegistryHolder(), HHModItems.PASSION_FRUIT_WINE.get().asItem(), false, new ModLoadedCondition(HHCompat.ATMOSPHERIC))
+                .add(HHModFluids.DRAGON_FRUIT_WINE.source().get().builtInRegistryHolder(), HHModItems.DRAGON_FRUIT_WINE.get().asItem(), false, new ModLoadedCondition(HHCompat.ATMOSPHERIC))
+                .add(HHModFluids.FOUL_BERRY_WINE.source().get().builtInRegistryHolder(), HHModItems.FOUL_BERRY_WINE.get().asItem(), false, new ModLoadedCondition(HHCompat.AUTUMNITY))
         ;
 
         // Vintage Data
@@ -188,6 +214,14 @@ public class DataMaps extends DataMapProvider
                 .add(HHModItems.GLOW_BERRY_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/glow_berry_wine")), false)
                 .add(HHModItems.MELON_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/melon_wine")), false)
                 .add(HHModItems.MOONSHINE.get().asItem().builtInRegistryHolder(), bottle, false)
+                .add(HHModItems.PLUM_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/plum_wine")), false, new ModLoadedCondition(HHCompat.ENVIRONMENTAL))
+                .add(HHModItems.MULBERRY_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/mulberry_wine")), false, new ModLoadedCondition(HHCompat.UPGRADE_AQUATIC))
+                .add(HHModItems.CURRANT_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/currant_wine")), false, new ModLoadedCondition(HHCompat.ATMOSPHERIC))
+                .add(HHModItems.ORANGE_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/orange_wine")), false, new ModLoadedCondition(HHCompat.ATMOSPHERIC))
+                .add(HHModItems.STRAWBERRY_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/strawberry_wine")), false, new ModLoadedCondition(HHCompat.NEAPOLITAN))
+                .add(HHModItems.PASSION_FRUIT_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/passion_fruit_wine")), false, new ModLoadedCondition(HHCompat.ATMOSPHERIC))
+                .add(HHModItems.DRAGON_FRUIT_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/dragon_fruit_wine")), false, new ModLoadedCondition(HHCompat.ATMOSPHERIC))
+                .add(HHModItems.FOUL_BERRY_WINE.get().asItem().builtInRegistryHolder(), bottle.withMark(mark("item/vintage/foul_berry_wine")), false, new ModLoadedCondition(HHCompat.AUTUMNITY))
 
                 // Jars
                 .add(HHModItems.PICKLED_BEETROOTS.get().asItem().builtInRegistryHolder(), jar.withMark(mark("item/vintage/jar")), false)
@@ -195,6 +229,7 @@ public class DataMaps extends DataMapProvider
                 .add(HHModItems.PICKLED_CARROTS.get().asItem().builtInRegistryHolder(), jar.withMark(mark("item/vintage/jar")), false)
                 .add(HHModItems.PICKLED_ONIONS.get().asItem().builtInRegistryHolder(), jar.withMark(mark("item/vintage/jar")), false)
                 .add(HHModItems.PICKLED_POTATOES.get().asItem().builtInRegistryHolder(), jar.withMark(mark("item/vintage/jar")), false)
+                .add(HHModItems.PICKLED_BULLET_PEPPERS.get().asItem().builtInRegistryHolder(), jar.withMark(mark("item/vintage/jar")), false, new ModLoadedCondition(HHCompat.MY_NETHERS_DELIGHT))
 
                 // Cheese
                 .add(HHModItems.CHEESE_WHEEL.get().asItem().builtInRegistryHolder(), cheese, false)

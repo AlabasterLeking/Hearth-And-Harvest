@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "neapolitan"
+    }
+  ],
+  "type": "brewinandchewin:keg_pouring",
+  "container": {
+    "count": 1,
+    "id": "minecraft:glass_bottle"
+  },
+  "fluid": {
+    "amount": 1000,
+    "id": "hearthandharvest:strawberry_wine"
+  },
+  "output": {
+    "count": 1,
+    "id": "hearthandharvest:strawberry_wine"
+  },
+  "unit": "millibuckets"
+}

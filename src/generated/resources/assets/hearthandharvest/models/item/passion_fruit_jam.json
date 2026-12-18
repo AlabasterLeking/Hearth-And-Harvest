@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:item/generated",
+  "base": {
+    "parent": "hearthandharvest:block/passion_fruit_jam"
+  },
+  "loader": "neoforge:separate_transforms",
+  "perspectives": {
+    "fixed": {
+      "parent": "hearthandharvest:item/2d_passion_fruit_jam"
+    },
+    "ground": {
+      "parent": "hearthandharvest:item/2d_passion_fruit_jam"
+    },
+    "gui": {
+      "parent": "hearthandharvest:item/2d_passion_fruit_jam"
+    }
+  },
+  "textures": {
+    "layer0": "hearthandharvest:item/passion_fruit_jam",
+    "particle": "hearthandharvest:item/passion_fruit_jam"
+  }
+}

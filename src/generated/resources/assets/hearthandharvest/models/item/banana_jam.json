@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:item/generated",
+  "base": {
+    "parent": "hearthandharvest:block/banana_jam"
+  },
+  "loader": "neoforge:separate_transforms",
+  "perspectives": {
+    "fixed": {
+      "parent": "hearthandharvest:item/2d_banana_jam"
+    },
+    "ground": {
+      "parent": "hearthandharvest:item/2d_banana_jam"
+    },
+    "gui": {
+      "parent": "hearthandharvest:item/2d_banana_jam"
+    }
+  },
+  "textures": {
+    "layer0": "hearthandharvest:item/banana_jam",
+    "particle": "hearthandharvest:item/banana_jam"
+  }
+}

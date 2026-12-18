@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "B": {
-      "item": "hearthandharvest:butter"
+      "tag": "c:butter"
     },
     "R": {
       "tag": "c:fruits/raspberry"

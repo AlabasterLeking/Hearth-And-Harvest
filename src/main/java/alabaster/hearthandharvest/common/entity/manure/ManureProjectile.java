@@ -38,7 +38,7 @@ public class ManureProjectile extends ThrowableItemProjectile {
         if (hit instanceof LivingEntity target && hit != getOwner()) {
             target.addEffect(new MobEffectInstance(HHModEffects.PUNGENT, 100, 0));
             target.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0));
-            target.setData(HHModAttachments.MANURE_FLY_TICKS.get(), 200);
+            ManureDropHelper.attractFlies(target, 200);
             HHSimpleTrigger.trigger(HHModTriggers.MANURE_HIT.get(), getOwner());
         }
         splat();

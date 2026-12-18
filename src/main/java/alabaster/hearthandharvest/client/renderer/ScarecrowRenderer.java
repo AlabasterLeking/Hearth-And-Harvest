@@ -4,7 +4,7 @@ import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.block.ScarecrowBlock;
 import alabaster.hearthandharvest.common.block.entity.ScarecrowBlockEntity;
 import alabaster.hearthandharvest.common.entity.crow.CrowEntity;
-import alabaster.hearthandharvest.common.entity.crow.CrowModel;
+import alabaster.hearthandharvest.client.renderer.crow.CrowModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import it.unimi.dsi.fastutil.HashCommon;

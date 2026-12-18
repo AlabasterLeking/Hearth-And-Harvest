@@ -5,7 +5,6 @@ import alabaster.hearthandharvest.common.registry.HHModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -52,14 +51,6 @@ public class JugBlockEntity extends HHSyncedBlockEntity {
         compound.put("FluidTank", tankTag);
     }
 
-    private CompoundTag writeUpdateTag(CompoundTag compound, HolderLookup.Provider provider) {
-        super.saveAdditional(compound, provider);
-        CompoundTag tankTag = new CompoundTag();
-        fluidTank.writeToNBT(provider, tankTag);
-        compound.put("FluidTank", tankTag);
-        return compound;
-    }
-
     public int fill(FluidStack resource, IFluidHandler.FluidAction action) {
         return fluidTank.fill(resource, action);
     }
@@ -72,24 +63,8 @@ public class JugBlockEntity extends HHSyncedBlockEntity {
         return new FluidTank(JugBlockItem.JUG_CAPACITY) {
             @Override
             protected void onContentsChanged() {
-                super.onContentsChanged();
-                setChanged();
-                syncToClient();
-                if (level != null && !level.isClientSide) {
-                    level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
-                }
+                onTankChanged();
             }
         };
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
-        return writeUpdateTag(new CompoundTag(), provider);
-    }
-
-    public void syncToClient() {
-        if (level != null && !level.isClientSide) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
-        }
     }
 }

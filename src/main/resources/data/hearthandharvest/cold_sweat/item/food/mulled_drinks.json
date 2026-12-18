@@ -1,0 +1,10 @@
+{
+  "item": {
+    "items": [
+      "hearthandharvest:mulled_wine",
+      "hearthandharvest:mulled_cider"
+    ]
+  },
+  "temperature": 15,
+  "duration": 1200
+}

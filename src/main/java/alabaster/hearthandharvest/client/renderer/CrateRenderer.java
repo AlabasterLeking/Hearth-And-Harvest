@@ -15,8 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SlabType;
 
-import javax.annotation.Nullable;
-
 public class CrateRenderer implements BlockEntityRenderer<CrateBlockEntity> {
 
     private static final double PX = 1.0 / 16.0;

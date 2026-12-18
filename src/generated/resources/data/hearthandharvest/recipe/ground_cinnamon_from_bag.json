@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hearthandharvest:ground_cinnamon_bag"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "hearthandharvest:ground_cinnamon"
+  }
+}

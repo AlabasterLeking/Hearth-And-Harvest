@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mynethersdelight"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pickled_bullet_peppers": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hearthandharvest:pickled_bullet_peppers"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "hearthandharvest:aging/pickled_bullet_peppers_reserve"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pickled_bullet_peppers"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "hearthandharvest:aging/pickled_bullet_peppers_reserve"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "values": [
+    "hearthandharvest:blueberry_juice",
+    "hearthandharvest:raspberry_juice",
+    "hearthandharvest:cherry_juice",
+    "hearthandharvest:red_grape_juice",
+    "hearthandharvest:green_grape_juice",
+    "hearthandharvest:glow_berry_juice",
+    "hearthandharvest:sweet_berry_juice",
+    "hearthandharvest:mulled_wine",
+    "hearthandharvest:mulled_cider",
+    {
+      "id": "hearthandharvest:plum_juice",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:mulberry_juice",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:currant_juice",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:orange_juice",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:strawberry_juice",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:passion_fruit_juice",
+      "required": false
+    },
+    {
+      "id": "hearthandharvest:dragon_fruit_juice",
+      "required": false
+    }
+  ]
+}

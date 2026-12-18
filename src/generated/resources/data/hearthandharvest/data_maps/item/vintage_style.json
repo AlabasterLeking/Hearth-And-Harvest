@@ -15,6 +15,36 @@
       "mark": "hearthandharvest:item/vintage/cherry_wine",
       "overlay": "bottle"
     },
+    "hearthandharvest:currant_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "atmospheric"
+        }
+      ],
+      "mark": "hearthandharvest:item/vintage/currant_wine",
+      "overlay": "bottle"
+    },
+    "hearthandharvest:dragon_fruit_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "atmospheric"
+        }
+      ],
+      "mark": "hearthandharvest:item/vintage/dragon_fruit_wine",
+      "overlay": "bottle"
+    },
+    "hearthandharvest:foul_berry_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "autumnity"
+        }
+      ],
+      "mark": "hearthandharvest:item/vintage/foul_berry_wine",
+      "overlay": "bottle"
+    },
     "hearthandharvest:glow_berry_wine": {
       "mark": "hearthandharvest:item/vintage/glow_berry_wine",
       "overlay": "bottle"
@@ -41,7 +71,48 @@
     "hearthandharvest:moonshine": {
       "overlay": "bottle"
     },
+    "hearthandharvest:mulberry_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upgrade_aquatic"
+        }
+      ],
+      "mark": "hearthandharvest:item/vintage/mulberry_wine",
+      "overlay": "bottle"
+    },
+    "hearthandharvest:orange_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "atmospheric"
+        }
+      ],
+      "mark": "hearthandharvest:item/vintage/orange_wine",
+      "overlay": "bottle"
+    },
+    "hearthandharvest:passion_fruit_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "atmospheric"
+        }
+      ],
+      "mark": "hearthandharvest:item/vintage/passion_fruit_wine",
+      "overlay": "bottle"
+    },
     "hearthandharvest:pickled_beetroots": {
+      "mark": "hearthandharvest:item/vintage/jar",
+      "overlay": "jar",
+      "show_fresh": true
+    },
+    "hearthandharvest:pickled_bullet_peppers": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "mynethersdelight"
+        }
+      ],
       "mark": "hearthandharvest:item/vintage/jar",
       "overlay": "jar",
       "show_fresh": true
@@ -66,6 +137,16 @@
       "overlay": "jar",
       "show_fresh": true
     },
+    "hearthandharvest:plum_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "environmental"
+        }
+      ],
+      "mark": "hearthandharvest:item/vintage/plum_wine",
+      "overlay": "bottle"
+    },
     "hearthandharvest:raspberry_wine": {
       "mark": "hearthandharvest:item/vintage/raspberry_wine",
       "overlay": "bottle"
@@ -76,6 +157,16 @@
     },
     "hearthandharvest:root_beer": {
       "mark": "hearthandharvest:item/vintage/root_beer",
+      "overlay": "bottle"
+    },
+    "hearthandharvest:strawberry_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neapolitan"
+        }
+      ],
+      "mark": "hearthandharvest:item/vintage/strawberry_wine",
       "overlay": "bottle"
     },
     "hearthandharvest:sweet_berry_wine": {

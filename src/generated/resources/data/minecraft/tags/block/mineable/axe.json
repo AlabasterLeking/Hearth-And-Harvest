@@ -1,5 +1,14 @@
 {
   "values": [
+    "hearthandharvest:cinnamon_log",
+    "hearthandharvest:stripped_cinnamon_log",
+    "hearthandharvest:apple_log",
+    "hearthandharvest:stripped_apple_log",
+    "hearthandharvest:fruiting_cherry_log",
+    "hearthandharvest:stripped_fruiting_cherry_log",
+    "hearthandharvest:cinnamon_cabinet",
+    "hearthandharvest:cinnamon_half_cabinet",
+    "hearthandharvest:cinnamon_bottle_rack",
     "hearthandharvest:tree_tapper",
     "hearthandharvest:cask",
     "hearthandharvest:stomping_basin",

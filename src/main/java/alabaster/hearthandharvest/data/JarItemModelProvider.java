@@ -24,12 +24,20 @@ public class JarItemModelProvider implements DataProvider {
             "sweet_berry_jam",
             "glow_berry_jam",
             "melon_jam",
+            "plum_jam",
+            "currant_jam",
+            "orange_marmalade",
+            "strawberry_jam",
+            "passion_fruit_jam",
+            "dragon_fruit_jam",
+            "banana_jam",
             "peanut_butter",
             "pickled_beetroots",
             "pickled_cabbage",
             "pickled_carrots",
             "pickled_onions",
-            "pickled_potatoes"
+            "pickled_potatoes",
+            "pickled_bullet_peppers"
     );
 
     private final PackOutput.PathProvider itemModelPath;

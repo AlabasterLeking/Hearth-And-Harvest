@@ -1,18 +1,21 @@
 package alabaster.hearthandharvest;
 
+import alabaster.hearthandharvest.common.HHBoatTypes;
 import alabaster.hearthandharvest.common.block.SaltBlock;
+import alabaster.hearthandharvest.common.block.SapCauldronBlock;
 import alabaster.hearthandharvest.common.block.StompingBasinBlock;
+import alabaster.hearthandharvest.common.block.tree.HangingFruitBlock;
+import alabaster.hearthandharvest.common.block.trellis.TrellisPlant;
 import alabaster.hearthandharvest.common.entity.crow.CrowEntity;
 import alabaster.hearthandharvest.common.entity.crow.CrowSpawnRules;
 import alabaster.hearthandharvest.common.entity.goal.FoxEatBushBerriesGoal;
 import alabaster.hearthandharvest.common.entity.goal.PungentEffectGoal;
 import alabaster.hearthandharvest.common.entity.goal.SeekNestGoal;
 import alabaster.hearthandharvest.common.entity.goal.TemptingEffectGoal;
-import alabaster.hearthandharvest.common.event.PigLitters;
-import alabaster.hearthandharvest.common.event.RabbitLitters;
 import alabaster.hearthandharvest.common.item.CrateBlockItem;
 import alabaster.hearthandharvest.common.item.SeedPouchItem;
 import alabaster.hearthandharvest.common.registry.*;
+import alabaster.hearthandharvest.common.tag.HHModTags;
 import alabaster.hearthandharvest.common.worldgen.VillageCrops;
 import alabaster.hearthandharvest.integration.CreateCompat;
 import alabaster.hearthandharvest.integration.ThirstWasTakenCompat;
@@ -25,9 +28,11 @@ import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SpawnPlacementTypes;
-import net.minecraft.world.entity.animal.Chicken;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Fox;
+import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.bus.api.IEventBus;
@@ -62,6 +67,9 @@ public class HearthAndHarvest {
         modEventBus.addListener(this::registerAttributes);
         modEventBus.addListener(HearthAndHarvest::registerSpawnPlacements);
         modEventBus.addListener(HearthAndHarvest::addPacks);
+        modEventBus.addListener(HHModBlockEntities::addCabinetsBlockEntities);
+        modEventBus.addListener(HHDataMaps::registerDataMaps);
+        modEventBus.addListener(TrellisPlant::onNewRegistry);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.COMMON_CONFIG);
         HHRegistryAliases.register();
@@ -84,12 +92,13 @@ public class HearthAndHarvest {
         HHModStructures.STRUCTURES.register(modEventBus);
         HHModStructures.PROCESSORS.register(modEventBus);
         HHModFeatures.FEATURES.register(modEventBus);
+        HHModFeatures.TREE_DECORATORS.register(modEventBus);
+        HHModFeatures.TRUNK_PLACERS.register(modEventBus);
+        HHModFeatures.FOLIAGE_PLACERS.register(modEventBus);
         HHModSounds.SOUNDS.register(modEventBus);
         HHModAttachments.ATTACHMENT_TYPES.register(modEventBus);
         HHModTriggers.TRIGGERS.register(modEventBus);
 
-        NeoForge.EVENT_BUS.register(new PigLitters());
-        NeoForge.EVENT_BUS.register(new RabbitLitters());
         NeoForge.EVENT_BUS.addListener(VillageCrops::addVillageCrops);
 
         if (ModList.get().isLoaded("thirst")) {
@@ -114,6 +123,11 @@ public class HearthAndHarvest {
             CrateBlockItem.registerDispenseBehavior(HHModItems.CRATE.get());
             SeedPouchItem.registerDispenseBehavior();
             SaltBlock.registerDispenseBehavior();
+            SapCauldronBlock.registerCauldronInteraction();
+            HangingFruitBlock.registerDispenseBehavior();
+            HHModBlocks.registerFlammables();
+            DispenserBlock.registerBehavior(HHModItems.CINNAMON_BOAT.get(), new BoatDispenseItemBehavior(HHBoatTypes.CINNAMON.getValue()));
+            DispenserBlock.registerBehavior(HHModItems.CINNAMON_CHEST_BOAT.get(), new BoatDispenseItemBehavior(HHBoatTypes.CINNAMON.getValue(), true));
         });
     }
 
@@ -128,6 +142,7 @@ public class HearthAndHarvest {
             pot.addPlant(BuiltInRegistries.BLOCK.getKey(HHModBlocks.PURPLE_MUM.get()), HHModBlocks.POTTED_PURPLE_MUM);
             pot.addPlant(BuiltInRegistries.BLOCK.getKey(HHModBlocks.PINK_MUM.get()), HHModBlocks.POTTED_PINK_MUM);
             pot.addPlant(BuiltInRegistries.BLOCK.getKey(HHModBlocks.WHITE_MUM.get()), HHModBlocks.POTTED_WHITE_MUM);
+            pot.addPlant(BuiltInRegistries.BLOCK.getKey(HHModBlocks.CINNAMON_SAPLING.get()), HHModBlocks.POTTED_CINNAMON_SAPLING);
         });
     }
 
@@ -159,8 +174,9 @@ public class HearthAndHarvest {
         if (event.getEntity() instanceof Fox fox) {
             fox.goalSelector.addGoal(10, new FoxEatBushBerriesGoal(fox, 1.2F, 12, 1));
         }
-        if (event.getEntity() instanceof Chicken chicken && Config.CHICKENS_SEEK_NESTS.get()) {
-            chicken.goalSelector.addGoal(2, new SeekNestGoal(chicken, 1.0D));
+        if (event.getEntity() instanceof Animal animal && animal.getType().is(HHModTags.NEST_LAYERS) && Config.CHICKENS_SEEK_NESTS.get()) {
+            SeekNestGoal goal = SeekNestGoal.create(animal, 1.0D);
+            if (goal != null) animal.goalSelector.addGoal(2, goal);
         }
     }
 

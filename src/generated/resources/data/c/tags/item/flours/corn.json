@@ -1,5 +1,9 @@
 {
   "values": [
-    "hearthandharvest:corn_meal"
+    "hearthandharvest:corn_meal",
+    {
+      "id": "#c:corn/meal",
+      "required": false
+    }
   ]
 }

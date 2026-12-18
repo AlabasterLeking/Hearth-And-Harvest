@@ -8,13 +8,13 @@
   "experience": 1.0,
   "ingredients": [
     {
-      "item": "hearthandharvest:peanut"
+      "tag": "c:crops/peanut"
     },
     {
-      "item": "hearthandharvest:peanut"
+      "tag": "c:crops/peanut"
     },
     {
-      "item": "hearthandharvest:peanut"
+      "tag": "c:crops/peanut"
     },
     {
       "tag": "c:dusts/salt"

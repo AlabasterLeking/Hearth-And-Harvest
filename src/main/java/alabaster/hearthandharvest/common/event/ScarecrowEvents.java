@@ -1,5 +1,6 @@
 package alabaster.hearthandharvest.common.event;
 
+import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.Config;
 import alabaster.hearthandharvest.common.block.ScarecrowBlock;
 import alabaster.hearthandharvest.common.block.entity.ScarecrowBlockEntity;
@@ -51,7 +52,7 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 import javax.annotation.Nullable;
 
-@EventBusSubscriber(modid = "hearthandharvest", bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = HearthAndHarvest.MODID)
 public class ScarecrowEvents {
 
     private static final int CHECK_INTERVAL = 20;
@@ -179,11 +180,7 @@ public class ScarecrowEvents {
 
     @Nullable
     private static BlockPos findScarecrow(ServerLevel level, BlockPos center, int radius) {
-        int height = Math.max(2, radius / 2);
-        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -height, -radius), center.offset(radius, height, radius))) {
-            if (level.getBlockState(pos).is(HHModBlocks.SCARECROW.get())) return pos.immutable();
-        }
-        return null;
+        return ScarecrowBlockEntity.nearestScarecrow(level, center, radius, Math.max(2, radius / 2));
     }
 
     private static void teleportAway(ServerLevel level, EnderMan enderman, BlockPos scarecrow, int radius) {

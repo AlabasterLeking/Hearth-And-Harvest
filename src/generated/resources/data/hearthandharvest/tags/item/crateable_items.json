@@ -1,6 +1,22 @@
 {
   "values": [
     "minecraft:egg",
-    "minecraft:turtle_egg"
+    "minecraft:turtle_egg",
+    {
+      "id": "minecraft:blue_egg",
+      "required": false
+    },
+    {
+      "id": "minecraft:brown_egg",
+      "required": false
+    },
+    {
+      "id": "environmental:duck_egg",
+      "required": false
+    },
+    {
+      "id": "autumnity:turkey_egg",
+      "required": false
+    }
   ]
 }

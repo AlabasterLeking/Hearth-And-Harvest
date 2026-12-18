@@ -1,5 +1,9 @@
 {
   "values": [
-    "hearthandharvest:flour"
+    "hearthandharvest:flour",
+    {
+      "id": "croptopia:flour",
+      "required": false
+    }
   ]
 }

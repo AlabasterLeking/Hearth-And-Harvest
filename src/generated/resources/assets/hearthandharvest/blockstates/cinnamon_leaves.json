@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "hearthandharvest:block/cinnamon_leaves",
+        "weight": 2
+      },
+      {
+        "model": "hearthandharvest:block/cinnamon_leaves_patch"
+      },
+      {
+        "model": "hearthandharvest:block/cinnamon_leaves_patch_2"
+      },
+      {
+        "model": "hearthandharvest:block/cinnamon_leaves_patch_3"
+      }
+    ]
+  }
+}

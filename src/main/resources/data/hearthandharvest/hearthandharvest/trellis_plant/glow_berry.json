@@ -1,7 +1,12 @@
 {
-  "planting_item": {
-    "item": "minecraft:glow_berries"
-  },
+  "planting_item": [
+    {
+      "item": "minecraft:glow_berries"
+    },
+    {
+      "tag": "c:seeds/glow_berry"
+    }
+  ],
   "max_age": 1,
   "growth_chance": 0.1,
   "spread": {

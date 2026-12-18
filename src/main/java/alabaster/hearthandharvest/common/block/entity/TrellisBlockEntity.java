@@ -7,19 +7,16 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.client.model.data.ModelProperty;
 
 import javax.annotation.Nullable;
 
-public class TrellisBlockEntity extends BlockEntity {
+public class TrellisBlockEntity extends HHSyncedBlockEntity {
 
     public static final ModelProperty<PlantModel> PLANT_MODEL = new ModelProperty<>();
 
@@ -69,10 +66,8 @@ public class TrellisBlockEntity extends BlockEntity {
 
     private void sync() {
         setChanged();
-        if (level != null && !level.isClientSide()) {
-            updateGlow();
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
-        }
+        updateGlow();
+        syncToClient();
     }
 
     @Override
@@ -89,17 +84,6 @@ public class TrellisBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         plant = tag.contains("plant") ? ResourceLocation.tryParse(tag.getString("plant")) : null;
         age = plant == null ? 0 : tag.getInt("age");
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveCustomOnly(registries);
-    }
-
-    @Nullable
-    @Override
-    public Packet<ClientGamePacketListener> getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override

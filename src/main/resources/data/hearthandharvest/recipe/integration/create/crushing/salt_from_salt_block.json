@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "hearthandharvest:salt_block"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "count": 4,
+      "id": "hearthandharvest:salt"
+    },
+    {
+      "chance": 0.5,
+      "id": "hearthandharvest:salt"
+    }
+  ]
+}

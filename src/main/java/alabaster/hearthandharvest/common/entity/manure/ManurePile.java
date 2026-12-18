@@ -1,7 +1,6 @@
 package alabaster.hearthandharvest.common.entity.manure;
 
 import alabaster.hearthandharvest.Config;
-import alabaster.hearthandharvest.common.registry.HHModAttachments;
 import alabaster.hearthandharvest.common.registry.HHModEntities;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import alabaster.hearthandharvest.common.registry.HHModParticleTypes;
@@ -171,7 +170,7 @@ public class ManurePile extends Entity {
                 applied = true;
             }
             if (applied) {
-                entity.setData(HHModAttachments.MANURE_FLY_TICKS.get(), 100);
+                ManureDropHelper.attractFlies(entity, 100);
                 level().playSound(null, getX(), getY(), getZ(), HHModSounds.MANURE_HIT.get(), SoundSource.NEUTRAL,
                         0.6F, 0.8F + random.nextFloat() * 0.4F);
             }

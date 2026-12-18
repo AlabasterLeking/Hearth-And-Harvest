@@ -8,6 +8,51 @@
     "hearthandharvest:cherry_juice": "hearthandharvest:cherry_juice",
     "hearthandharvest:cherry_wine": "hearthandharvest:cherry_wine",
     "hearthandharvest:cooking_oil": "hearthandharvest:cooking_oil",
+    "hearthandharvest:currant_juice": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "atmospheric"
+        }
+      ],
+      "neoforge:value": "hearthandharvest:currant_juice"
+    },
+    "hearthandharvest:currant_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "atmospheric"
+        }
+      ],
+      "neoforge:value": "hearthandharvest:currant_wine"
+    },
+    "hearthandharvest:dragon_fruit_juice": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "atmospheric"
+        }
+      ],
+      "neoforge:value": "hearthandharvest:dragon_fruit_juice"
+    },
+    "hearthandharvest:dragon_fruit_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "atmospheric"
+        }
+      ],
+      "neoforge:value": "hearthandharvest:dragon_fruit_wine"
+    },
+    "hearthandharvest:foul_berry_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "autumnity"
+        }
+      ],
+      "neoforge:value": "hearthandharvest:foul_berry_wine"
+    },
     "hearthandharvest:glow_berry_juice": "hearthandharvest:glow_berry_juice",
     "hearthandharvest:glow_berry_wine": "hearthandharvest:glow_berry_wine",
     "hearthandharvest:goat_milk": "hearthandharvest:goat_milk_bottle",
@@ -18,11 +63,101 @@
     "hearthandharvest:melon_juice": "farmersdelight:melon_juice",
     "hearthandharvest:melon_wine": "hearthandharvest:melon_wine",
     "hearthandharvest:moonshine": "hearthandharvest:moonshine",
+    "hearthandharvest:mulberry_juice": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upgrade_aquatic"
+        }
+      ],
+      "neoforge:value": "hearthandharvest:mulberry_juice"
+    },
+    "hearthandharvest:mulberry_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "upgrade_aquatic"
+        }
+      ],
+      "neoforge:value": "hearthandharvest:mulberry_wine"
+    },
+    "hearthandharvest:orange_juice": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "atmospheric"
+        }
+      ],
+      "neoforge:value": "hearthandharvest:orange_juice"
+    },
+    "hearthandharvest:orange_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "atmospheric"
+        }
+      ],
+      "neoforge:value": "hearthandharvest:orange_wine"
+    },
+    "hearthandharvest:passion_fruit_juice": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "atmospheric"
+        }
+      ],
+      "neoforge:value": "hearthandharvest:passion_fruit_juice"
+    },
+    "hearthandharvest:passion_fruit_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "atmospheric"
+        }
+      ],
+      "neoforge:value": "hearthandharvest:passion_fruit_wine"
+    },
+    "hearthandharvest:plum_juice": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "environmental"
+        }
+      ],
+      "neoforge:value": "hearthandharvest:plum_juice"
+    },
+    "hearthandharvest:plum_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "environmental"
+        }
+      ],
+      "neoforge:value": "hearthandharvest:plum_wine"
+    },
     "hearthandharvest:raspberry_juice": "hearthandharvest:raspberry_juice",
     "hearthandharvest:raspberry_wine": "hearthandharvest:raspberry_wine",
     "hearthandharvest:red_grape_juice": "hearthandharvest:red_grape_juice",
     "hearthandharvest:red_grape_wine": "hearthandharvest:red_grape_wine",
     "hearthandharvest:root_beer": "hearthandharvest:root_beer",
+    "hearthandharvest:strawberry_juice": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neapolitan"
+        }
+      ],
+      "neoforge:value": "hearthandharvest:strawberry_juice"
+    },
+    "hearthandharvest:strawberry_wine": {
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "neapolitan"
+        }
+      ],
+      "neoforge:value": "hearthandharvest:strawberry_wine"
+    },
     "hearthandharvest:sweet_berry_juice": "hearthandharvest:sweet_berry_juice",
     "hearthandharvest:sweet_berry_wine": "hearthandharvest:sweet_berry_wine",
     "hearthandharvest:syrup": "hearthandharvest:syrup_bottle",

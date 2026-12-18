@@ -1,6 +1,5 @@
 package alabaster.hearthandharvest.common.item;
 
-import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.registry.HHDataMaps;
 import alabaster.hearthandharvest.common.data.VintageStyle;
 import alabaster.hearthandharvest.common.registry.HHModDataComponents;

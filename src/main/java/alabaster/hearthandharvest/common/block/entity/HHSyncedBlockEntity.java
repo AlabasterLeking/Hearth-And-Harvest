@@ -27,10 +27,21 @@ public abstract class HHSyncedBlockEntity extends BlockEntity {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    public void markUpdated() {
-        setChanged();
+    public void syncToClient() {
         if (level != null && !level.isClientSide) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    public void markUpdated() {
+        setChanged();
+        syncToClient();
+    }
+
+    protected void onTankChanged() {
+        markUpdated();
+        if (level != null && !level.isClientSide) {
+            level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
         }
     }
 }

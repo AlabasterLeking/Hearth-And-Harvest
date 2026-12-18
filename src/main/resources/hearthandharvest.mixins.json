@@ -12,7 +12,8 @@
     "BeeAccessor",
     "BeeGrowTrellisMixin",
     "HarvestFarmlandMixin",
-    "VillagerPickUpMixin"
+    "VillagerPickUpMixin",
+    "PowderSnowWarmthMixin"
   ],
   "client": [
     "HideBreakProgressMixin",

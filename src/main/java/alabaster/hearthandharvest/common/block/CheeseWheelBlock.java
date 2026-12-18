@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -96,6 +96,14 @@ public class CheeseWheelBlock extends Block {
             return ItemInteractionResult.SUCCESS;
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    @Override
+    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        int vintage = state.getValue(VINTAGE);
+        int servings = state.getValue(SERVINGS);
+        if (servings == 3) return List.of(VintageHelper.withVintage(new ItemStack(this), vintage));
+        return List.of(VintageHelper.withVintage(new ItemStack(cheeseWedgeType.get(), servings + 1), vintage));
     }
 
     @Override

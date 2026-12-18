@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "atmospheric"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_currant_wine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hearthandharvest:currant_wine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "hearthandharvest:aging/currant_wine_aged"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_currant_wine"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "hearthandharvest:aging/currant_wine_aged"
+    ]
+  }
+}

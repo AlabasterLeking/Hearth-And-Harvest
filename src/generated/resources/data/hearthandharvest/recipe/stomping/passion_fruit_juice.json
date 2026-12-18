@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "atmospheric"
+    }
+  ],
+  "type": "hearthandharvest:stomping",
+  "ingredients": [
+    {
+      "tag": "c:foods/passion_fruit"
+    },
+    {
+      "tag": "c:foods/passion_fruit"
+    },
+    {
+      "tag": "c:foods/passion_fruit"
+    },
+    {
+      "tag": "c:foods/passion_fruit"
+    }
+  ],
+  "result_fluid": {
+    "amount": 500,
+    "id": "hearthandharvest:passion_fruit_juice"
+  }
+}

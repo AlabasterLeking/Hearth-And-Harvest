@@ -1,6 +1,5 @@
 package alabaster.hearthandharvest.common.event;
 
-import alabaster.hearthandharvest.Config;
 import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
@@ -78,6 +77,10 @@ public class VillagerEvents
             trades.add(itemForEmeraldTrade(1, HHModItems.PURPLE_MUM.get(), 4, 8, 12));
             trades.add(itemForEmeraldTrade(1, HHModItems.PINK_MUM.get(), 4, 8, 12));
             trades.add(itemForEmeraldTrade(1, HHModItems.WHITE_MUM.get(), 4, 8, 12));
+
+            trades.add(itemForEmeraldTrade(5, HHModItems.APPLE_SAPLING.get(), 8, 1));
+            trades.add(itemForEmeraldTrade(5, HHModItems.FRUITING_CHERRY_SAPLING.get(), 8, 1));
+            trades.add(itemForEmeraldTrade(5, HHModItems.CINNAMON_SAPLING.get(), 8, 1));
         }
     }
 

@@ -45,7 +45,7 @@ public class ThrownCleaverRenderer extends EntityRenderer<ThrownCleaver> {
             poseStack.mulPose(Axis.YP.rotationDegrees(yr - 90f));
         }
 
-        itemRenderer.renderStatic(entity.getCleaverStack(), ItemDisplayContext.NONE,
+        itemRenderer.renderStatic(entity.getThrownStack(), ItemDisplayContext.NONE,
                 packedLight, OverlayTexture.NO_OVERLAY, poseStack, buffer, entity.level(), entity.getId());
 
         poseStack.popPose();

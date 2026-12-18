@@ -20,7 +20,6 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
-import mezz.jei.api.ingredients.ITypedIngredient;
 import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.registration.*;
 import mezz.jei.api.runtime.IClickableIngredient;
@@ -109,6 +108,7 @@ public class JEIPlugin implements IModPlugin
         registration.addIngredientInfo(new ItemStack(Items.FEATHER), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.pluck_chickens"));
         registration.addIngredientInfo(List.of(new ItemStack(HHModItems.WILD_RED_GRAPES.get()), new ItemStack(HHModItems.RED_GRAPES.get()), new ItemStack(HHModItems.WILD_GREEN_GRAPES.get()), new ItemStack(HHModItems.GREEN_GRAPES.get())), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.wild_grapes"));
         registration.addIngredientInfo(List.of(new ItemStack(HHModItems.WILD_HOPS.get()), new ItemStack(HHModItems.HOPS.get())), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.wild_hops"));
+        registration.addIngredientInfo(List.of(new ItemStack(HHModItems.CINNAMON_SAPLING.get()), new ItemStack(HHModItems.CINNAMON_LOG.get()), new ItemStack(HHModItems.CINNAMON_STICK.get())), VanillaTypes.ITEM_STACK, HHTextUtils.getTranslation("jei.info.cinnamon"));
 
         level.registryAccess().registry(TrellisPlant.REGISTRY_KEY).ifPresent(plants -> plants.entrySet().forEach(entry -> {
             List<ItemStack> items = List.of(entry.getValue().plantingItem().getItems());
@@ -137,18 +137,7 @@ public class JEIPlugin implements IModPlugin
                 FluidStack fluid = screen.getHoveredFluid(mouseX, mouseY);
                 if (fluid.isEmpty()) return Optional.empty();
                 Rect2i area = screen.getHoveredTankArea(mouseX, mouseY);
-                return ingredientManager.createTypedIngredient(NeoForgeTypes.FLUID_STACK, fluid.copy())
-                        .<IClickableIngredient<?>>map(typed -> new IClickableIngredient<FluidStack>() {
-                            @Override
-                            public ITypedIngredient<FluidStack> getTypedIngredient() {
-                                return typed;
-                            }
-
-                            @Override
-                            public Rect2i getArea() {
-                                return area;
-                            }
-                        });
+                return ingredientManager.createClickableIngredient(NeoForgeTypes.FLUID_STACK, fluid.copy(), area, false).<IClickableIngredient<?>>map(clickable -> clickable);
             }
         });
     }

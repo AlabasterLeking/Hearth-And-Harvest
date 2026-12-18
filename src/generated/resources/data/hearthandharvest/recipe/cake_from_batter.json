@@ -6,7 +6,7 @@
       "item": "hearthandharvest:batter"
     },
     "E": {
-      "item": "minecraft:egg"
+      "tag": "c:eggs"
     },
     "M": {
       "tag": "c:drinks/milk"

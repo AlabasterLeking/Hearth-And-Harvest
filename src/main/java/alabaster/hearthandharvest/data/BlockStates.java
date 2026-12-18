@@ -3,6 +3,9 @@ package alabaster.hearthandharvest.data;
 import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.block.*;
 import alabaster.hearthandharvest.common.block.trellis.TrellisBlock;
+import alabaster.hearthandharvest.common.block.tree.HangingFruitBlock;
+import alabaster.hearthandharvest.common.block.tree.PlacedFruitBlock;
+import alabaster.hearthandharvest.common.block.tree.ThinLogBlock;
 import alabaster.hearthandharvest.common.block.trellis.TrellisMaterial;
 import alabaster.hearthandharvest.common.registry.HHModBlocks;
 import net.minecraft.core.Direction;
@@ -58,6 +61,7 @@ public class BlockStates extends BlockStateProvider {
         this.halfCabinetBlock(HHModBlocks.BAMBOO_HALF_CABINET.get(), "bamboo");
         this.halfCabinetBlock(HHModBlocks.CRIMSON_HALF_CABINET.get(), "crimson");
         this.halfCabinetBlock(HHModBlocks.WARPED_HALF_CABINET.get(), "warped");
+        this.halfCabinetBlock(HHModBlocks.CINNAMON_HALF_CABINET.get(), "cinnamon");
 
         this.bottleRackBlock(HHModBlocks.OAK_BOTTLE_RACK.get(), "oak");
         this.bottleRackBlock(HHModBlocks.BIRCH_BOTTLE_RACK.get(), "birch");
@@ -70,6 +74,7 @@ public class BlockStates extends BlockStateProvider {
         this.bottleRackBlock(HHModBlocks.BAMBOO_BOTTLE_RACK.get(), "bamboo");
         this.bottleRackBlock(HHModBlocks.CRIMSON_BOTTLE_RACK.get(), "crimson");
         this.bottleRackBlock(HHModBlocks.WARPED_BOTTLE_RACK.get(), "warped");
+        this.bottleRackBlock(HHModBlocks.CINNAMON_BOTTLE_RACK.get(), "cinnamon");
 
         this.crateBlock(HHModBlocks.CHERRY_CRATE.get(), "cherry");
         this.crateBlock(HHModBlocks.BLUEBERRY_CRATE.get(), "blueberry");
@@ -87,8 +92,8 @@ public class BlockStates extends BlockStateProvider {
         this.crateBlock(HHModBlocks.GLOW_BERRY_CRATE.get(), "glow_berry");
         this.crateBlock(HHModBlocks.SWEET_BERRY_CRATE.get(), "sweet_berry");
 
-        this.customStageBlock(HHModBlocks.RASPBERRY_BUSH.get(), resourceBlock("crop_cross"), "cross", RaspberryBushBlock.AGE, Arrays.asList(0, 1, 2, 3, 3));
-        this.customStageBlock(HHModBlocks.BLUEBERRY_BUSH.get(), resourceBlock("crop_cross"), "cross", BlueberryBushBlock.AGE, Arrays.asList(0, 1, 2, 3, 3));
+        this.customStageBlock(HHModBlocks.RASPBERRY_BUSH.get(), resourceBlock("crop_cross"), "cross", BerryBushBlock.AGE, Arrays.asList(0, 1, 2, 3, 3));
+        this.customStageBlock(HHModBlocks.BLUEBERRY_BUSH.get(), resourceBlock("crop_cross"), "cross", BerryBushBlock.AGE, Arrays.asList(0, 1, 2, 3, 3));
         this.customStageBlock(HHModBlocks.PEANUT_CROP.get(), mcLoc("crop"), "crop", PeanutBlock.AGE, Arrays.asList(0, 0, 1, 1, 2, 2, 2, 3));
         this.customStageBlock(HHModBlocks.COTTON_CROP.get(), resourceBlock("crop_cross"), "cross", CottonBlock.AGE, Arrays.asList(0, 0, 1, 1, 2, 2, 2, 3));
 
@@ -114,6 +119,7 @@ public class BlockStates extends BlockStateProvider {
 
         this.bagBlockSimple(HHModBlocks.SALT_BAG.get());
         this.bagBlockSimple(HHModBlocks.SUGAR_BAG.get());
+        this.bagBlockSimple(HHModBlocks.GROUND_CINNAMON_BAG.get());
         this.bagBlockSimple(HHModBlocks.COCOA_BEAN_BAG.get());
         this.bagBlockSimple(HHModBlocks.GUNPOWDER_BAG.get());
         this.bagBlockSimple(HHModBlocks.CORN_KERNEL_BAG.get());
@@ -147,6 +153,56 @@ public class BlockStates extends BlockStateProvider {
         this.pottedFlower(HHModBlocks.POTTED_PINK_MUM.get(), HHModBlocks.PINK_MUM.get());
         this.pottedFlower(HHModBlocks.POTTED_WHITE_MUM.get(), HHModBlocks.WHITE_MUM.get());
 
+        this.thinLogBlock(HHModBlocks.CINNAMON_LOG.get());
+        this.thinLogBlock(HHModBlocks.STRIPPED_CINNAMON_LOG.get());
+        this.simpleBlock(HHModBlocks.CINNAMON_LEAVES.get(),
+                new ConfiguredModel(leavesModel("cinnamon_leaves"), 0, 0, false, 2),
+                new ConfiguredModel(overlayLeavesModel("cinnamon_leaves_patch", "cinnamon_leaves")),
+                new ConfiguredModel(overlayLeavesModel("cinnamon_leaves_patch_2", "cinnamon_leaves")),
+                new ConfiguredModel(overlayLeavesModel("cinnamon_leaves_patch_3", "cinnamon_leaves")));
+        this.wildCropBlock(HHModBlocks.CINNAMON_SAPLING.get());
+        this.pottedFlower(HHModBlocks.POTTED_CINNAMON_SAPLING.get(), HHModBlocks.CINNAMON_SAPLING.get());
+
+        this.thinLogBlock(HHModBlocks.APPLE_LOG.get());
+        this.thinLogBlock(HHModBlocks.STRIPPED_APPLE_LOG.get());
+        this.fruitLeavesBlock(HHModBlocks.APPLE_LEAVES.get(), mcLoc("block/oak_leaves"));
+        this.hangingFruitBlock(HHModBlocks.HANGING_APPLE.get());
+        this.hangingFruitBlock(HHModBlocks.HANGING_GOLDEN_APPLE.get());
+        this.placedFruitBlock(HHModBlocks.PLACED_APPLE.get());
+        this.placedFruitBlock(HHModBlocks.PLACED_GOLDEN_APPLE.get());
+        this.wildCropBlock(HHModBlocks.APPLE_SAPLING.get());
+        this.pottedFlower(HHModBlocks.POTTED_APPLE_SAPLING.get(), HHModBlocks.APPLE_SAPLING.get());
+
+        this.thinLogBlock(HHModBlocks.FRUITING_CHERRY_LOG.get());
+        this.thinLogBlock(HHModBlocks.STRIPPED_FRUITING_CHERRY_LOG.get());
+        this.fruitLeavesBlock(HHModBlocks.FRUITING_CHERRY_LEAVES.get(), mcLoc("block/cherry_leaves"));
+        this.hangingFruitBlock(HHModBlocks.HANGING_CHERRIES.get());
+        this.wildCropBlock(HHModBlocks.FRUITING_CHERRY_SAPLING.get());
+        this.pottedFlower(HHModBlocks.POTTED_FRUITING_CHERRY_SAPLING.get(), HHModBlocks.FRUITING_CHERRY_SAPLING.get());
+
+        this.simpleBlock(HHModBlocks.CINNAMON_PLANKS.get());
+        this.stairsBlock((StairBlock) HHModBlocks.CINNAMON_STAIRS.get(), resourceBlock("cinnamon_planks"));
+        this.slabBlock((SlabBlock) HHModBlocks.CINNAMON_SLAB.get(), resourceBlock("cinnamon_planks"), resourceBlock("cinnamon_planks"));
+        this.fenceBlock((FenceBlock) HHModBlocks.CINNAMON_FENCE.get(), resourceBlock("cinnamon_planks"));
+        this.models().fenceInventory("cinnamon_fence_inventory", resourceBlock("cinnamon_planks"));
+        this.fenceGateBlock((FenceGateBlock) HHModBlocks.CINNAMON_FENCE_GATE.get(), resourceBlock("cinnamon_planks"));
+        this.doorBlock((DoorBlock) HHModBlocks.CINNAMON_DOOR.get(),
+                doorModel("cinnamon", "bottom_left"), doorModel("cinnamon", "bottom_left_open"),
+                doorModel("cinnamon", "bottom_right"), doorModel("cinnamon", "bottom_right_open"),
+                doorModel("cinnamon", "top_left"), doorModel("cinnamon", "top_left_open"),
+                doorModel("cinnamon", "top_right"), doorModel("cinnamon", "top_right_open"));
+        this.trapdoorBlock((TrapDoorBlock) HHModBlocks.CINNAMON_TRAPDOOR.get(),
+                trapdoorModel("cinnamon", "bottom"), trapdoorModel("cinnamon", "top"), trapdoorModel("cinnamon", "open"), true);
+        this.buttonBlock((ButtonBlock) HHModBlocks.CINNAMON_BUTTON.get(), resourceBlock("cinnamon_planks"));
+        this.models().buttonInventory("cinnamon_button_inventory", resourceBlock("cinnamon_planks"));
+        this.pressurePlateBlock((PressurePlateBlock) HHModBlocks.CINNAMON_PRESSURE_PLATE.get(), resourceBlock("cinnamon_planks"));
+        this.signBlock((StandingSignBlock) HHModBlocks.CINNAMON_SIGN.get(), (WallSignBlock) HHModBlocks.CINNAMON_WALL_SIGN.get(), resourceBlock("cinnamon_planks"));
+        this.hangingSignBlock((CeilingHangingSignBlock) HHModBlocks.CINNAMON_HANGING_SIGN.get(), (WallHangingSignBlock) HHModBlocks.CINNAMON_WALL_HANGING_SIGN.get(), resourceBlock("stripped_cinnamon_log"));
+        this.horizontalBlock(HHModBlocks.CINNAMON_CABINET.get(), state -> {
+            String suffix = state.getValue(CabinetBlock.OPEN) ? "_open" : "";
+            return models().orientable("cinnamon_cabinet" + suffix, resourceBlock("cinnamon_cabinet_side"), resourceBlock("cinnamon_cabinet_front" + suffix), resourceBlock("cinnamon_cabinet_top"));
+        });
+
         this.jarBlock(HHModBlocks.JAR.get(), "jar");
         this.jarBlock(HHModBlocks.BLUEBERRY_JAM.get(), "blueberry_jam");
         this.jarBlock(HHModBlocks.CHERRY_JAM.get(), "cherry_jam");
@@ -156,12 +212,20 @@ public class BlockStates extends BlockStateProvider {
         this.jarBlock(HHModBlocks.SWEET_BERRY_JAM.get(), "sweet_berry_jam");
         this.jarBlock(HHModBlocks.GLOW_BERRY_JAM.get(), "glow_berry_jam");
         this.jarBlock(HHModBlocks.MELON_JAM.get(), "melon_jam");
+        this.jarBlock(HHModBlocks.PLUM_JAM.get(), "plum_jam");
+        this.jarBlock(HHModBlocks.CURRANT_JAM.get(), "currant_jam");
+        this.jarBlock(HHModBlocks.ORANGE_MARMALADE.get(), "orange_marmalade");
+        this.jarBlock(HHModBlocks.STRAWBERRY_JAM.get(), "strawberry_jam");
+        this.jarBlock(HHModBlocks.PASSION_FRUIT_JAM.get(), "passion_fruit_jam");
+        this.jarBlock(HHModBlocks.DRAGON_FRUIT_JAM.get(), "dragon_fruit_jam");
+        this.jarBlock(HHModBlocks.BANANA_JAM.get(), "banana_jam");
         this.jarBlock(HHModBlocks.PEANUT_BUTTER.get(), "peanut_butter");
         this.jarBlock(HHModBlocks.PICKLED_BEETROOTS.get(), "pickled_beetroots");
         this.jarBlock(HHModBlocks.PICKLED_CABBAGE.get(), "pickled_cabbage");
         this.jarBlock(HHModBlocks.PICKLED_CARROTS.get(), "pickled_carrots");
         this.jarBlock(HHModBlocks.PICKLED_ONIONS.get(), "pickled_onions");
         this.jarBlock(HHModBlocks.PICKLED_POTATOES.get(), "pickled_potatoes");
+        this.jarBlock(HHModBlocks.PICKLED_BULLET_PEPPERS.get(), "pickled_bullet_peppers");
 
         this.trellisBlock();
         this.cropTrellisBlock(); // TEMP: legacy crop trellis
@@ -265,7 +329,7 @@ public class BlockStates extends BlockStateProvider {
         this.horizontalBlock(block, state -> {
             String suffix = state.getValue(CabinetBlock.OPEN) ? "_open" : "";
             String modelName = woodType + "_half_cabinet" + suffix;
-            boolean isOak = woodType.equals("oak");
+            boolean isOak = isLocalWood(woodType);
             return models().getBuilder(modelName)
                     .parent(existingModel("half_cabinet"))
                     .texture("front", isOak ? resourceBlock(woodType + "_cabinet_front" + suffix)
@@ -280,7 +344,7 @@ public class BlockStates extends BlockStateProvider {
     public void bottleRackBlock(Block block, String woodType) {
         this.horizontalBlock(block, state -> {
             String modelName = woodType + "_bottle_rack";
-            boolean isOak = woodType.equals("oak");
+            boolean isOak = isLocalWood(woodType);
             return models().getBuilder(modelName)
                     .parent(existingModel("bottle_rack"))
                     .texture("side",     isOak ? resourceBlock(woodType + "_cabinet_side")
@@ -288,6 +352,10 @@ public class BlockStates extends BlockStateProvider {
                     .texture("rack_side", resourceBlock(woodType + "_half_cabinet_side"))
                     .texture("rack_top",  resourceBlock(woodType + "_half_cabinet_top"));
         });
+    }
+
+    private boolean isLocalWood(String woodType) {
+        return woodType.equals("oak") || woodType.equals("cinnamon");
     }
 
     public void wildCropBlock(Block block) {
@@ -300,6 +368,89 @@ public class BlockStates extends BlockStateProvider {
         } else {
             this.simpleBlock(block, models().cross(blockName(block), resourceBlock(blockName(block))).renderType("cutout"));
         }
+    }
+
+    public void thinLogBlock(Block block) {
+        String name = blockName(block);
+        ModelFile log = models().withExistingParent(name, modLoc("block/thin_log"))
+                .texture("side", resourceBlock(name))
+                .texture("end", resourceBlock(name + "_top"));
+        ModelFile branch = models().withExistingParent(name + "_branch", modLoc("block/thin_log_branch"))
+                .texture("side", resourceBlock(name))
+                .texture("end", resourceBlock(name + "_top"));
+        ModelFile connection = models().withExistingParent(name + "_connection", modLoc("block/thin_log_connection"))
+                .texture("side", resourceBlock(name));
+        MultiPartBlockStateBuilder state = getMultipartBuilder(block);
+        state.part().modelFile(log).addModel().condition(ThinLogBlock.AXIS, Direction.Axis.Y).end();
+        state.part().modelFile(log).rotationX(90).addModel().condition(ThinLogBlock.AXIS, Direction.Axis.Z).end();
+        state.part().modelFile(log).rotationX(90).rotationY(90).addModel().condition(ThinLogBlock.AXIS, Direction.Axis.X).end();
+        for (Direction direction : Direction.Plane.HORIZONTAL) {
+            int rotation = ((int) direction.toYRot() + 180) % 360;
+            state.part().modelFile(branch).rotationY(rotation).addModel()
+                    .condition(ThinLogBlock.AXIS, Direction.Axis.Y).condition(PipeBlock.PROPERTY_BY_DIRECTION.get(direction), true).end();
+        }
+        for (Direction direction : Direction.values()) {
+            int x = direction == Direction.UP ? 270 : direction == Direction.DOWN ? 90 : 0;
+            int y = direction.getAxis().isHorizontal() ? ((int) direction.toYRot() + 180) % 360 : 0;
+            state.part().modelFile(connection).rotationX(x).rotationY(y).addModel()
+                    .condition(ThinLogBlock.connection(direction), true).end();
+        }
+    }
+
+    public ModelFile doorModel(String woodType, String part) {
+        return models().withExistingParent(woodType + "_door_" + part, modLoc("block/template_door_" + part))
+                .texture("bottom", resourceBlock(woodType + "_door_bottom"))
+                .texture("top", resourceBlock(woodType + "_door_top"))
+                .texture("side", resourceBlock(woodType + "_door_side"))
+                .renderType("cutout");
+    }
+
+    public ModelFile trapdoorModel(String woodType, String part) {
+        return models().withExistingParent(woodType + "_trapdoor_" + part, modLoc("block/template_trapdoor_" + part))
+                .texture("texture", resourceBlock(woodType + "_trapdoor"))
+                .texture("side", resourceBlock(woodType + "_trapdoor_side"))
+                .renderType("cutout");
+    }
+
+    public ModelFile leavesModel(String name) {
+        return models().withExistingParent(name, mcLoc("block/leaves")).texture("all", resourceBlock(name)).renderType("cutout_mipped");
+    }
+
+    public void fruitLeavesBlock(Block block, ResourceLocation leaves) {
+        String name = blockName(block);
+        simpleBlock(block, models().withExistingParent(name, modLoc("block/template_leaves_overlay"))
+                .texture("all", leaves)
+                .texture("overlay", resourceBlock(name + "_flowers"))
+                .renderType("cutout_mipped"));
+    }
+
+    public void hangingFruitBlock(Block block) {
+        getVariantBuilder(block).forAllStates(state -> {
+            ModelFile model = existingModel(blockName(block) + "_stage" + state.getValue(HangingFruitBlock.AGE));
+            return new ConfiguredModel[]{
+                    new ConfiguredModel(model),
+                    new ConfiguredModel(model, 0, 90, false),
+                    new ConfiguredModel(model, 0, 180, false),
+                    new ConfiguredModel(model, 0, 270, false)
+            };
+        });
+    }
+
+    public void placedFruitBlock(Block block) {
+        getVariantBuilder(block).forAllStates(state -> {
+            int count = state.getValue(PlacedFruitBlock.COUNT);
+            return ConfiguredModel.builder()
+                    .modelFile(existingModel(count == 1 ? blockName(block) : blockName(block) + "_" + count))
+                    .rotationY(((int) state.getValue(PlacedFruitBlock.FACING).toYRot() + 180) % 360)
+                    .build();
+        });
+    }
+
+    public ModelFile overlayLeavesModel(String name, String base) {
+        return models().withExistingParent(name, modLoc("block/template_leaves_overlay"))
+                .texture("all", resourceBlock(base))
+                .texture("overlay", resourceBlock(name))
+                .renderType("cutout_mipped");
     }
 
     public void pottedFlower(Block pottedBlock, Block flowerBlock) {

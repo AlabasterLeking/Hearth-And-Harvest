@@ -1,6 +1,5 @@
 package alabaster.hearthandharvest.common.block.entity;
 
-import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.block.MultiblockPart;
 import net.minecraft.world.Containers;
 import alabaster.hearthandharvest.common.block.entity.container.KegMenu;
@@ -24,10 +23,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.FluidActionResult;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
@@ -43,7 +38,6 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.List;
 
-@EventBusSubscriber(modid = HearthAndHarvest.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider {
     public static final int INPUT_SLOT_ONE = 0;
     public static final int INPUT_SLOT_TWO = 1;
@@ -90,18 +84,18 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider {
         }
     }
 
-    @SubscribeEvent
-    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, HHModBlockEntities.KEG.get(), (be, side) -> {
-            KegBlockEntity keg = be.controller();
-            if (keg == null) return null;
-            return side == null ? keg.defaultInventory : keg.sidedInventory.get(side);
-        });
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HHModBlockEntities.KEG.get(), (be, side) -> {
-            KegBlockEntity keg = be.controller();
-            if (keg == null) return null;
-            return side == Direction.DOWN ? keg.outputTank : keg.inputTank;
-        });
+    @Nullable
+    public IItemHandler getItemHandler(@Nullable Direction side) {
+        KegBlockEntity keg = controller();
+        if (keg == null) return null;
+        return side == null ? keg.defaultInventory : keg.sidedInventory.get(side);
+    }
+
+    @Nullable
+    public IFluidHandler getFluidHandler(@Nullable Direction side) {
+        KegBlockEntity keg = controller();
+        if (keg == null) return null;
+        return side == Direction.DOWN ? keg.outputTank : keg.inputTank;
     }
 
     private ItemStackHandler createHandler() {
@@ -257,6 +251,21 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider {
 
     public boolean isFermenting() {
         return fermenting;
+    }
+
+    public int getComparatorOutput() {
+        int amount = outputTank.getFluidAmount();
+        if (amount <= 0) return 0;
+        return 1 + (int) Math.min(14L, (long) amount * 14L / outputTank.getCapacity());
+    }
+
+    @Override
+    protected void inventoryChanged() {
+        super.inventoryChanged();
+        if (role != MultiblockPart.CONTROLLER || level == null || level.isClientSide) return;
+        for (BlockPos pos : BlockPos.betweenClosed(worldPosition, worldPosition.offset(1, 1, 1))) {
+            if (!pos.equals(worldPosition)) level.updateNeighbourForOutputSignal(pos, getBlockState().getBlock());
+        }
     }
 
     public int getRemainingSeconds() {

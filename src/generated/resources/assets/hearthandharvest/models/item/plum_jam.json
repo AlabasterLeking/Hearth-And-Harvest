@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:item/generated",
+  "base": {
+    "parent": "hearthandharvest:block/plum_jam"
+  },
+  "loader": "neoforge:separate_transforms",
+  "perspectives": {
+    "fixed": {
+      "parent": "hearthandharvest:item/2d_plum_jam"
+    },
+    "ground": {
+      "parent": "hearthandharvest:item/2d_plum_jam"
+    },
+    "gui": {
+      "parent": "hearthandharvest:item/2d_plum_jam"
+    }
+  },
+  "textures": {
+    "layer0": "hearthandharvest:item/plum_jam",
+    "particle": "hearthandharvest:item/plum_jam"
+  }
+}

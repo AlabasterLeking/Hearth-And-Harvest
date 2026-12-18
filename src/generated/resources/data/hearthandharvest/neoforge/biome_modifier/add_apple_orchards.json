@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#hearthandharvest:has_tree/apple",
+  "features": "hearthandharvest:apple_orchard",
+  "step": "vegetal_decoration"
+}

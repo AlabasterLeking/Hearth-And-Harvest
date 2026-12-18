@@ -5,6 +5,8 @@ import alabaster.hearthandharvest.client.recipebook.CaskRecipeBookTab;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import alabaster.hearthandharvest.common.tag.HHCommonTags;
 import alabaster.hearthandharvest.data.builder.CaskRecipeBuilder;
+import alabaster.hearthandharvest.integration.HHCompat;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import java.util.function.Supplier;
 import java.util.List;
 import net.minecraft.world.item.ItemStack;
@@ -80,6 +82,13 @@ public class AgingRecipes {
                 HHModItems.PICKLED_BEETROOTS, HHModItems.PICKLED_CABBAGE, HHModItems.PICKLED_CARROTS,
                 HHModItems.PICKLED_ONIONS, HHModItems.PICKLED_POTATOES,
                 HHModItems.CHEESE_WHEEL, HHModItems.GOAT_CHEESE_WHEEL));
+        vintages(output.withConditions(new ModLoadedCondition(HHCompat.ENVIRONMENTAL)), CaskRecipeBookTab.DRINKS, List.of(HHModItems.PLUM_WINE));
+        vintages(output.withConditions(new ModLoadedCondition(HHCompat.UPGRADE_AQUATIC)), CaskRecipeBookTab.DRINKS, List.of(HHModItems.MULBERRY_WINE));
+        vintages(output.withConditions(new ModLoadedCondition(HHCompat.ATMOSPHERIC)), CaskRecipeBookTab.DRINKS, List.of(HHModItems.CURRANT_WINE, HHModItems.ORANGE_WINE));
+        vintages(output.withConditions(new ModLoadedCondition(HHCompat.ATMOSPHERIC)), CaskRecipeBookTab.DRINKS, List.of(HHModItems.PASSION_FRUIT_WINE, HHModItems.DRAGON_FRUIT_WINE));
+        vintages(output.withConditions(new ModLoadedCondition(HHCompat.NEAPOLITAN)), CaskRecipeBookTab.DRINKS, List.of(HHModItems.STRAWBERRY_WINE));
+        vintages(output.withConditions(new ModLoadedCondition(HHCompat.AUTUMNITY)), CaskRecipeBookTab.DRINKS, List.of(HHModItems.FOUL_BERRY_WINE));
+        vintages(output.withConditions(new ModLoadedCondition(HHCompat.MY_NETHERS_DELIGHT)), CaskRecipeBookTab.MEALS, List.of(HHModItems.PICKLED_BULLET_PEPPERS));
     }
 
     private static void vintages(RecipeOutput output, CaskRecipeBookTab tab, List<Supplier<Item>> ageables) {

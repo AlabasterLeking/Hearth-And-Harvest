@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "autumnity"
+    }
+  ],
+  "type": "brewinandchewin:fermenting",
+  "experience": 1.0,
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "tag": "#c:water"
+    },
+    "unit": "millibuckets"
+  },
+  "ingredients": [
+    {
+      "tag": "hearthandharvest:foul_berries"
+    },
+    {
+      "tag": "hearthandharvest:foul_berries"
+    },
+    {
+      "tag": "hearthandharvest:foul_berries"
+    },
+    []
+  ],
+  "result": {
+    "amount": 1000,
+    "id": "hearthandharvest:foul_berry_wine"
+  },
+  "unit": "millibuckets"
+}

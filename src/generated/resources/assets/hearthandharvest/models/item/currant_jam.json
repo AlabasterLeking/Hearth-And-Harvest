@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:item/generated",
+  "base": {
+    "parent": "hearthandharvest:block/currant_jam"
+  },
+  "loader": "neoforge:separate_transforms",
+  "perspectives": {
+    "fixed": {
+      "parent": "hearthandharvest:item/2d_currant_jam"
+    },
+    "ground": {
+      "parent": "hearthandharvest:item/2d_currant_jam"
+    },
+    "gui": {
+      "parent": "hearthandharvest:item/2d_currant_jam"
+    }
+  },
+  "textures": {
+    "layer0": "hearthandharvest:item/currant_jam",
+    "particle": "hearthandharvest:item/currant_jam"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "hearthandharvest:block/template_door_top_left_open",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "hearthandharvest:block/cinnamon_door_bottom",
+    "side": "hearthandharvest:block/cinnamon_door_side",
+    "top": "hearthandharvest:block/cinnamon_door_top"
+  }
+}

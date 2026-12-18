@@ -9,9 +9,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import vectorwing.farmersdelight.common.registry.ModBlockEntityTypes;
@@ -20,7 +18,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
-@EventBusSubscriber(modid = HearthAndHarvest.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class HHModBlockEntities {
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, HearthAndHarvest.MODID);
@@ -56,7 +53,8 @@ public class HHModBlockEntities {
                         HHModBlocks.BAMBOO_BOTTLE_RACK.get(),
                         HHModBlocks.CHERRY_BOTTLE_RACK.get(),
                         HHModBlocks.CRIMSON_BOTTLE_RACK.get(),
-                        HHModBlocks.WARPED_BOTTLE_RACK.get()
+                        HHModBlocks.WARPED_BOTTLE_RACK.get(),
+                        HHModBlocks.CINNAMON_BOTTLE_RACK.get()
                 ));
                 if (ModList.get().isLoaded("crabbersdelight")) {
                     blocks.add(HHModBlocks.PALM_BOTTLE_RACK.get());
@@ -89,7 +87,6 @@ public class HHModBlockEntities {
     public static final Supplier<BlockEntityType<TrellisBlockEntity>> TRELLIS = BLOCK_ENTITY_TYPES.register("trellis", () ->
             BlockEntityType.Builder.of(TrellisBlockEntity::new, HHModBlocks.TRELLIS.get(), HHModBlocks.CROP_TRELLIS.get()).build(null));
 
-    @SubscribeEvent
     public static void addCabinetsBlockEntities(BlockEntityTypeAddBlocksEvent event) {
         List<Block> cabinets = new ArrayList<>(List.of(
                 HHModBlocks.DRAWER.get(),
@@ -103,17 +100,21 @@ public class HHModBlockEntities {
                 HHModBlocks.BAMBOO_HALF_CABINET.get(),
                 HHModBlocks.CHERRY_HALF_CABINET.get(),
                 HHModBlocks.CRIMSON_HALF_CABINET.get(),
-                HHModBlocks.WARPED_HALF_CABINET.get()
+                HHModBlocks.WARPED_HALF_CABINET.get(),
+                HHModBlocks.CINNAMON_CABINET.get(),
+                HHModBlocks.CINNAMON_HALF_CABINET.get()
         ));
         if (ModList.get().isLoaded("crabbersdelight")) {
             cabinets.add(HHModBlocks.PALM_HALF_CABINET.get());
         }
         event.modify(ModBlockEntityTypes.CABINET.get(), cabinets.toArray(Block[]::new));
+        event.modify(BlockEntityType.SIGN, HHModBlocks.CINNAMON_SIGN.get(), HHModBlocks.CINNAMON_WALL_SIGN.get());
+        event.modify(BlockEntityType.HANGING_SIGN, HHModBlocks.CINNAMON_HANGING_SIGN.get(), HHModBlocks.CINNAMON_WALL_HANGING_SIGN.get());
     }
 
     // TEMP: old "wine_rack" block entity id from before the bottle rack rename, keeps racks in older worlds from losing their bottles
     static {
-        BLOCK_ENTITY_TYPES.addAlias(ResourceLocation.fromNamespaceAndPath("hearthandharvest", "wine_rack"),
-                ResourceLocation.fromNamespaceAndPath("hearthandharvest", "bottle_rack"));
+        BLOCK_ENTITY_TYPES.addAlias(ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "wine_rack"),
+                ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "bottle_rack"));
     }
 }

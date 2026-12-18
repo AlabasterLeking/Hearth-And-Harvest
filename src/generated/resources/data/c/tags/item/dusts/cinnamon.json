@@ -1,0 +1,9 @@
+{
+  "values": [
+    "hearthandharvest:ground_cinnamon",
+    {
+      "id": "croptopia:cinnamon",
+      "required": false
+    }
+  ]
+}

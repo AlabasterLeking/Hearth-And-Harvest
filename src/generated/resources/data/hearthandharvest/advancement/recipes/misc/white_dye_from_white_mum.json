@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "hearthandharvest:white_dye_from_white_mum"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_white_mum": {
+      "conditions": {
+        "items": [
+          {
+            "items": "hearthandharvest:white_mum"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_white_mum"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "hearthandharvest:white_dye_from_white_mum"
+    ]
+  }
+}

@@ -3,10 +3,10 @@
   "category": "misc",
   "key": {
     "C": {
-      "item": "hearthandharvest:chocolate_bar"
+      "tag": "c:foods/chocolate"
     },
     "E": {
-      "item": "minecraft:egg"
+      "tag": "c:eggs"
     },
     "M": {
       "tag": "c:drinks/milk"

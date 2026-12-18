@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    [
+      {
+        "item": "hearthandharvest:apple_log"
+      },
+      {
+        "item": "hearthandharvest:stripped_apple_log"
+      }
+    ]
+  ],
+  "result": {
+    "count": 2,
+    "id": "minecraft:oak_planks"
+  }
+}

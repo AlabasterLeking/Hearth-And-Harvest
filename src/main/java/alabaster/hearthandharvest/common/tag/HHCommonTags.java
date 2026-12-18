@@ -2,19 +2,28 @@ package alabaster.hearthandharvest.common.tag;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
 
 public class HHCommonTags {
     public static final TagKey<Item> FRUITS_BLUEBERRY = commonItemTag("fruits/blueberry");
     public static final TagKey<Item> FRUITS_RASPBERRY = commonItemTag("fruits/raspberry");
     public static final TagKey<Item> FRUITS_CHERRY = commonItemTag("fruits/cherry");
+    public static final TagKey<Item> FOODS_PLUM = commonItemTag("foods/plum");
+    public static final TagKey<Item> FOODS_MULBERRY = commonItemTag("foods/mulberry");
+    public static final TagKey<Item> FOODS_CURRANT = commonItemTag("foods/currant");
+    public static final TagKey<Item> FOODS_ORANGE = commonItemTag("foods/orange");
+    public static final TagKey<Item> FOODS_STRAWBERRY = commonItemTag("foods/strawberry");
+    public static final TagKey<Item> FOODS_PASSION_FRUIT = commonItemTag("foods/passion_fruit");
+    public static final TagKey<Item> FOODS_DRAGON_FRUIT = commonItemTag("foods/dragon_fruit");
+    public static final TagKey<Item> FOODS_BANANA = commonItemTag("foods/banana");
+    public static final TagKey<Item> CROPS_BULLET_PEPPER = commonItemTag("crops/bullet_pepper");
+    public static final TagKey<Item> FOODS_CHERRY = commonItemTag("foods/cherry");
     public static final TagKey<Item> FRUITS_GRAPE = commonItemTag("fruits/grape");
     public static final TagKey<Item> CROPS_PEANUT = commonItemTag("crops/peanut");
+    public static final TagKey<Item> CROPS_PEANUT_SHELLED = commonItemTag("crops/peanut/shelled");
     public static final TagKey<Item> CROPS_HOPS = commonItemTag("crops/hops");
     public static final TagKey<Item> CROPS_COTTON = commonItemTag("crops/cotton");
     public static final TagKey<Item> VEGETABLES_CORN = commonItemTag("vegetables/corn");
@@ -48,6 +57,9 @@ public class HHCommonTags {
 
     public static final TagKey<Item> STORAGE_BLOCKS_ITEM_SUGAR = commonItemTag("storage_blocks/sugar");
     public static final TagKey<Block> STORAGE_BLOCKS_SUGAR = commonBlockTag("storage_blocks/sugar");
+
+    public static final TagKey<Item> STORAGE_BLOCKS_ITEM_GROUND_CINNAMON = commonItemTag("storage_blocks/ground_cinnamon");
+    public static final TagKey<Block> STORAGE_BLOCKS_GROUND_CINNAMON = commonBlockTag("storage_blocks/ground_cinnamon");
 
     public static final TagKey<Item> STORAGE_BLOCKS_ITEM_COCOA_BEAN = commonItemTag("storage_blocks/cocoa_bean");
     public static final TagKey<Block> STORAGE_BLOCKS_COCOA_BEAN = commonBlockTag("storage_blocks/cocoa_bean");
@@ -121,11 +133,26 @@ public class HHCommonTags {
 
     public static final TagKey<Item> FOODS_NUT = commonItemTag("foods/nut");
     public static final TagKey<Item> FOODS_CHEESE = commonItemTag("foods/cheese");
+    public static final TagKey<Item> FOODS_GOAT_CHEESE = commonItemTag("foods/goat_cheese");
     public static final TagKey<Item> FOODS_CARAMEL = commonItemTag("foods/caramel");
     public static final TagKey<Item> FOODS_COTTON_CANDY = commonItemTag("foods/cotton_candy");
     public static final TagKey<Item> FOODS_CHOCOLATE = commonItemTag("foods/chocolate");
     public static final TagKey<Item> FOODS_RAISIN = commonItemTag("foods/raisin");
     public static final TagKey<Item> FOODS_POPCORN = commonItemTag("foods/popcorn");
+
+    public static final TagKey<Item> CHOCOLATE_BARS = commonItemTag("chocolate/bar");
+    public static final TagKey<Item> FOODS_CHOCOLATE_BAR = commonItemTag("foods/chocolate_bar");
+    public static final TagKey<Item> DRINKS_SYRUP = commonItemTag("drinks/syrup");
+    public static final TagKey<Item> CHOCOLATE_MILK_BARS = commonItemTag("chocolate/milk/bar");
+    public static final TagKey<Item> SAUSAGES_RAW = commonItemTag("sausage/raw");
+    public static final TagKey<Item> SAUSAGES_COOKED = commonItemTag("sausage/cooked");
+    public static final TagKey<Item> FOODS_RAW_SAUSAGE = commonItemTag("foods/raw_sausage");
+    public static final TagKey<Item> SALTS = commonItemTag("salts");
+    public static final TagKey<Item> FLOUR = commonItemTag("flour");
+    public static final TagKey<Item> BUTTERS = commonItemTag("butters");
+    public static final TagKey<Item> CHEESES = commonItemTag("cheeses");
+    public static final TagKey<Item> CHOCOLATES = commonItemTag("chocolates");
+    public static final TagKey<Item> CARAMEL = commonItemTag("caramel");
 
     public static final TagKey<Item> STORAGE_BLOCKS_ITEM_SALT = commonItemTag("storage_blocks/salt");
     public static final TagKey<Block> STORAGE_BLOCKS_SALT = commonBlockTag("storage_blocks/salt");
@@ -145,10 +172,13 @@ public class HHCommonTags {
     public static final TagKey<Item> DRINKS_ALCOHOL = commonItemTag("drinks/alcohol");
 
     public static final TagKey<Item> DUSTS_SALT = commonItemTag("dusts/salt");
+    public static final TagKey<Item> DUSTS_CINNAMON = commonItemTag("dusts/cinnamon");
+    public static final TagKey<Item> CINNAMON_STICKS = commonItemTag("cinnamon/stick");
 
     public static final TagKey<Item> FLOURS = commonItemTag("flours");
     public static final TagKey<Item> FLOURS_WHEAT = commonItemTag("flours/wheat");
     public static final TagKey<Item> FLOURS_CORN = commonItemTag("flours/corn");
+    public static final TagKey<Item> CORN_MEAL = commonItemTag("corn/meal");
 
     private static TagKey<Block> commonBlockTag(String path) {
         return BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", path));

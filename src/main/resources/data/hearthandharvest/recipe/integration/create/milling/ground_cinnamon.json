@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "hearthandharvest:cinnamon_stick"
+    }
+  ],
+  "processing_time": 150,
+  "results": [
+    {
+      "count": 2,
+      "id": "hearthandharvest:ground_cinnamon"
+    },
+    {
+      "chance": 0.25,
+      "id": "hearthandharvest:ground_cinnamon"
+    }
+  ]
+}

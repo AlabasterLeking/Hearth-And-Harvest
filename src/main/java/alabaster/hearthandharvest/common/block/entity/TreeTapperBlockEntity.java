@@ -9,13 +9,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
-
 
 public class TreeTapperBlockEntity extends HHSyncedBlockEntity {
     public static final int CAPACITY = 1000;
@@ -32,11 +30,7 @@ public class TreeTapperBlockEntity extends HHSyncedBlockEntity {
 
         @Override
         protected void onContentsChanged() {
-            setChanged();
-            if (level != null && !level.isClientSide) {
-                level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
-                level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
-            }
+            onTankChanged();
         }
     };
 
@@ -69,12 +63,4 @@ public class TreeTapperBlockEntity extends HHSyncedBlockEntity {
         super.loadAdditional(tag, registries);
         if (tag.contains("Tank")) tank.readFromNBT(registries, tag.getCompound("Tank"));
     }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = new CompoundTag();
-        tag.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
-        return tag;
-    }
-
 }

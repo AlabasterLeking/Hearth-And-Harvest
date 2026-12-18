@@ -1,19 +1,12 @@
 package alabaster.hearthandharvest;
 
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
-@EventBusSubscriber(modid = HearthAndHarvest.MODID, bus = EventBusSubscriber.Bus.MOD)
 public class Config {
     public static ModConfigSpec COMMON_CONFIG;
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
-    private static final Map<String, ModConfigSpec.BooleanValue> ITEMS = new HashMap<>();
 
     public static ModConfigSpec.DoubleValue TREE_TAPPER_BASE_CHANCE;
     public static ModConfigSpec.IntValue CROW_SPAWN_NUMBER_OF_CROPS;
@@ -39,6 +32,8 @@ public class Config {
     public static ModConfigSpec.BooleanValue GENERATE_LILLIPUT_LANE;
     public static ModConfigSpec.BooleanValue DISABLE_BOTTLE_MILKING;
     public static ModConfigSpec.BooleanValue GRAPE_REQUIRE_FARMLAND;
+    public static ModConfigSpec.IntValue BARK_REGROW_CHANCE;
+    public static ModConfigSpec.BooleanValue FRUIT_SAPLINGS_FROM_LEAVES;
     public static ModConfigSpec.IntValue SCARECROW_ENDERMAN_RADIUS;
     public static ModConfigSpec.BooleanValue SCARECROW_HAUNTED_CROP_DRAIN;
     public static ModConfigSpec.BooleanValue SCARECROW_HAUNTED_SCARE_MOBS;
@@ -54,6 +49,7 @@ public class Config {
     public static ModConfigSpec.IntValue SALT_CAVE_MAX_Y;
     public static ModConfigSpec.IntValue TROUGH_ANIMAL_CAP;
     public static ModConfigSpec.BooleanValue PLAYER_POOP_ENABLED;
+    public static ModConfigSpec.EnumValue<PoopFilter> MANURE_POOP_FILTER;
     public static ModConfigSpec.BooleanValue MANURE_FED_POOP_ENABLED;
     public static ModConfigSpec.BooleanValue MANURE_RANDOM_POOP_ENABLED;
     public static ModConfigSpec.IntValue MANURE_RANDOM_POOP_CHANCE;
@@ -68,13 +64,8 @@ public class Config {
     public static ModConfigSpec.BooleanValue DISABLE_CHICKEN_PLUCKING;
     public static ModConfigSpec.BooleanValue CHICKEN_GLIDING;
     public static ModConfigSpec.IntValue STOMPING_BASIN_SLOT_LIMIT;
-
-    public Config() {
-    }
-
-    @SubscribeEvent
-    static void onLoad(final ModConfigEvent event) {
-    }
+    public static ModConfigSpec.BooleanValue WARMTH_FIRE_HEALING;
+    public static ModConfigSpec.BooleanValue WARMTH_FROM_FIRES;
 
     static {
         TREE_TAPPER_BASE_CHANCE = range("farming.treeTapperBaseChance", 0.5D, 0.0D, 1.0D, "Chance (0.0 - 1.0) per check interval (~2 seconds) for a Tree Tapper to collect sap when on a tappable block.\n" + "Higher values make sap fill faster.");
@@ -97,6 +88,10 @@ public class Config {
 
         GRAPE_REQUIRE_FARMLAND = flag("farming.grapeRequireFarmland", true, "Whether grapes on a trellis require farmland beneath the base of the column to grow and spread.\n" + "Set to false to let grapes grow anywhere, like the Vine and Rose Bush trellis plants.");
 
+        BARK_REGROW_CHANCE = range("farming.barkRegrowChance", 6, 1, 1000, "1-in-N chance on each random tick for a stripped tree log with harvestable bark, like cinnamon, to grow its bark back.\n" + "Higher numbers mean slower regrowth. The default takes about 7 minutes on average");
+
+        FRUIT_SAPLINGS_FROM_LEAVES = flag("farming.fruitSaplingsFromLeaves", true, "Whether oak leaves have a small chance to drop apple saplings and cherry leaves a small chance to drop fruiting cherry saplings.\n" + "Takes effect after a /reload or restart");
+
         SCARECROW_ENDERMAN_RADIUS = range("farming.scarecrowEndermanRadius", 12, 0, 32, "Radius around a scarecrow that calm Endermen get scared away from, teleporting somewhere else. Endermen that are angry at a player aren't affected.\n" + "Setting to 0 disables this");
 
         SCARECROW_HAUNTED_CROP_DRAIN = flag("farming.hauntedScarecrowCropDrain", true, "Whether haunted scarecrows slow down and occasionally wither nearby crops");
@@ -109,9 +104,9 @@ public class Config {
 
         CROW_SPAWN_NUMBER_OF_CROPS = range("crow.crowCropRequirement", 8, 0, 192, "Amount of crops that need to be in an area for a crow to spawn nearby. Used alongside the crowSpawnRadius config to control crow spawning.\n" + "Setting to 0 disables crop-based crow spawning. Crows can still spawn near naturally generated nests unless crow.spawnNearNests is false");
 
-        CROW_SPAWN_RADIUS = range("crow.crowSpawnRadius", 8, 0, 64, "Radius that crows check for crops to be in when trying to spawn. Larger radius means higher changes of spawning.\n" + "Setting to 0 would prevent crow spawning");
+        CROW_SPAWN_RADIUS = range("crow.crowSpawnRadius", 8, 0, 64, "Radius that crows check for crops to be in when trying to spawn. Larger radius means higher chances of spawning.\n" + "Setting to 0 would prevent crow spawning");
 
-        CROW_SCARE_RADIUS = range("crow.crowScareRadius", 6, 0, 64, "Radius that players, villgers, and repelling blocks will be effective towards scaring wild crows.\n" + "Setting to 0 would prevent crows from being scared");
+        CROW_SCARE_RADIUS = range("crow.crowScareRadius", 6, 0, 64, "Radius that players, villagers, and repelling blocks will be effective towards scaring wild crows.\n" + "Setting to 0 would prevent crows from being scared");
 
         CROW_SPAWN_NEAR_NESTS = flag("crow.spawnNearNests", true, "Whether crows can spawn near naturally generated nests without needing nearby crops");
 
@@ -155,6 +150,9 @@ public class Config {
 
         PLAYER_POOP_ENABLED = flag("manure.playerPoopEnabled", true, "Whether players are able to poop using the poop keybind");
 
+        MANURE_POOP_FILTER = BUILDER.comment("Which mobs are allowed to poop.\n" + "BLACKLIST: every animal can poop except those in the #hearthandharvest:does_not_poop entity tag\n" + "WHITELIST: only mobs in the #hearthandharvest:can_poop entity tag can poop")
+                .defineEnum("manure.poopFilter", PoopFilter.BLACKLIST);
+
         MANURE_FED_POOP_ENABLED = flag("manure.fedPoopEnabled", true, "Drop manure after being fed");
 
         MANURE_RANDOM_POOP_ENABLED = flag("manure.randomPoopEnabled", false, "Drop manure randomly over time");
@@ -184,7 +182,16 @@ public class Config {
 
         STOMPING_BASIN_SLOT_LIMIT = range("stompingBasin.slotLimit", 64, 1, 512, "How many items fit in one stomping basin slot. A single basin has one slot, a 2x2 multiblock has four");
 
+        WARMTH_FROM_FIRES = flag("effects.warmthFromFires", true, "Whether players standing near a lit campfire, fire, stove or furnace get the Warmth effect, which wears off shortly after they walk away.\n" + "The blocks that count are in the #hearthandharvest:warmth_sources block tag");
+
+        WARMTH_FIRE_HEALING = flag("effects.warmthFireHealing", true, "Whether the Warmth effect slowly heals you while you're near a lit campfire, fire, stove or furnace.\n" + "The blocks that count are in the #hearthandharvest:warmth_sources block tag");
+
         COMMON_CONFIG = BUILDER.build();
+    }
+
+    public enum PoopFilter {
+        BLACKLIST,
+        WHITELIST
     }
 
     private static ModConfigSpec.BooleanValue flag(String key, boolean defaultValue, String comment) {
@@ -197,13 +204,5 @@ public class Config {
 
     private static ModConfigSpec.DoubleValue range(String key, double defaultValue, double min, double max, String comment) {
         return BUILDER.comment(comment).defineInRange(key, defaultValue, min, max);
-    }
-
-    private static void put(ModConfigSpec.Builder builder, String name) {
-        ITEMS.put(name, builder.define(name, true));
-    }
-
-    private static boolean contains(String item) {
-        return ITEMS.containsKey(item);
     }
 }

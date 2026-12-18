@@ -1,0 +1,33 @@
+{
+	"parent": "minecraft:block/block",
+	"ambientocclusion": false,
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"particle": "hearthandharvest:block/hanging_apple",
+		"fruit": "hearthandharvest:block/hanging_apple"
+	},
+	"elements": [
+		{
+			"from": [7.5, 14, 7.5],
+			"to": [8.5, 16, 8.5],
+			"faces": {
+				"north": {"uv": [14, 11, 15, 13], "texture": "#fruit"},
+				"east": {"uv": [14, 11, 15, 13], "texture": "#fruit"},
+				"south": {"uv": [14, 11, 15, 13], "texture": "#fruit"},
+				"west": {"uv": [14, 11, 15, 13], "texture": "#fruit"}
+			}
+		},
+		{
+			"from": [7, 12, 7],
+			"to": [9, 14, 9],
+			"faces": {
+				"north": {"uv": [12, 0, 14, 2], "texture": "#fruit"},
+				"east": {"uv": [12, 0, 14, 2], "texture": "#fruit"},
+				"south": {"uv": [12, 0, 14, 2], "texture": "#fruit"},
+				"west": {"uv": [12, 0, 14, 2], "texture": "#fruit"},
+				"up": {"uv": [14, 0, 16, 2], "texture": "#fruit"},
+				"down": {"uv": [14, 0, 16, 2], "texture": "#fruit"}
+			}
+		}
+	]
+}

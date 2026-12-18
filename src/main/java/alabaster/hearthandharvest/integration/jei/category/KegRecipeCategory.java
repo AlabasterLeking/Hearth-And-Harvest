@@ -9,6 +9,7 @@ import alabaster.hearthandharvest.common.utilities.HHTextUtils;
 import alabaster.hearthandharvest.integration.jei.HHRecipeTypes;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.drawable.IDrawableAnimated;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -29,9 +30,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import vectorwing.farmersdelight.common.utility.ClientRenderUtils;
 
 import javax.annotation.ParametersAreNonnullByDefault;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -82,8 +81,13 @@ public class KegRecipeCategory implements IRecipeCategory<RecipeHolder<KegRecipe
     }
 
     @Override
-    public IDrawable getBackground() {
-        return this.background;
+    public int getWidth() {
+        return this.background.getWidth();
+    }
+
+    @Override
+    public int getHeight() {
+        return this.background.getHeight();
     }
 
     @Override
@@ -134,6 +138,7 @@ public class KegRecipeCategory implements IRecipeCategory<RecipeHolder<KegRecipe
 
     @Override
     public void draw(RecipeHolder<KegRecipe> holder, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+        background.draw(guiGraphics);
         arrow.draw(guiGraphics, ARROW_X, ARROW_Y);
         timeIcon.draw(guiGraphics, ARROW_X + 3, ARROW_Y - 11);
         if (holder.value().getExperience() > 0) {
@@ -142,14 +147,9 @@ public class KegRecipeCategory implements IRecipeCategory<RecipeHolder<KegRecipe
     }
 
     @Override
-    public List<Component> getTooltipStrings(RecipeHolder<KegRecipe> holder, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
-        if (!ClientRenderUtils.isCursorInsideBounds(ARROW_X - 4, ARROW_Y - 12, 30, 40, mouseX, mouseY)) {
-            return Collections.emptyList();
-        }
-
+    public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<KegRecipe> holder, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
+        if (!ClientRenderUtils.isCursorInsideBounds(ARROW_X - 4, ARROW_Y - 12, 30, 40, mouseX, mouseY)) return;
         KegRecipe recipe = holder.value();
-        List<Component> tooltip = new ArrayList<>();
-
         int fermentTime = recipe.getFermentTime();
         if (fermentTime > 0) {
             tooltip.add(Component.translatable("gui.jei.category.smelting.time.seconds", fermentTime / 20));
@@ -158,6 +158,5 @@ public class KegRecipeCategory implements IRecipeCategory<RecipeHolder<KegRecipe
         if (experience > 0) {
             tooltip.add(Component.translatable("gui.jei.category.smelting.experience", experience));
         }
-        return tooltip;
     }
 }

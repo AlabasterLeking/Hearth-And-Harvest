@@ -1,5 +1,17 @@
 {
   "values": [
-    "hearthandharvest:cherry"
+    "hearthandharvest:cherry",
+    {
+      "id": "#c:foods/cherry",
+      "required": false
+    },
+    {
+      "id": "croptopia:cherry",
+      "required": false
+    },
+    {
+      "id": "vinery:cherry",
+      "required": false
+    }
   ]
 }

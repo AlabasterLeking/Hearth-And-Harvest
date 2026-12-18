@@ -3,7 +3,10 @@ package alabaster.hearthandharvest.data.recipe;
 import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import alabaster.hearthandharvest.common.tag.HHCommonTags;
+import alabaster.hearthandharvest.common.tag.HHModTags;
+import alabaster.hearthandharvest.integration.HHCompat;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -12,6 +15,7 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import vectorwing.farmersdelight.client.recipebook.CookingPotRecipeBookTab;
 import vectorwing.farmersdelight.common.registry.ModItems;
@@ -106,20 +110,90 @@ public class CookingRecipes
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output);
         CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.CHERRY_JAM.get(), 1, SLOW_COOKING, MEDIUM_EXP, HHModItems.JAR.get())
-                .addIngredient(HHModItems.CHERRY.get())
-                .addIngredient(HHModItems.CHERRY.get())
-                .addIngredient(HHModItems.CHERRY.get())
+                .addIngredient(HHCommonTags.FRUITS_CHERRY)
+                .addIngredient(HHCommonTags.FRUITS_CHERRY)
+                .addIngredient(HHCommonTags.FRUITS_CHERRY)
                 .addIngredient(Items.SUGAR)
                 .addIngredient(Items.SUGAR)
                 .addIngredient(Items.SUGAR)
                 .unlockedByItems("has_cherry", HHModItems.CHERRY.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output);
+        CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.PLUM_JAM.get(), 1, SLOW_COOKING, MEDIUM_EXP, HHModItems.JAR.get())
+                .addIngredient(HHCommonTags.FOODS_PLUM)
+                .addIngredient(HHCommonTags.FOODS_PLUM)
+                .addIngredient(HHCommonTags.FOODS_PLUM)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.SUGAR)
+                .unlockedBy("has_plum", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(HHCommonTags.FOODS_PLUM)))
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output.withConditions(new ModLoadedCondition(HHCompat.ENVIRONMENTAL)));
+        CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.CURRANT_JAM.get(), 1, SLOW_COOKING, MEDIUM_EXP, HHModItems.JAR.get())
+                .addIngredient(HHCommonTags.FOODS_CURRANT)
+                .addIngredient(HHCommonTags.FOODS_CURRANT)
+                .addIngredient(HHCommonTags.FOODS_CURRANT)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.SUGAR)
+                .unlockedBy("has_currant", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(HHCommonTags.FOODS_CURRANT)))
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output.withConditions(new ModLoadedCondition(HHCompat.ATMOSPHERIC)));
+        CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.ORANGE_MARMALADE.get(), 1, SLOW_COOKING, MEDIUM_EXP, HHModItems.JAR.get())
+                .addIngredient(HHModTags.ORANGES)
+                .addIngredient(HHModTags.ORANGES)
+                .addIngredient(HHModTags.ORANGES)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.SUGAR)
+                .unlockedBy("has_orange", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(HHModTags.ORANGES)))
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output.withConditions(new ModLoadedCondition(HHCompat.ATMOSPHERIC)));
+        CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.STRAWBERRY_JAM.get(), 1, SLOW_COOKING, MEDIUM_EXP, HHModItems.JAR.get())
+                .addIngredient(HHCommonTags.FOODS_STRAWBERRY)
+                .addIngredient(HHCommonTags.FOODS_STRAWBERRY)
+                .addIngredient(HHCommonTags.FOODS_STRAWBERRY)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.SUGAR)
+                .unlockedBy("has_strawberry", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(HHCommonTags.FOODS_STRAWBERRY)))
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output.withConditions(new ModLoadedCondition(HHCompat.NEAPOLITAN)));
+        CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.PASSION_FRUIT_JAM.get(), 1, SLOW_COOKING, MEDIUM_EXP, HHModItems.JAR.get())
+                .addIngredient(HHCommonTags.FOODS_PASSION_FRUIT)
+                .addIngredient(HHCommonTags.FOODS_PASSION_FRUIT)
+                .addIngredient(HHCommonTags.FOODS_PASSION_FRUIT)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.SUGAR)
+                .unlockedBy("has_passion_fruit", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(HHCommonTags.FOODS_PASSION_FRUIT)))
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output.withConditions(new ModLoadedCondition(HHCompat.ATMOSPHERIC)));
+        CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.DRAGON_FRUIT_JAM.get(), 1, SLOW_COOKING, MEDIUM_EXP, HHModItems.JAR.get())
+                .addIngredient(HHCommonTags.FOODS_DRAGON_FRUIT)
+                .addIngredient(HHCommonTags.FOODS_DRAGON_FRUIT)
+                .addIngredient(HHCommonTags.FOODS_DRAGON_FRUIT)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.SUGAR)
+                .unlockedBy("has_dragon_fruit", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(HHCommonTags.FOODS_DRAGON_FRUIT)))
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output.withConditions(new ModLoadedCondition(HHCompat.ATMOSPHERIC)));
+        CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.BANANA_JAM.get(), 1, SLOW_COOKING, MEDIUM_EXP, HHModItems.JAR.get())
+                .addIngredient(HHCommonTags.FOODS_BANANA)
+                .addIngredient(HHCommonTags.FOODS_BANANA)
+                .addIngredient(HHCommonTags.FOODS_BANANA)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.SUGAR)
+                .unlockedBy("has_banana", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(HHCommonTags.FOODS_BANANA)))
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output.withConditions(new ModLoadedCondition(HHCompat.NEAPOLITAN)));
 
         CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.PEANUT_BUTTER.get(), 1, SLOW_COOKING, MEDIUM_EXP, HHModItems.JAR.get())
-                .addIngredient(HHModItems.PEANUT.get())
-                .addIngredient(HHModItems.PEANUT.get())
-                .addIngredient(HHModItems.PEANUT.get())
+                .addIngredient(HHCommonTags.CROPS_PEANUT)
+                .addIngredient(HHCommonTags.CROPS_PEANUT)
+                .addIngredient(HHCommonTags.CROPS_PEANUT)
                 .addIngredient(HHCommonTags.DUSTS_SALT)
                 .addIngredient(Items.SUGAR)
                 .addIngredient(Items.SUGAR)
@@ -168,7 +242,7 @@ public class CookingRecipes
         CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.MASHED_POTATOES.get(), 1, NORMAL_COOKING, MEDIUM_EXP, Items.BOWL)
                 .addIngredient(Items.POTATO)
                 .addIngredient(Items.POTATO)
-                .addIngredient(HHModItems.BUTTER.get())
+                .addIngredient(HHCommonTags.BUTTER)
                 .addIngredient(HHCommonTags.DUSTS_SALT)
                 .addIngredient(Tags.Items.DRINKS_MILK)
                 .unlockedByItems("has_potato", Items.POTATO)
@@ -178,27 +252,35 @@ public class CookingRecipes
                 .addIngredient(ModItems.RAW_PASTA.get())
                 .addIngredient(HHCommonTags.DUSTS_SALT)
                 .addIngredient(Tags.Items.DRINKS_MILK)
-                .addIngredient(HHModItems.BUTTER.get())
+                .addIngredient(HHCommonTags.BUTTER)
                 .addIngredient(HHCommonTags.FOODS_CHEESE)
                 .unlockedByItems("has_pasta", ModItems.RAW_PASTA.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output);
         CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.PANCAKE.get(), 2, FAST_COOKING, SMALL_EXP)
                 .addIngredient(HHModItems.BATTER.get())
-                .addIngredient(HHModItems.BUTTER.get())
+                .addIngredient(HHCommonTags.BUTTER)
                 .unlockedByItems("has_batter", HHModItems.BATTER.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output);
         CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.WAFFLE.get(), 1, FAST_COOKING, SMALL_EXP)
                 .addIngredient(HHModItems.BATTER.get())
-                .addIngredient(HHModItems.SYRUP_BOTTLE.get())
+                .addIngredient(HHCommonTags.DRINKS_SYRUP)
                 .unlockedByItems("has_batter", HHModItems.BATTER.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output);
         CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.CROISSANT.get(), 1, NORMAL_COOKING, SMALL_EXP)
                 .addIngredient(ModItems.WHEAT_DOUGH.get())
-                .addIngredient(HHModItems.BUTTER.get())
+                .addIngredient(HHCommonTags.BUTTER)
                 .unlockedByItems("has_butter", HHModItems.BUTTER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output);
+        CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.CINNAMON_ROLL.get(), 2, NORMAL_COOKING, SMALL_EXP)
+                .addIngredient(ModItems.WHEAT_DOUGH.get())
+                .addIngredient(HHCommonTags.BUTTER)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(HHCommonTags.DUSTS_CINNAMON)
+                .unlockedByItems("has_ground_cinnamon", HHModItems.GROUND_CINNAMON.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output);
         CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.BISCUITS_AND_GRAVY.get(), 1, NORMAL_COOKING, MEDIUM_EXP, Items.BOWL)
@@ -213,10 +295,34 @@ public class CookingRecipes
                 .addIngredient(ModItems.APPLE_CIDER.get())
                 .addIngredient(HHModItems.COOKING_OIL.get())
                 .addIngredient(HHCommonTags.DUSTS_SALT)
-                .addIngredient(Items.EGG)
+                .addIngredient(Tags.Items.EGGS)
                 .addIngredient(Items.SUGAR)
                 .unlockedByItems("has_apple_cider", ModItems.APPLE_CIDER.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output);
+        CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.EGGNOG.get(), 1, NORMAL_COOKING, SMALL_EXP, Items.GLASS_BOTTLE)
+                .addIngredient(Tags.Items.DRINKS_MILK)
+                .addIngredient(Tags.Items.EGGS)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(HHCommonTags.DUSTS_CINNAMON)
+                .unlockedByItems("has_ground_cinnamon", HHModItems.GROUND_CINNAMON.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output);
+        CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.MULLED_WINE.get(), 4, NORMAL_COOKING, MEDIUM_EXP, Items.GLASS_BOTTLE)
+                .addIngredient(HHModItems.RED_GRAPE_WINE.get())
+                .addIngredient(HHCommonTags.CINNAMON_STICKS)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.APPLE)
+                .unlockedByItems("has_red_grape_wine", HHModItems.RED_GRAPE_WINE.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
+                .save(output);
+        CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.MULLED_CIDER.get(), 4, NORMAL_COOKING, MEDIUM_EXP, Items.GLASS_BOTTLE)
+                .addIngredient(HHModItems.HARD_CIDER.get())
+                .addIngredient(HHCommonTags.CINNAMON_STICKS)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(Items.APPLE)
+                .unlockedByItems("has_hard_cider", HHModItems.HARD_CIDER.get())
+                .setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
                 .save(output);
         CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.POPCORN.get(), 4, FAST_COOKING, SMALL_EXP)
                 .addIngredient(HHModItems.CORN_KERNELS.get(), 2)
@@ -228,16 +334,16 @@ public class CookingRecipes
         CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.CANDY_CORN.get(), 4, FAST_COOKING, SMALL_EXP)
                 .addIngredient(HHModItems.CORN_KERNELS.get())
                 .addIngredient(Items.ORANGE_DYE)
-                .addIngredient(HHModItems.SYRUP_BOTTLE.get())
+                .addIngredient(HHCommonTags.DRINKS_SYRUP)
                 .addIngredient(Items.SUGAR)
                 .unlockedByItems("has_corn_kernels", HHModItems.CORN_KERNELS.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output);
         CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.CORN_BREAD.get(), 1, SLOW_COOKING, MEDIUM_EXP)
-                .addIngredient(HHModItems.CORN_MEAL.get())
-                .addIngredient(HHModItems.CORN_MEAL.get())
+                .addIngredient(HHCommonTags.FLOURS_CORN)
+                .addIngredient(HHCommonTags.FLOURS_CORN)
                 .addIngredient(HHCommonTags.DUSTS_SALT)
-                .addIngredient(Items.EGG)
+                .addIngredient(Tags.Items.EGGS)
                 .addIngredient(Tags.Items.DRINKS_MILK)
                 .unlockedByItems("has_corn_meal", HHModItems.CORN_MEAL.get())
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
@@ -267,8 +373,16 @@ public class CookingRecipes
         CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.GLAZED_CARROTS.get(), 1, NORMAL_COOKING, MEDIUM_EXP, Items.BOWL)
                 .addIngredient(Items.CARROT)
                 .addIngredient(Items.CARROT)
-                .addIngredient(HHModItems.SYRUP_BOTTLE.get())
+                .addIngredient(HHCommonTags.DRINKS_SYRUP)
                 .unlockedByItems("has_carrot", Items.CARROT)
+                .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
+                .save(output);
+        CookingPotRecipeBuilder.cookingPotRecipe(HHModItems.APPLESAUCE.get(), 1, NORMAL_COOKING, SMALL_EXP, Items.BOWL)
+                .addIngredient(Items.APPLE)
+                .addIngredient(Items.APPLE)
+                .addIngredient(Items.SUGAR)
+                .addIngredient(HHCommonTags.DUSTS_CINNAMON)
+                .unlockedByItems("has_apple", Items.APPLE)
                 .setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
                 .save(output);
     }

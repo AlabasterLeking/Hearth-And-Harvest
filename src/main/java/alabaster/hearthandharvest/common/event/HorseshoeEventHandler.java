@@ -10,7 +10,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -22,15 +21,17 @@ public class HorseshoeEventHandler {
     public static final ResourceLocation SPEED_MODIFIER_ID =
             ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "horseshoe_speed");
 
+    public static ItemStack getHorseshoe(AbstractHorse horse) {
+        return horse.hasData(HHModAttachments.HORSESHOE_ITEM) ? horse.getData(HHModAttachments.HORSESHOE_ITEM) : ItemStack.EMPTY;
+    }
+
     @SubscribeEvent
     public static void onEntityTick(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof AbstractHorse horse)) return;
         if (horse.level().isClientSide()) return;
 
         AttributeInstance speedAttr = horse.getAttribute(Attributes.MOVEMENT_SPEED);
-        boolean shod = !horse.getData(HHModAttachments.HORSESHOE_ITEM).isEmpty();
-
-        if (!shod) {
+        if (getHorseshoe(horse).isEmpty()) {
             if (speedAttr != null && speedAttr.hasModifier(SPEED_MODIFIER_ID))
                 speedAttr.removeModifier(SPEED_MODIFIER_ID);
             return;
@@ -39,29 +40,28 @@ public class HorseshoeEventHandler {
         if (!horse.hasEffect(MobEffects.FIRE_RESISTANCE))
             horse.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0, false, false));
 
-        if (speedAttr != null) {
-            BlockState below = horse.level().getBlockState(horse.blockPosition().below());
-            float factor = below.getBlock().getSpeedFactor();
-            if (factor < 1.0f && horse.onGround()) {
-                speedAttr.addOrUpdateTransientModifier(new AttributeModifier(
-                        SPEED_MODIFIER_ID,
-                        (1.0f / factor) - 1.0f,
-                        AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-                ));
-            } else {
-                if (speedAttr.hasModifier(SPEED_MODIFIER_ID))
-                    speedAttr.removeModifier(SPEED_MODIFIER_ID);
-            }
+        if (speedAttr == null) return;
+        double bonus = 0.0D;
+        if (horse.onGround()) {
+            float factor = horse.level().getBlockState(horse.blockPosition().below()).getBlock().getSpeedFactor();
+            if (factor < 1.0f) bonus = (1.0f / factor) - 1.0f;
+        }
+        AttributeModifier current = speedAttr.getModifier(SPEED_MODIFIER_ID);
+        if (bonus > 0.0D) {
+            if (current == null || current.amount() != bonus)
+                speedAttr.addOrUpdateTransientModifier(new AttributeModifier(SPEED_MODIFIER_ID, bonus, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        } else if (current != null) {
+            speedAttr.removeModifier(SPEED_MODIFIER_ID);
         }
     }
 
     @SubscribeEvent
     public static void onLivingDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof AbstractHorse horse)) return;
-        ItemStack shoe = horse.getData(HHModAttachments.HORSESHOE_ITEM);
+        ItemStack shoe = getHorseshoe(horse);
         if (shoe.isEmpty()) return;
         if (horse.level().isClientSide()) return;
         horse.spawnAtLocation(shoe.copy());
-        horse.setData(HHModAttachments.HORSESHOE_ITEM, ItemStack.EMPTY);
+        horse.removeData(HHModAttachments.HORSESHOE_ITEM);
     }
 }

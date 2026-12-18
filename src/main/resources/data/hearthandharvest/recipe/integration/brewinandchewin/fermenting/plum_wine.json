@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "environmental"
+    }
+  ],
+  "type": "brewinandchewin:fermenting",
+  "experience": 1.0,
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "tag": "#c:water"
+    },
+    "unit": "millibuckets"
+  },
+  "ingredients": [
+    {
+      "tag": "c:foods/plum"
+    },
+    {
+      "tag": "c:foods/plum"
+    },
+    {
+      "tag": "c:foods/plum"
+    },
+    []
+  ],
+  "result": {
+    "amount": 1000,
+    "id": "hearthandharvest:plum_wine"
+  },
+  "unit": "millibuckets"
+}

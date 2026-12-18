@@ -8,11 +8,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.components.ImageButton;
-import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
-import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -20,17 +15,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ClickType;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 
 import java.util.List;
-import java.util.function.BooleanSupplier;
 
-public class KegGUI extends AbstractContainerScreen<KegMenu> implements RecipeUpdateListener {
+public class KegGUI extends HHRecipeBookScreen<KegMenu> {
     private static final ResourceLocation BACKGROUND = ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "textures/gui/keg_gui.png");
 
     private static final int INPUT_TANK_X = 8;
@@ -58,37 +50,17 @@ public class KegGUI extends AbstractContainerScreen<KegMenu> implements RecipeUp
     private static final int MODE_BUTTON_WIDTH = 38;
     private static final int MODE_BUTTON_HEIGHT = 18;
 
-    private static final int RECIPE_BUTTON_X = 78;
-    private static final int RECIPE_BUTTON_Y = 66;
-    private static final WidgetSprites RECIPE_BUTTON = new WidgetSprites(
-            ResourceLocation.withDefaultNamespace("recipe_book/button"),
-            ResourceLocation.withDefaultNamespace("recipe_book/button_highlighted"));
-
-    private final KegRecipeBookComponent recipeBookComponent = new KegRecipeBookComponent();
-    private boolean widthTooNarrow;
     private Button modeButton;
 
     public KegGUI(KegMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title);
+        super(menu, inventory, title, new KegRecipeBookComponent(), 78, 66);
         this.imageWidth = 176;
         this.imageHeight = 184;
         this.inventoryLabelY = this.imageHeight - 94;
     }
 
     @Override
-    protected void init() {
-        super.init();
-        this.widthTooNarrow = this.width < 379;
-        this.recipeBookComponent.init(this.width, this.height, this.minecraft, this.widthTooNarrow, this.menu);
-        this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
-        this.addRenderableWidget(new RecipeBookToggle(this.leftPos + RECIPE_BUTTON_X, this.topPos + RECIPE_BUTTON_Y, this.recipeBookComponent::isVisible, button -> {
-            this.recipeBookComponent.toggleVisibility();
-            this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
-            button.setPosition(this.leftPos + RECIPE_BUTTON_X, this.topPos + RECIPE_BUTTON_Y);
-            if (this.modeButton != null) {
-                this.modeButton.setPosition(this.leftPos + MODE_BUTTON_X, this.topPos + MODE_BUTTON_Y);
-            }
-        }));
+    protected void initWidgets() {
         this.modeButton = this.addRenderableWidget(Button.builder(modeLabel(), button -> {
                     if (this.minecraft != null && this.minecraft.gameMode != null) {
                         this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, KegMenu.MODE_BUTTON_ID);
@@ -96,11 +68,15 @@ public class KegGUI extends AbstractContainerScreen<KegMenu> implements RecipeUp
                 })
                 .bounds(this.leftPos + MODE_BUTTON_X, this.topPos + MODE_BUTTON_Y, MODE_BUTTON_WIDTH, MODE_BUTTON_HEIGHT)
                 .build());
-        this.addWidget(this.recipeBookComponent);
-        this.setInitialFocus(this.recipeBookComponent);
-
         if (this.minecraft != null) {
             this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(HHModSounds.KEG_OPEN.get(), 0.8F, 0.5F));
+        }
+    }
+
+    @Override
+    protected void onScreenMoved() {
+        if (this.modeButton != null) {
+            this.modeButton.setPosition(this.leftPos + MODE_BUTTON_X, this.topPos + MODE_BUTTON_Y);
         }
     }
 
@@ -118,20 +94,14 @@ public class KegGUI extends AbstractContainerScreen<KegMenu> implements RecipeUp
             this.modeButton.setMessage(modeLabel());
             this.modeButton.setTooltip(Tooltip.create(modeTooltip()));
         }
-        if (this.recipeBookComponent.isVisible() && this.widthTooNarrow) {
-            this.renderBackground(gui, mouseX, mouseY, partialTick);
-            this.recipeBookComponent.render(gui, mouseX, mouseY, partialTick);
-        } else {
-            this.renderBackground(gui, mouseX, mouseY, partialTick);
-            super.render(gui, mouseX, mouseY, partialTick);
-            this.recipeBookComponent.render(gui, mouseX, mouseY, partialTick);
-            this.recipeBookComponent.renderGhostRecipe(gui, this.leftPos, this.topPos, false, partialTick);
-        }
+        super.render(gui, mouseX, mouseY, partialTick);
+    }
+
+    @Override
+    protected void renderExtras(GuiGraphics gui, int mouseX, int mouseY) {
         this.renderTankTooltip(gui, mouseX, mouseY, INPUT_TANK_X, this.menu.blockEntity.getInputTank());
         this.renderTankTooltip(gui, mouseX, mouseY, OUTPUT_TANK_X, this.menu.blockEntity.getOutputTank());
         this.renderProgressTooltip(gui, mouseX, mouseY);
-        this.renderTooltip(gui, mouseX, mouseY);
-        this.recipeBookComponent.renderTooltip(gui, this.leftPos, this.topPos, mouseX, mouseY);
     }
 
     @Override
@@ -152,43 +122,6 @@ public class KegGUI extends AbstractContainerScreen<KegMenu> implements RecipeUp
             case 3 -> Component.translatable("gui.hearthandharvest.keg.container_output_slot");
             default -> null;
         };
-    }
-
-    @Override
-    protected void containerTick() {
-        super.containerTick();
-        this.recipeBookComponent.tick();
-    }
-
-    @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int buttonId) {
-        if (this.recipeBookComponent.mouseClicked(mouseX, mouseY, buttonId)) {
-            this.setFocused(this.recipeBookComponent);
-            return true;
-        }
-        return this.widthTooNarrow && this.recipeBookComponent.isVisible() || super.mouseClicked(mouseX, mouseY, buttonId);
-    }
-
-    @Override
-    protected boolean hasClickedOutside(double mouseX, double mouseY, int x, int y, int buttonIdx) {
-        boolean outside = mouseX < (double) x || mouseY < (double) y || mouseX >= (double) (x + this.imageWidth) || mouseY >= (double) (y + this.imageHeight);
-        return outside && this.recipeBookComponent.hasClickedOutside(mouseX, mouseY, this.leftPos, this.topPos, this.imageWidth, this.imageHeight, buttonIdx);
-    }
-
-    @Override
-    protected void slotClicked(Slot slot, int mouseX, int mouseY, ClickType clickType) {
-        super.slotClicked(slot, mouseX, mouseY, clickType);
-        this.recipeBookComponent.slotClicked(slot);
-    }
-
-    @Override
-    public void recipesUpdated() {
-        this.recipeBookComponent.recipesUpdated();
-    }
-
-    @Override
-    public RecipeBookComponent getRecipeBookComponent() {
-        return this.recipeBookComponent;
     }
 
     @Override
@@ -314,22 +247,5 @@ public class KegGUI extends AbstractContainerScreen<KegMenu> implements RecipeUp
     protected void renderLabels(GuiGraphics gui, int mouseX, int mouseY) {
         gui.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0x404040, false);
         gui.drawString(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, 0x404040, false);
-    }
-
-    private static class RecipeBookToggle extends ImageButton {
-        private static final ResourceLocation CLOSED = ResourceLocation.withDefaultNamespace("recipe_book/button");
-        private static final ResourceLocation OPEN = ResourceLocation.withDefaultNamespace("recipe_book/button_highlighted");
-
-        private final BooleanSupplier bookOpen;
-
-        RecipeBookToggle(int x, int y, BooleanSupplier bookOpen, OnPress onPress) {
-            super(x, y, 20, 18, RECIPE_BUTTON, onPress);
-            this.bookOpen = bookOpen;
-        }
-
-        @Override
-        public void renderWidget(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
-            gui.blitSprite(this.bookOpen.getAsBoolean() ? OPEN : CLOSED, this.getX(), this.getY(), this.width, this.height);
-        }
     }
 }

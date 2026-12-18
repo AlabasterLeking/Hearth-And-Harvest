@@ -344,6 +344,18 @@ public class KegBlock extends BaseEntityBlock {
         return true;
     }
 
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof KegBlockEntity keg)) return 0;
+        KegBlockEntity controller = keg.controller();
+        return controller == null ? 0 : controller.getComparatorOutput();
+    }
+
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

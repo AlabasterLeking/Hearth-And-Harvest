@@ -16,6 +16,8 @@ import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.registry.HHModDataComponents;
 import alabaster.hearthandharvest.common.registry.HHModBlocks;
 import alabaster.hearthandharvest.common.registry.HHModItems;
+import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.advancements.critereon.EnterBlockTrigger;
 import alabaster.hearthandharvest.common.tag.HHCommonTags;
 import alabaster.hearthandharvest.common.tag.HHModTags;
 import alabaster.hearthandharvest.data.builder.ShapelessRemainderRecipeBuilder;
@@ -33,11 +35,9 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import vectorwing.farmersdelight.common.registry.ModItems;
-import vectorwing.farmersdelight.common.tag.CommonTags;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
 public class CraftingRecipes
@@ -266,6 +266,11 @@ public class CraftingRecipes
                 .requires(HHModItems.WARPED_HALF_CABINET.get())
                 .unlockedBy("has_warped_half_cabinet", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.WARPED_HALF_CABINET.get()))
                 .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "warped_cabinet_from_halves"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, HHModItems.CINNAMON_CABINET.get(), 1)
+                .requires(HHModItems.CINNAMON_HALF_CABINET.get())
+                .requires(HHModItems.CINNAMON_HALF_CABINET.get())
+                .unlockedBy("has_cinnamon_half_cabinet", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.CINNAMON_HALF_CABINET.get()))
+                .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "cinnamon_cabinet_from_halves"));
 
         // Half-Cabinets
         ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, HHModItems.OAK_HALF_CABINET.get(), 2)
@@ -323,6 +328,11 @@ public class CraftingRecipes
                 .requires(ModItems.WARPED_CABINET.get())
                 .unlockedBy("has_warped_cabinet", InventoryChangeTrigger.TriggerInstance.hasItems(ModItems.WARPED_CABINET.get()))
                 .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "warped_cabinet_into_halves"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, HHModItems.CINNAMON_HALF_CABINET.get(), 2)
+                .requires(HHModItems.CINNAMON_CABINET.get())
+                .requires(HHModItems.CINNAMON_CABINET.get())
+                .unlockedBy("has_cinnamon_cabinet", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.CINNAMON_CABINET.get()))
+                .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "cinnamon_cabinet_into_halves"));
 
         // Bottle Racks
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, HHModBlocks.OAK_BOTTLE_RACK.get())
@@ -412,6 +422,128 @@ public class CraftingRecipes
                 .define('S', Items.STICK)
                 .define('H', Blocks.WARPED_SLAB)
                 .unlockedBy("has_stick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.STICK))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, HHModBlocks.CINNAMON_BOTTLE_RACK.get())
+                .pattern("HSH")
+                .pattern("SSS")
+                .pattern("HSH")
+                .define('S', Items.STICK)
+                .define('H', HHModItems.CINNAMON_SLAB.get())
+                .unlockedBy("has_stick", InventoryChangeTrigger.TriggerInstance.hasItems(Items.STICK))
+                .save(output);
+
+        // Fruit Tree Logs
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.OAK_PLANKS, 2)
+                .requires(Ingredient.of(HHModItems.APPLE_LOG.get(), HHModItems.STRIPPED_APPLE_LOG.get()))
+                .group("planks")
+                .unlockedBy("has_logs", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.APPLE_LOG.get()))
+                .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "oak_planks_from_apple_log"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Items.CHERRY_PLANKS, 2)
+                .requires(Ingredient.of(HHModItems.FRUITING_CHERRY_LOG.get(), HHModItems.STRIPPED_FRUITING_CHERRY_LOG.get()))
+                .group("planks")
+                .unlockedBy("has_logs", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.FRUITING_CHERRY_LOG.get()))
+                .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "cherry_planks_from_fruiting_cherry_log"));
+
+        // Cinnamon Wood
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, HHModItems.CINNAMON_PLANKS.get(), 2)
+                .requires(HHModTags.CINNAMON_LOG_ITEMS)
+                .group("planks")
+                .unlockedBy("has_logs", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(HHModTags.CINNAMON_LOG_ITEMS)))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, HHModItems.CINNAMON_STAIRS.get(), 4)
+                .pattern("#  ")
+                .pattern("## ")
+                .pattern("###")
+                .define('#', HHModItems.CINNAMON_PLANKS.get())
+                .group("wooden_stairs")
+                .unlockedBy("has_planks", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.CINNAMON_PLANKS.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, HHModItems.CINNAMON_SLAB.get(), 6)
+                .pattern("###")
+                .define('#', HHModItems.CINNAMON_PLANKS.get())
+                .group("wooden_slab")
+                .unlockedBy("has_planks", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.CINNAMON_PLANKS.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, HHModItems.CINNAMON_FENCE.get(), 3)
+                .pattern("W#W")
+                .pattern("W#W")
+                .define('W', HHModItems.CINNAMON_PLANKS.get())
+                .define('#', Items.STICK)
+                .group("wooden_fence")
+                .unlockedBy("has_planks", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.CINNAMON_PLANKS.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, HHModItems.CINNAMON_FENCE_GATE.get())
+                .pattern("#W#")
+                .pattern("#W#")
+                .define('W', HHModItems.CINNAMON_PLANKS.get())
+                .define('#', Items.STICK)
+                .group("wooden_fence_gate")
+                .unlockedBy("has_planks", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.CINNAMON_PLANKS.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, HHModItems.CINNAMON_DOOR.get(), 3)
+                .pattern("##")
+                .pattern("##")
+                .pattern("##")
+                .define('#', HHModItems.CINNAMON_PLANKS.get())
+                .group("wooden_door")
+                .unlockedBy("has_planks", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.CINNAMON_PLANKS.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, HHModItems.CINNAMON_TRAPDOOR.get(), 2)
+                .pattern("###")
+                .pattern("###")
+                .define('#', HHModItems.CINNAMON_PLANKS.get())
+                .group("wooden_trapdoor")
+                .unlockedBy("has_planks", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.CINNAMON_PLANKS.get()))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, HHModItems.CINNAMON_BUTTON.get())
+                .requires(HHModItems.CINNAMON_PLANKS.get())
+                .group("wooden_button")
+                .unlockedBy("has_planks", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.CINNAMON_PLANKS.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, HHModItems.CINNAMON_PRESSURE_PLATE.get())
+                .pattern("##")
+                .define('#', HHModItems.CINNAMON_PLANKS.get())
+                .group("wooden_pressure_plate")
+                .unlockedBy("has_planks", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.CINNAMON_PLANKS.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, HHModItems.CINNAMON_SIGN.get(), 3)
+                .pattern("###")
+                .pattern("###")
+                .pattern(" X ")
+                .define('#', HHModItems.CINNAMON_PLANKS.get())
+                .define('X', Items.STICK)
+                .group("wooden_sign")
+                .unlockedBy("has_planks", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.CINNAMON_PLANKS.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, HHModItems.CINNAMON_HANGING_SIGN.get(), 6)
+                .pattern("X X")
+                .pattern("###")
+                .pattern("###")
+                .define('#', HHModItems.STRIPPED_CINNAMON_LOG.get())
+                .define('X', Items.CHAIN)
+                .group("hanging_sign")
+                .unlockedBy("has_stripped_logs", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.STRIPPED_CINNAMON_LOG.get()))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, HHModItems.CINNAMON_BOAT.get())
+                .pattern("# #")
+                .pattern("###")
+                .define('#', HHModItems.CINNAMON_PLANKS.get())
+                .group("boat")
+                .unlockedBy("in_water", EnterBlockTrigger.TriggerInstance.entersBlock(Blocks.WATER))
+                .save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, HHModItems.CINNAMON_CHEST_BOAT.get())
+                .requires(Blocks.CHEST)
+                .requires(HHModItems.CINNAMON_BOAT.get())
+                .group("chest_boat")
+                .unlockedBy("has_boat", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(ItemTags.BOATS)))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, HHModItems.CINNAMON_CABINET.get())
+                .pattern("___")
+                .pattern("D D")
+                .pattern("___")
+                .define('_', HHModItems.CINNAMON_SLAB.get())
+                .define('D', HHModItems.CINNAMON_TRAPDOOR.get())
+                .unlockedBy("has_trapdoor", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.CINNAMON_TRAPDOOR.get()))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, HHModBlocks.CRATE.get(), 2)
@@ -506,6 +638,7 @@ public class CraftingRecipes
         pack(output, RecipeCategory.BUILDING_BLOCKS, HHModItems.CORN_HUSK_BUNDLE.get(), HHModItems.CORN_HUSK.get());
         packTag(output, RecipeCategory.BUILDING_BLOCKS, HHModItems.SALT_BAG.get(), HHCommonTags.DUSTS_SALT, HHModItems.SALT.get());
         pack(output, RecipeCategory.BUILDING_BLOCKS, HHModItems.SUGAR_BAG.get(), Items.SUGAR);
+        pack(output, RecipeCategory.BUILDING_BLOCKS, HHModItems.GROUND_CINNAMON_BAG.get(), HHModItems.GROUND_CINNAMON.get());
         pack(output, RecipeCategory.BUILDING_BLOCKS, HHModItems.COCOA_BEAN_BAG.get(), Items.COCOA_BEANS);
         pack(output, RecipeCategory.BUILDING_BLOCKS, HHModItems.GUNPOWDER_BAG.get(), Items.GUNPOWDER);
         pack(output, RecipeCategory.BUILDING_BLOCKS, HHModItems.FLOUR_BAG.get(), HHModItems.FLOUR.get());
@@ -781,6 +914,7 @@ public class CraftingRecipes
         unpack(output, RecipeCategory.MISC, HHModItems.CORN_HUSK.get(), HHModItems.CORN_HUSK_BUNDLE.get(), "corn_husk_from_bundle");
         unpack(output, RecipeCategory.FOOD, HHModItems.SALT.get(), HHModItems.SALT_BAG.get(), "salt_from_bag");
         unpack(output, RecipeCategory.FOOD, Items.SUGAR, HHModItems.SUGAR_BAG.get(), "sugar_from_bag");
+        unpack(output, RecipeCategory.FOOD, HHModItems.GROUND_CINNAMON.get(), HHModItems.GROUND_CINNAMON_BAG.get(), "ground_cinnamon_from_bag");
         unpack(output, RecipeCategory.FOOD, Items.COCOA_BEANS, HHModItems.COCOA_BEAN_BAG.get(), "cocoa_bean_from_bag");
         unpack(output, RecipeCategory.MISC, Items.GUNPOWDER, HHModItems.GUNPOWDER_BAG.get(), "gunpowder_from_bag");
         unpack(output, RecipeCategory.MISC, HHModItems.MANURE.get(), HHModItems.MANURE_BAG.get(), "manure_from_bag");
@@ -792,6 +926,15 @@ public class CraftingRecipes
         unpack(output, RecipeCategory.FOOD, Items.RED_MUSHROOM, HHModItems.RED_MUSHROOM_CRATE.get(), "red_mushroom_from_crate");
         unpack(output, RecipeCategory.FOOD, Items.CRIMSON_FUNGUS, HHModItems.CRIMSON_FUNGUS_CRATE.get(), "crimson_fungus_from_crate");
         unpack(output, RecipeCategory.FOOD, Items.WARPED_FUNGUS, HHModItems.WARPED_FUNGUS_CRATE.get(), "warped_fungus_from_crate");
+
+        dyeFromFlower(output, Items.YELLOW_DYE, HHModItems.YELLOW_MUM.get());
+        dyeFromFlower(output, Items.ORANGE_DYE, HHModItems.ORANGE_MUM.get());
+        dyeFromFlower(output, Items.RED_DYE, HHModItems.RED_MUM.get());
+        dyeFromFlower(output, Items.BLUE_DYE, HHModItems.BLUE_MUM.get());
+        dyeFromFlower(output, Items.LIGHT_BLUE_DYE, HHModItems.LIGHT_BLUE_MUM.get());
+        dyeFromFlower(output, Items.PURPLE_DYE, HHModItems.PURPLE_MUM.get());
+        dyeFromFlower(output, Items.PINK_DYE, HHModItems.PINK_MUM.get());
+        dyeFromFlower(output, Items.WHITE_DYE, HHModItems.WHITE_MUM.get());
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.STRING, 2)
                 .requires(HHCommonTags.CROPS_COTTON)
@@ -830,7 +973,7 @@ public class CraftingRecipes
                 .save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, HHModItems.SMORE.get(), 1)
                 .requires(HHModItems.ROASTED_MARSHMALLOW_STICK.get())
-                .requires(HHModItems.CHOCOLATE_BAR.get())
+                .requires(HHCommonTags.FOODS_CHOCOLATE)
                 .requires(Items.COOKIE)
                 .requires(Items.COOKIE)
                 .unlockedBy("has_roasted_marshmallow", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.ROASTED_MARSHMALLOW_STICK.get()))
@@ -873,7 +1016,7 @@ public class CraftingRecipes
                 .define('W', HHModItems.BATTER.get())
                 .define('S', Items.SUGAR)
                 .define('R', HHCommonTags.FRUITS_RASPBERRY)
-                .define('B', HHModItems.BUTTER.get())
+                .define('B', HHCommonTags.BUTTER)
                 .unlockedBy("has_raspberry", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.RASPBERRY.get()))
                 .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, HHModItems.RASPBERRY_PIE.get(), 1)
@@ -1087,7 +1230,7 @@ public class CraftingRecipes
                 .define('C', Items.CARROT)
                 .define('S', Items.SUGAR)
                 .define('W', Items.WHEAT)
-                .define('E', Items.EGG)
+                .define('E', Tags.Items.EGGS)
                 .define('M', Tags.Items.DRINKS_MILK)
                 .unlockedBy("has_carrot", InventoryChangeTrigger.TriggerInstance.hasItems(Items.CARROT))
                 .save(output);
@@ -1099,7 +1242,7 @@ public class CraftingRecipes
                 .define('C', Items.CARROT)
                 .define('S', Items.SUGAR)
                 .define('B', HHModItems.BATTER.get())
-                .define('E', Items.EGG)
+                .define('E', Tags.Items.EGGS)
                 .define('M', Tags.Items.DRINKS_MILK)
                 .unlockedBy("has_carrot", InventoryChangeTrigger.TriggerInstance.hasItems(Items.CARROT))
                 .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "carrot_cake_from_batter"));
@@ -1108,10 +1251,10 @@ public class CraftingRecipes
                 .pattern("CMC")
                 .pattern("SES")
                 .pattern("WWW")
-                .define('C', HHModItems.CHOCOLATE_BAR.get())
+                .define('C', HHCommonTags.FOODS_CHOCOLATE)
                 .define('S', Items.SUGAR)
                 .define('W', Items.WHEAT)
-                .define('E', Items.EGG)
+                .define('E', Tags.Items.EGGS)
                 .define('M', Tags.Items.DRINKS_MILK)
                 .unlockedBy("has_chocolate", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.CHOCOLATE_BAR.get()))
                 .save(output);
@@ -1120,10 +1263,10 @@ public class CraftingRecipes
                 .pattern("CMC")
                 .pattern("SES")
                 .pattern(" B ")
-                .define('C', HHModItems.CHOCOLATE_BAR.get())
+                .define('C', HHCommonTags.FOODS_CHOCOLATE)
                 .define('S', Items.SUGAR)
                 .define('B', HHModItems.BATTER.get())
-                .define('E', Items.EGG)
+                .define('E', Tags.Items.EGGS)
                 .define('M', Tags.Items.DRINKS_MILK)
                 .unlockedBy("has_chocolate", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.CHOCOLATE_BAR.get()))
                 .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "chocolate_cake_from_batter"));
@@ -1134,7 +1277,7 @@ public class CraftingRecipes
                 .pattern(" B ")
                 .define('S', Items.SUGAR)
                 .define('B', HHModItems.BATTER.get())
-                .define('E', Items.EGG)
+                .define('E', Tags.Items.EGGS)
                 .define('M', Tags.Items.DRINKS_MILK)
                 .unlockedBy("has_milk", InventoryChangeTrigger.TriggerInstance.hasItems(Items.MILK_BUCKET))
                 .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "cake_from_batter"));
@@ -1223,7 +1366,7 @@ public class CraftingRecipes
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, HHModItems.UNCOOKED_CORN_ON_THE_COB.get(), 1)
                 .requires(HHCommonTags.VEGETABLES_CORN)
-                .requires(HHModItems.BUTTER.get())
+                .requires(HHCommonTags.BUTTER)
                 .requires(Items.STICK)
                 .unlockedBy("has_corn", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.CORN.get()))
                 .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "uncooked_corn_on_the_cob"));
@@ -1250,14 +1393,14 @@ public class CraftingRecipes
                 .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "tortilla"));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.SUGAR, 4)
-                .requires(HHModItems.SYRUP_BOTTLE.get())
+                .requires(HHCommonTags.DRINKS_SYRUP)
                 .unlockedBy("has_syrup", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.SYRUP_BOTTLE.get()))
                 .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "sugar_from_syrup"));
 
         ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, ModItems.PIE_CRUST.get(), 2)
                 .pattern("fbf")
-                .define('f', HHModItems.FLOUR.get())
-                .define('b', HHModItems.BUTTER.get())
+                .define('f', HHCommonTags.FLOURS_WHEAT)
+                .define('b', HHCommonTags.BUTTER)
                 .unlockedBy("has_flour", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.FLOUR.get()))
                 .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "pie_crust_from_flour"));
 
@@ -1268,8 +1411,8 @@ public class CraftingRecipes
                 .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "butter"));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.WHEAT_DOUGH.get(), 2)
-                .requires(HHModItems.FLOUR.get())
-                .requires(HHModItems.FLOUR.get())
+                .requires(HHCommonTags.FLOURS_WHEAT)
+                .requires(HHCommonTags.FLOURS_WHEAT)
                 .requires(HHCommonTags.DUSTS_SALT)
                 .requires(Tags.Items.EGGS)
                 .group("fd_dough")
@@ -1283,8 +1426,8 @@ public class CraftingRecipes
                 .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "brine_bottle_from_water_bottle"));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.WHEAT_DOUGH.get(), 2)
-                .requires(HHModItems.FLOUR.get())
-                .requires(HHModItems.FLOUR.get())
+                .requires(HHCommonTags.FLOURS_WHEAT)
+                .requires(HHCommonTags.FLOURS_WHEAT)
                 .requires(HHCommonTags.DUSTS_SALT)
                 .requires(WATER_BOTTLE)
                 .group("fd_dough")
@@ -1292,8 +1435,8 @@ public class CraftingRecipes
                 .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "flour_dough_from_water_bottle"));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, ModItems.WHEAT_DOUGH.get(), 2)
-                .requires(HHModItems.FLOUR.get())
-                .requires(HHModItems.FLOUR.get())
+                .requires(HHCommonTags.FLOURS_WHEAT)
+                .requires(HHCommonTags.FLOURS_WHEAT)
                 .requires(HHCommonTags.DUSTS_SALT)
                 .requires(Items.WATER_BUCKET)
                 .group("fd_dough")
@@ -1303,7 +1446,7 @@ public class CraftingRecipes
         ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, HHModItems.MAPLE_COOKIE.get(), 8)
                 .requires(Items.WHEAT)
                 .requires(Items.WHEAT)
-                .requires(HHModItems.SYRUP_BOTTLE.get())
+                .requires(HHCommonTags.DRINKS_SYRUP)
                 .unlockedBy("has_syrup_bottle", InventoryChangeTrigger.TriggerInstance.hasItems(HHModItems.SYRUP_BOTTLE.get()))
                 .save(output);
 
@@ -1348,6 +1491,15 @@ public class CraftingRecipes
                 .requires(container)
                 .unlockedBy(has(container), InventoryChangeTrigger.TriggerInstance.hasItems(container))
                 .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, recipeId));
+    }
+
+    private static void dyeFromFlower(RecipeOutput output, Item dye, ItemLike flower) {
+        String dyeName = BuiltInRegistries.ITEM.getKey(dye).getPath();
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, dye, 1)
+                .requires(flower)
+                .group(dyeName)
+                .unlockedBy(has(flower), InventoryChangeTrigger.TriggerInstance.hasItems(flower))
+                .save(output, ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, dyeName + "_from_" + BuiltInRegistries.ITEM.getKey(flower.asItem()).getPath()));
     }
 
     private static String has(ItemLike item) {

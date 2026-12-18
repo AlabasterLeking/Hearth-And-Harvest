@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "brewinandchewin"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "atmospheric"
+    }
+  ],
+  "type": "brewinandchewin:fermenting",
+  "experience": 1.0,
+  "base_fluid": {
+    "amount": 1000,
+    "ingredient": {
+      "tag": "#c:water"
+    },
+    "unit": "millibuckets"
+  },
+  "ingredients": [
+    {
+      "tag": "c:foods/dragon_fruit"
+    },
+    {
+      "tag": "c:foods/dragon_fruit"
+    },
+    {
+      "tag": "c:foods/dragon_fruit"
+    },
+    []
+  ],
+  "result": {
+    "amount": 1000,
+    "id": "hearthandharvest:dragon_fruit_wine"
+  },
+  "unit": "millibuckets"
+}

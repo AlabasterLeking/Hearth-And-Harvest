@@ -20,7 +20,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -41,7 +40,6 @@ public class StompingBasinBlockEntity extends HHSyncedBlockEntity  {
     public static final int ITEM_SLOTS = 4;
     public static final int SOLO_ITEM_SLOTS = 1;
 
-
     public static final int SOLO_TANK_CAPACITY = 8000;
     public static final int COMBINED_TANK_CAPACITY = 32000;
 
@@ -59,7 +57,7 @@ public class StompingBasinBlockEntity extends HHSyncedBlockEntity  {
 
         @Override
         protected void onContentsChanged(int slot) {
-            setChanged(); syncToClient();
+            markUpdated();
         }
 
         @Override
@@ -136,11 +134,7 @@ public class StompingBasinBlockEntity extends HHSyncedBlockEntity  {
 
         @Override
         protected void onContentsChanged() {
-            setChanged();
-            syncToClient();
-            if (level != null && !level.isClientSide) {
-                level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
-            }
+            onTankChanged();
         }
 
         void setEffectiveCapacity(int cap) {
@@ -151,8 +145,6 @@ public class StompingBasinBlockEntity extends HHSyncedBlockEntity  {
     public StompingBasinBlockEntity(BlockPos pos, BlockState state) {
         super(HHModBlockEntities.STOMPING_BASIN.get(), pos, state);
     }
-
-    public static void serverTick(Level level, BlockPos pos, BlockState state, StompingBasinBlockEntity be) { }
 
     public ItemStack insertItem(ItemStack toInsert) {
         if (toInsert.isEmpty()) return ItemStack.EMPTY;
@@ -234,39 +226,17 @@ public class StompingBasinBlockEntity extends HHSyncedBlockEntity  {
         if (last != null && now - last < 5) return;
         stompCooldowns.put(entity.getUUID(), now);
 
-        RecipeWrapper wrapper = new RecipeWrapper(itemHandler);
-        if (wrapper.isEmpty()) return;
-
-        StompingBasinRecipe recipe = null;
-        int[] assignment = null;
-        for (StompingBasinRecipe candidate : level.getRecipeManager()
-                .getAllRecipesFor(HHModRecipeTypes.STOMPING.get())
-                .stream()
-                .map(holder -> holder.value())
-                .sorted(Comparator.comparingInt((StompingBasinRecipe r) -> r.getIngredients().size()).reversed())
-                .toList()) {
-            int[] candidateAssignment = candidate.findSlotAssignment(wrapper);
-            if (candidateAssignment != null) {
-                recipe = candidate;
-                assignment = candidateAssignment;
-                break;
-            }
-        }
-
-        if (recipe == null) return;
-
+        StompMatch match = findMatch();
+        if (match == null || !canFitResult(match.recipe())) return;
+        StompingBasinRecipe recipe = match.recipe();
         FluidStack resultFluid = recipe.getResultFluid();
-        if (!resultFluid.isEmpty()) {
-            int accepted = fluidTank.fill(resultFluid.copy(), IFluidHandler.FluidAction.SIMULATE);
-            if (accepted < resultFluid.getAmount()) return;
-        }
 
         double soundX = worldPosition.getX() + (role == MultiblockPart.CONTROLLER ? 1.0 : 0.5);
         double soundY = worldPosition.getY() + 0.5;
         double soundZ = worldPosition.getZ() + (role == MultiblockPart.CONTROLLER ? 1.0 : 0.5);
         level.playSound(null, soundX, soundY, soundZ, HHModSounds.STOMPING_BASIN_STOMP.get(), SoundSource.BLOCKS, 0.6f, 0.7f);
 
-        for (int slot : assignment) {
+        for (int slot : match.assignment()) {
             itemHandler.extractItem(slot, 1, false);
         }
 
@@ -280,8 +250,39 @@ public class StompingBasinBlockEntity extends HHSyncedBlockEntity  {
         HHSimpleTrigger.trigger(HHModTriggers.STOMPED_RECIPE.get(), entity);
         if (role == MultiblockPart.CONTROLLER) HHSimpleTrigger.trigger(HHModTriggers.BIG_STOMP.get(), entity);
 
-        setChanged();
-        syncToClient();
+        markUpdated();
+    }
+
+    private record StompMatch(StompingBasinRecipe recipe, int[] assignment) {
+    }
+
+    @Nullable
+    private StompMatch findMatch() {
+        if (level == null) return null;
+        RecipeWrapper wrapper = new RecipeWrapper(itemHandler);
+        if (wrapper.isEmpty()) return null;
+
+        for (StompingBasinRecipe candidate : level.getRecipeManager()
+                .getAllRecipesFor(HHModRecipeTypes.STOMPING.get())
+                .stream()
+                .map(holder -> holder.value())
+                .sorted(Comparator.comparingInt((StompingBasinRecipe r) -> r.getIngredients().size()).reversed())
+                .toList()) {
+            int[] assignment = candidate.findSlotAssignment(wrapper);
+            if (assignment != null) return new StompMatch(candidate, assignment);
+        }
+        return null;
+    }
+
+    @Nullable
+    public StompingBasinRecipe findRecipe() {
+        StompMatch match = findMatch();
+        return match == null ? null : match.recipe();
+    }
+
+    public boolean canFitResult(StompingBasinRecipe recipe) {
+        FluidStack resultFluid = recipe.getResultFluid();
+        return resultFluid.isEmpty() || fluidTank.fill(resultFluid.copy(), IFluidHandler.FluidAction.SIMULATE) >= resultFluid.getAmount();
     }
 
     private void dropAtBasin(ItemStack stack) {
@@ -318,19 +319,16 @@ public class StompingBasinBlockEntity extends HHSyncedBlockEntity  {
                 }
             }
 
-            member.setChanged();
-            member.syncToClient();
+            member.markUpdated();
         }
 
-        setChanged();
-        syncToClient();
+        markUpdated();
     }
 
     public void formAsMember(BlockPos controllerPos) {
         this.role = MultiblockPart.MEMBER;
         this.controllerPos = controllerPos;
-        setChanged();
-        syncToClient();
+        markUpdated();
     }
 
     public void dissolve(List<StompingBasinBlockEntity> survivors) {
@@ -367,22 +365,19 @@ public class StompingBasinBlockEntity extends HHSyncedBlockEntity  {
                 int accepted = survivor.fluidTank.fill(moving.copy(), IFluidHandler.FluidAction.EXECUTE);
                 if (accepted > 0) {
                     moving.shrink(accepted);
-                    survivor.setChanged();
-                    survivor.syncToClient();
+                    survivor.markUpdated();
                 }
             }
 
         }
 
-        setChanged();
-        syncToClient();
+        markUpdated();
     }
 
     public void dissolveAsMember() {
         this.role = MultiblockPart.NONE;
         this.controllerPos = null;
-        setChanged();
-        syncToClient();
+        markUpdated();
     }
 
     public void dropContents() {
@@ -393,12 +388,6 @@ public class StompingBasinBlockEntity extends HHSyncedBlockEntity  {
                 Containers.dropItemStack(level,
                         worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), s);
             }
-        }
-    }
-
-    private void syncToClient() {
-        if (level != null && !level.isClientSide) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
         }
     }
 

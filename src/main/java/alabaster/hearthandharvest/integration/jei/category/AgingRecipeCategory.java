@@ -7,6 +7,7 @@ import alabaster.hearthandharvest.common.utilities.HHTextUtils;
 import alabaster.hearthandharvest.integration.jei.HHRecipeTypes;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.drawable.IDrawableAnimated;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -27,10 +28,7 @@ import vectorwing.farmersdelight.common.utility.ClientRenderUtils;
 import vectorwing.farmersdelight.common.utility.RecipeUtils;
 
 import javax.annotation.ParametersAreNonnullByDefault;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
@@ -65,8 +63,13 @@ public class AgingRecipeCategory implements IRecipeCategory<RecipeHolder<CaskRec
     }
 
     @Override
-    public IDrawable getBackground() {
-        return this.background;
+    public int getWidth() {
+        return this.background.getWidth();
+    }
+
+    @Override
+    public int getHeight() {
+        return this.background.getHeight();
     }
 
     @Override
@@ -94,6 +97,7 @@ public class AgingRecipeCategory implements IRecipeCategory<RecipeHolder<CaskRec
     }
 
     public void draw(RecipeHolder<CaskRecipe> holder, IRecipeSlotsView recipeSlotsView, GuiGraphics guiGraphics, double mouseX, double mouseY) {
+        background.draw(guiGraphics);
         arrow.draw(guiGraphics, 51, 12);
         timeIcon.draw(guiGraphics, 54, 5);
         if (holder.value().getExperience() > 0) {
@@ -101,23 +105,17 @@ public class AgingRecipeCategory implements IRecipeCategory<RecipeHolder<CaskRec
         }
     }
 
-    public List<Component> getTooltipStrings(RecipeHolder<CaskRecipe> holder, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
+    @Override
+    public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<CaskRecipe> holder, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
+        if (!ClientRenderUtils.isCursorInsideBounds(47, 4, 22, 28, mouseX, mouseY)) return;
         CaskRecipe recipe = holder.value();
-        if (ClientRenderUtils.isCursorInsideBounds(47, 4, 22, 28, mouseX, mouseY)) {
-            List<Component> tooltipStrings = new ArrayList<>();
-
-            int cookTime = recipe.getCookTime();
-            if (cookTime > 0) {
-                int cookTimeSeconds = cookTime / 20;
-                tooltipStrings.add(Component.translatable("gui.jei.category.smelting.time.seconds", cookTimeSeconds));
-            }
-            float experience = recipe.getExperience();
-            if (experience > 0) {
-                tooltipStrings.add(Component.translatable("gui.jei.category.smelting.experience", experience));
-            }
-
-            return tooltipStrings;
+        int cookTime = recipe.getCookTime();
+        if (cookTime > 0) {
+            tooltip.add(Component.translatable("gui.jei.category.smelting.time.seconds", cookTime / 20));
         }
-        return Collections.emptyList();
+        float experience = recipe.getExperience();
+        if (experience > 0) {
+            tooltip.add(Component.translatable("gui.jei.category.smelting.experience", experience));
+        }
     }
 }

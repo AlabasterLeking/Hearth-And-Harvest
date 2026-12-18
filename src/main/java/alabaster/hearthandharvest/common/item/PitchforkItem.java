@@ -3,7 +3,6 @@ package alabaster.hearthandharvest.common.item;
 import alabaster.hearthandharvest.common.entity.pitchfork.ThrownPitchfork;
 import alabaster.hearthandharvest.common.registry.HHModSounds;
 import net.minecraft.core.Holder;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;

@@ -1,0 +1,10 @@
+{
+  "values": [
+    "farmersdelight:stove",
+    "minecraft:furnace",
+    "minecraft:smoker",
+    "minecraft:blast_furnace",
+    "#minecraft:campfires",
+    "#minecraft:fire"
+  ]
+}

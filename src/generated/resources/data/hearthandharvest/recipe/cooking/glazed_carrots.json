@@ -13,7 +13,7 @@
       "item": "minecraft:carrot"
     },
     {
-      "item": "hearthandharvest:syrup_bottle"
+      "tag": "c:drinks/syrup"
     }
   ],
   "recipe_book_tab": "meals",
