@@ -172,7 +172,7 @@ public class WateringCanItem extends Item {
                 if (currentBonemeal < MAX_BONEMEAL) {
                     if (typeMatches) {
                         if (!level.isClientSide()) {
-                            offhandStack.shrink(1);
+                            offhandStack.consume(1, player);
                             setBoneMealCharge(canStack, currentBonemeal + 1);
                             setFertilizerItem(canStack, offhandItem);
                             level.playSound(null, player.blockPosition(), SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 0.8F, 1.0F);

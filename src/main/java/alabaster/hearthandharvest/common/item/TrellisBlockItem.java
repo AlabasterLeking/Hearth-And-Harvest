@@ -77,7 +77,7 @@ public class TrellisBlockItem extends BlockItem {
 
     private Optional<PlacementResult> simulateTrellisTopFace(BlockState state, BlockPos pos, Level level, boolean sneaking, double lx, double lz, Direction playerFacing) {
         if (sneaking) return simulatePlaceOrMerge(level, pos.above(), TrellisBlock.HAS_FLAT);
-        if (hasSide(state) && !state.getValue(TrellisBlock.HAS_TOP)) return Optional.of(new PlacementResult(pos, state.setValue(TrellisBlock.HAS_TOP, true)));
+        if (hasSide(state) && !state.getValue(TrellisBlock.HAS_TOP)) return simulateMerge(state, pos, TrellisBlock.HAS_TOP);
         if (state.getValue(TrellisBlock.HAS_FLAT) || state.getValue(TrellisBlock.HAS_TOP)) {
             BooleanProperty toExtend = state.getValue(TrellisBlock.HAS_FLAT) ? TrellisBlock.HAS_FLAT : TrellisBlock.HAS_TOP;
             Direction extDir = horizontalDirectionFromHit(lx, lz);
@@ -87,7 +87,7 @@ public class TrellisBlockItem extends BlockItem {
         if (component == null) return Optional.empty();
         if (isMiddle(component) && hasSide(state)) return Optional.empty();
         if (isSide(component) && hasMiddle(state)) return Optional.empty();
-        return Optional.of(new PlacementResult(pos, state.setValue(component, true)));
+        return simulateMerge(state, pos, component);
     }
 
     private Optional<PlacementResult> simulateTrellisBottomFace(BlockState state, BlockPos pos, Level level, boolean sneaking, double lx, double lz) {
@@ -106,18 +106,16 @@ public class TrellisBlockItem extends BlockItem {
         boolean hasMiddleProp = state.getValue(middleProp);
 
         if (sneaking && hasSideProp) {
-            if (hasOppSide) return Optional.of(new PlacementResult(pos, state.setValue(vert > 0.5 ? TrellisBlock.HAS_TOP : TrellisBlock.HAS_FLAT, true)));
+            if (hasOppSide) return simulateMerge(state, pos, vert > 0.5 ? TrellisBlock.HAS_TOP : TrellisBlock.HAS_FLAT);
             return simulatePlaceOrMerge(level, pos.relative(dir), oppSideProp);
         }
-        if (sneaking && hasOppSide) return Optional.of(new PlacementResult(pos, state.setValue(vert > 0.5 ? TrellisBlock.HAS_TOP : TrellisBlock.HAS_FLAT, true)));
+        if (sneaking && hasOppSide) return simulateMerge(state, pos, vert > 0.5 ? TrellisBlock.HAS_TOP : TrellisBlock.HAS_FLAT);
         if (!sneaking && hasSideProp) return simulatePlaceOrMerge(level, pos.relative(extensionDirection(dir, vert, lx, lz)), sideProp);
         if (!sneaking && hasOppSide) return simulatePlaceOrMerge(level, pos.relative(extensionDirection(dir, vert, lx, lz)), oppSideProp);
         if (!sneaking && hasMiddleProp) return simulatePlaceOrMerge(level, pos.relative(extensionDirection(dir, vert, lx, lz)), middleProp);
         if (!sneaking) {
             if (hasMiddle(state)) return Optional.empty();
-            if (state.getValue(sideProp)) return Optional.empty();
-            if (state.getValue(TrellisBlock.MATERIAL) != material) return Optional.empty();
-            return Optional.of(new PlacementResult(pos, state.setValue(sideProp, true)));
+            return simulateMerge(state, pos, sideProp);
         }
         return Optional.empty();
     }
@@ -134,6 +132,12 @@ public class TrellisBlockItem extends BlockItem {
         };
         if (component == null) return Optional.empty();
         return simulatePlaceOrMerge(level, targetPos, component);
+    }
+
+    private Optional<PlacementResult> simulateMerge(BlockState state, BlockPos pos, BooleanProperty component) {
+        if (state.getValue(TrellisBlock.MATERIAL) != material) return Optional.empty();
+        if (state.getValue(component)) return Optional.empty();
+        return Optional.of(new PlacementResult(pos, state.setValue(component, true)));
     }
 
     private Optional<PlacementResult> simulatePlaceOrMerge(Level level, BlockPos targetPos, BooleanProperty component) {
@@ -154,180 +158,22 @@ public class TrellisBlockItem extends BlockItem {
 
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
+        Optional<PlacementResult> result = simulatePlacement(ctx);
+        if (result.isEmpty() || !mayModify(ctx, result.get().pos())) return InteractionResult.FAIL;
         Level level = ctx.getLevel();
-        BlockPos pos = ctx.getClickedPos();
-        BlockState state = level.getBlockState(pos);
-        Direction face = ctx.getClickedFace();
-        boolean sneaking = ctx.getPlayer() != null && ctx.getPlayer().isShiftKeyDown();
-        Vec3 hit = ctx.getClickLocation();
-        double lx = hit.x - pos.getX();
-        double ly = hit.y - pos.getY();
-        double lz = hit.z - pos.getZ();
-
-        if (state.getBlock() instanceof TrellisBlock) {
-            return handleTrellisClick(ctx, state, pos, level, face, sneaking, lx, ly, lz);
+        if (!level.isClientSide()) {
+            BlockPos pos = result.get().pos();
+            level.setBlock(pos, result.get().state(), Block.UPDATE_ALL);
+            playSoundAt(level, pos);
+            consumeItem(ctx);
         }
-        return handleFreshPlacement(ctx, level, pos, face, sneaking, lx, lz);
-    }
-
-    private InteractionResult handleTrellisClick(UseOnContext ctx, BlockState state, BlockPos pos, Level level, Direction face, boolean sneaking, double lx, double ly, double lz) {
-        return switch (face) {
-            case UP    -> handleTrellisTopFace(ctx, state, pos, level, sneaking, lx, lz);
-            case DOWN  -> handleTrellisBottomFace(ctx, state, pos, level, sneaking, lx, lz);
-            case NORTH -> handleTrellisSideFace(ctx, state, pos, level, Direction.NORTH,
-                    TrellisBlock.SIDE_SOUTH, TrellisBlock.SIDE_NORTH, TrellisBlock.MIDDLE_EW, sneaking, ly, lx, lz);
-            case SOUTH -> handleTrellisSideFace(ctx, state, pos, level, Direction.SOUTH,
-                    TrellisBlock.SIDE_NORTH, TrellisBlock.SIDE_SOUTH, TrellisBlock.MIDDLE_EW, sneaking, ly, lx, lz);
-            case EAST  -> handleTrellisSideFace(ctx, state, pos, level, Direction.EAST,
-                    TrellisBlock.SIDE_WEST, TrellisBlock.SIDE_EAST, TrellisBlock.MIDDLE_NS, sneaking, ly, lx, lz);
-            case WEST  -> handleTrellisSideFace(ctx, state, pos, level, Direction.WEST,
-                    TrellisBlock.SIDE_EAST, TrellisBlock.SIDE_WEST, TrellisBlock.MIDDLE_NS, sneaking, ly, lx, lz);
-        };
-    }
-
-    private InteractionResult handleTrellisTopFace(UseOnContext ctx, BlockState state, BlockPos pos, Level level, boolean sneaking, double lx, double lz) {
-        if (sneaking) {
-            return placeOrMerge(ctx, level, pos.above(), material, TrellisBlock.HAS_FLAT);
-        }
-
-        if (hasSide(state) && !state.getValue(TrellisBlock.HAS_TOP)) {
-            return mergeIntoBlock(ctx, state, pos, level, TrellisBlock.HAS_TOP);
-        }
-
-        if (state.getValue(TrellisBlock.HAS_FLAT) || state.getValue(TrellisBlock.HAS_TOP)) {
-            BooleanProperty toExtend = state.getValue(TrellisBlock.HAS_FLAT) ? TrellisBlock.HAS_FLAT : TrellisBlock.HAS_TOP;
-            Direction extDir = horizontalDirectionFromHit(lx, lz);
-            if (extDir != null) {
-                return placeOrMerge(ctx, level, pos.relative(extDir), material, toExtend);
-            }
-        }
-
-        BooleanProperty component = componentFromTopHit(lx, lz, ctx.getHorizontalDirection());
-        if (component == null) return InteractionResult.FAIL;
-        if (isMiddle(component) && hasSide(state)) return InteractionResult.FAIL;
-        if (isSide(component) && hasMiddle(state)) return InteractionResult.FAIL;
-        return mergeIntoBlock(ctx, state, pos, level, component);
-    }
-
-    private InteractionResult handleTrellisBottomFace(UseOnContext ctx, BlockState state, BlockPos pos, Level level, boolean sneaking, double lx, double lz) {
-        if (sneaking) {
-            return placeOrMerge(ctx, level, pos.below(), material, TrellisBlock.HAS_TOP);
-        }
-
-        if (state.getValue(TrellisBlock.HAS_TOP) || state.getValue(TrellisBlock.HAS_FLAT)) {
-            BooleanProperty toExtend = state.getValue(TrellisBlock.HAS_TOP) ? TrellisBlock.HAS_TOP : TrellisBlock.HAS_FLAT;
-            Direction extDir = horizontalDirectionFromHit(lx, lz);
-            if (extDir != null) {
-                return placeOrMerge(ctx, level, pos.relative(extDir), material, toExtend);
-            }
-        }
-
-        return InteractionResult.PASS;
-    }
-
-    private InteractionResult handleTrellisSideFace(UseOnContext ctx, BlockState state, BlockPos pos, Level level, Direction dir, BooleanProperty sideProp, BooleanProperty oppSideProp, BooleanProperty middleProp, boolean sneaking, double vert, double lx, double lz) {
-
-        boolean hasSideProp = state.getValue(sideProp);
-        boolean hasOppSide = state.getValue(oppSideProp);
-        boolean hasMiddleProp = state.getValue(middleProp);
-
-        if (sneaking && hasSideProp) {
-            if (hasOppSide) {
-                return mergeIntoBlock(ctx, state, pos, level, vert > 0.5 ? TrellisBlock.HAS_TOP : TrellisBlock.HAS_FLAT);
-            }
-            return placeOrMerge(ctx, level, pos.relative(dir), material, oppSideProp);
-        }
-
-        if (sneaking && hasOppSide) {
-            BooleanProperty toPlace = vert > 0.5 ? TrellisBlock.HAS_TOP : TrellisBlock.HAS_FLAT;
-            return mergeIntoBlock(ctx, state, pos, level, toPlace);
-        }
-
-        if (!sneaking && hasSideProp) {
-            Direction extDir = extensionDirection(dir, vert, lx, lz);
-            return placeOrMerge(ctx, level, pos.relative(extDir), material, sideProp);
-        }
-
-        if (!sneaking && hasOppSide) {
-            Direction extDir = extensionDirection(dir, vert, lx, lz);
-            return placeOrMerge(ctx, level, pos.relative(extDir), material, oppSideProp);
-        }
-
-        if (!sneaking && hasMiddleProp) {
-            Direction extDir = extensionDirection(dir, vert, lx, lz);
-            return placeOrMerge(ctx, level, pos.relative(extDir), material, middleProp);
-        }
-
-        if (!sneaking) {
-            if (hasMiddle(state)) return InteractionResult.FAIL;
-            return mergeIntoBlock(ctx, state, pos, level, sideProp);
-        }
-
-        return InteractionResult.PASS;
-    }
-
-    private InteractionResult handleFreshPlacement(UseOnContext ctx, Level level, BlockPos clickedPos, Direction face, boolean sneaking, double lx, double lz) {
-        BlockPos targetPos = clickedPos.relative(face);
-
-        BooleanProperty component = switch (face) {
-            case UP -> sneaking ? TrellisBlock.HAS_FLAT : componentFromTopHit(lx, lz, ctx.getHorizontalDirection());
-            case DOWN -> TrellisBlock.HAS_TOP;
-            case NORTH -> TrellisBlock.SIDE_NORTH;
-            case SOUTH -> TrellisBlock.SIDE_SOUTH;
-            case EAST -> TrellisBlock.SIDE_EAST;
-            case WEST -> TrellisBlock.SIDE_WEST;
-        };
-
-        if (component == null) return InteractionResult.FAIL;
-        return placeOrMerge(ctx, level, targetPos, material, component);
+        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
     private static boolean mayModify(UseOnContext ctx, BlockPos targetPos) {
         Player player = ctx.getPlayer();
         if (player == null) return true;
         return player.mayUseItemAt(targetPos, ctx.getClickedFace(), ctx.getItemInHand());
-    }
-
-    private InteractionResult placeOrMerge(UseOnContext ctx, Level level, BlockPos targetPos, TrellisMaterial mat, BooleanProperty component) {
-        if (!mayModify(ctx, targetPos)) return InteractionResult.FAIL;
-        BlockState targetState = level.getBlockState(targetPos);
-
-        if (targetState.getBlock() instanceof TrellisBlock) {
-            if (targetState.getValue(TrellisBlock.MATERIAL) != material) return InteractionResult.FAIL;
-            if (targetState.getValue(component)) return InteractionResult.FAIL;
-            if (isSide(component) && hasMiddle(targetState)) return InteractionResult.FAIL;
-            if (isMiddle(component) && hasSide(targetState)) return InteractionResult.FAIL;
-            if (!level.isClientSide()) {
-                level.setBlock(targetPos, targetState.setValue(component, true), Block.UPDATE_ALL);
-                playSoundAt(level, targetPos);
-                consumeItem(ctx);
-            }
-            return InteractionResult.sidedSuccess(level.isClientSide());
-        }
-
-        if (!targetState.isAir() && !targetState.canBeReplaced()) return InteractionResult.FAIL;
-
-        BlockState newState = getBlock().defaultBlockState()
-                .setValue(TrellisBlock.MATERIAL, mat)
-                .setValue(component, true);
-        if (!level.isClientSide()) {
-            level.setBlock(targetPos, newState, Block.UPDATE_ALL);
-            playSoundAt(level, targetPos);
-            consumeItem(ctx);
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide());
-    }
-
-    private InteractionResult mergeIntoBlock(UseOnContext ctx, BlockState state, BlockPos pos, Level level, BooleanProperty component) {
-        if (!mayModify(ctx, pos)) return InteractionResult.FAIL;
-        if (state.getValue(TrellisBlock.MATERIAL) != material) return InteractionResult.FAIL;
-        if (state.getValue(component)) return InteractionResult.FAIL;
-        if (!level.isClientSide()) {
-            level.setBlock(pos, state.setValue(component, true), Block.UPDATE_ALL);
-            playSoundAt(level, pos);
-            consumeItem(ctx);
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
     @Nullable

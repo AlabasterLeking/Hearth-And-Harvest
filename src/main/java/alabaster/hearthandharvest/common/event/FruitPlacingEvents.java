@@ -2,6 +2,7 @@ package alabaster.hearthandharvest.common.event;
 
 import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.block.tree.HangingFruitBlock;
+import alabaster.hearthandharvest.common.block.tree.PlacedFruitBlock;
 import alabaster.hearthandharvest.common.registry.HHModBlocks;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import net.minecraft.core.BlockPos;
@@ -30,6 +31,7 @@ public class FruitPlacingEvents {
         Player player = event.getEntity();
         ItemStack stack = event.getItemStack();
         if (!player.isSecondaryUseActive()) return;
+        if (event.getFace() != null && event.getFace().getAxis().isHorizontal() && !(event.getLevel().getBlockState(event.getPos()).getBlock() instanceof PlacedFruitBlock)) return;
         boolean hanging = event.getFace() == Direction.DOWN;
         Block block = hanging ? hangingFruit(stack) : placedFruit(stack);
         if (block == null) return;

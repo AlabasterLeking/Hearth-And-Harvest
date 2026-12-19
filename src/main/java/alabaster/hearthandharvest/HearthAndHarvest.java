@@ -11,6 +11,7 @@ import alabaster.hearthandharvest.common.entity.crow.CrowSpawnRules;
 import alabaster.hearthandharvest.common.entity.goal.FoxEatBushBerriesGoal;
 import alabaster.hearthandharvest.common.entity.goal.PungentEffectGoal;
 import alabaster.hearthandharvest.common.entity.goal.SeekNestGoal;
+import alabaster.hearthandharvest.common.entity.goal.StayNearSaltGoal;
 import alabaster.hearthandharvest.common.entity.goal.TemptingEffectGoal;
 import alabaster.hearthandharvest.common.item.CrateBlockItem;
 import alabaster.hearthandharvest.common.item.SeedPouchItem;
@@ -174,9 +175,12 @@ public class HearthAndHarvest {
         if (event.getEntity() instanceof Fox fox) {
             fox.goalSelector.addGoal(10, new FoxEatBushBerriesGoal(fox, 1.2F, 12, 1));
         }
-        if (event.getEntity() instanceof Animal animal && animal.getType().is(HHModTags.NEST_LAYERS) && Config.CHICKENS_SEEK_NESTS.get()) {
-            SeekNestGoal goal = SeekNestGoal.create(animal, 1.0D);
-            if (goal != null) animal.goalSelector.addGoal(2, goal);
+        if (event.getEntity() instanceof Animal animal) {
+            animal.goalSelector.addGoal(4, new StayNearSaltGoal(animal));
+            if (animal.getType().is(HHModTags.NEST_LAYERS) && Config.CHICKENS_SEEK_NESTS.get()) {
+                SeekNestGoal goal = SeekNestGoal.create(animal, 1.0D);
+                if (goal != null) animal.goalSelector.addGoal(2, goal);
+            }
         }
     }
 

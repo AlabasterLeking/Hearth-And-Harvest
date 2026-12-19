@@ -18,6 +18,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -163,14 +164,7 @@ public class JugBlockItem extends BlockItem {
         writeTank(singleJug, tank);
         level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
 
-        return InteractionResultHolder.sidedSuccess(swapForFilled(player, stack, singleJug), false);
-    }
-
-    private static ItemStack swapForFilled(Player player, ItemStack held, ItemStack modified) {
-        if (held.getCount() == 1) return modified;
-        held.shrink(1);
-        if (!player.addItem(modified)) player.drop(modified, false);
-        return held;
+        return InteractionResultHolder.sidedSuccess(ItemUtils.createFilledResult(stack, player, singleJug), false);
     }
 
     private static boolean pickUpSource(Player player, Level level, BlockPos pos) {
@@ -205,7 +199,7 @@ public class JugBlockItem extends BlockItem {
                     fluidHandler.fill(jugFluid.copyWithAmount(simFill), IFluidHandler.FluidAction.EXECUTE);
                     jugTank.drain(simFill, IFluidHandler.FluidAction.EXECUTE);
                     writeTank(singleJug, jugTank);
-                    giveBack(player, context.getHand(), stack, singleJug);
+                    if (!player.getAbilities().instabuild) player.setItemInHand(context.getHand(), ItemUtils.createFilledResult(stack, player, singleJug));
                     level.playSound(null, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0F, 1.0F);
                 }
                 return InteractionResult.sidedSuccess(level.isClientSide);
@@ -243,19 +237,10 @@ public class JugBlockItem extends BlockItem {
             FluidStack actualDrain = fluidHandler.drain(inSource.copyWithAmount(simFill), IFluidHandler.FluidAction.EXECUTE);
             jugTank.fill(actualDrain, IFluidHandler.FluidAction.EXECUTE);
             writeTank(singleJug, jugTank);
-            giveBack(player, context.getHand(), stack, singleJug);
+            player.setItemInHand(context.getHand(), ItemUtils.createFilledResult(stack, player, singleJug));
             level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    private static void giveBack(Player player, InteractionHand hand, ItemStack held, ItemStack modified) {
-        held.shrink(1);
-        if (held.isEmpty()) {
-            player.setItemInHand(hand, modified);
-        } else if (!player.addItem(modified)) {
-            player.drop(modified, false);
-        }
     }
 
     @Override

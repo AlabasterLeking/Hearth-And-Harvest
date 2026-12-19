@@ -20,6 +20,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -29,6 +31,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
 import org.jetbrains.annotations.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -256,18 +259,27 @@ public class StompingBasinBlockEntity extends HHSyncedBlockEntity  {
     private record StompMatch(StompingBasinRecipe recipe, int[] assignment) {
     }
 
+    private static WeakReference<RecipeManager> cachedManager = new WeakReference<>(null);
+    private static List<StompingBasinRecipe> cachedRecipes = List.of();
+
+    private static List<StompingBasinRecipe> sortedRecipes(RecipeManager manager) {
+        if (cachedManager.get() != manager) {
+            cachedRecipes = manager.getAllRecipesFor(HHModRecipeTypes.STOMPING.get()).stream()
+                    .map(RecipeHolder::value)
+                    .sorted(Comparator.comparingInt((StompingBasinRecipe r) -> r.getIngredients().size()).reversed())
+                    .toList();
+            cachedManager = new WeakReference<>(manager);
+        }
+        return cachedRecipes;
+    }
+
     @Nullable
     private StompMatch findMatch() {
         if (level == null) return null;
         RecipeWrapper wrapper = new RecipeWrapper(itemHandler);
         if (wrapper.isEmpty()) return null;
 
-        for (StompingBasinRecipe candidate : level.getRecipeManager()
-                .getAllRecipesFor(HHModRecipeTypes.STOMPING.get())
-                .stream()
-                .map(holder -> holder.value())
-                .sorted(Comparator.comparingInt((StompingBasinRecipe r) -> r.getIngredients().size()).reversed())
-                .toList()) {
+        for (StompingBasinRecipe candidate : sortedRecipes(level.getRecipeManager())) {
             int[] assignment = candidate.findSlotAssignment(wrapper);
             if (assignment != null) return new StompMatch(candidate, assignment);
         }

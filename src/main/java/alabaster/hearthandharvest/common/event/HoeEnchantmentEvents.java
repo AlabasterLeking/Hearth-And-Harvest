@@ -6,6 +6,7 @@ import alabaster.hearthandharvest.common.registry.HHModTriggers;
 import alabaster.hearthandharvest.common.block.IHarvestable;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import alabaster.hearthandharvest.common.registry.HHModEnchantments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,6 +32,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
@@ -94,7 +96,7 @@ public class HoeEnchantmentEvents {
                             || Math.abs(neighbor.getY() - center.getY()) > r
                             || Math.abs(neighbor.getZ() - center.getZ()) > r) continue;
                     BlockState state = level.getBlockState(neighbor);
-                    if (!isFullyGrownCrop(level, neighbor, state)) continue;
+                    if (!isFullyGrownCrop(level, neighbor, state) || !mayHarvest(level, neighbor, state, player, hoe, face)) continue;
                     harvestCrop(level, neighbor, state, player, hoe);
                     harvested++;
                     queue.add(neighbor);
@@ -109,8 +111,25 @@ public class HoeEnchantmentEvents {
         }
     }
 
+    public static boolean areaHarvesting;
+
+    private static boolean mayEdit(Level level, BlockPos pos, Player player, ItemStack tool, Direction face) {
+        return level.mayInteract(player, pos) && player.mayUseItemAt(pos, face, tool);
+    }
+
+    private static boolean mayHarvest(Level level, BlockPos pos, BlockState state, Player player, ItemStack tool, Direction face) {
+        if (!mayEdit(level, pos, player, tool, face)) return false;
+        if (!(player instanceof ServerPlayer serverPlayer)) return true;
+        areaHarvesting = true;
+        try {
+            return !CommonHooks.fireBlockBreak(level, serverPlayer.gameMode.getGameModeForPlayer(), serverPlayer, pos, state).isCanceled();
+        } finally {
+            areaHarvesting = false;
+        }
+    }
+
     private static boolean tryTill(Level level, BlockPos pos, Player player, InteractionHand hand, Direction face) {
-        if (!player.mayUseItemAt(pos, face, player.getItemInHand(hand))) return false;
+        if (!mayEdit(level, pos, player, player.getItemInHand(hand), face)) return false;
         BlockState result = level.getBlockState(pos).getToolModifiedState(tillContext(player, hand, pos, face), ItemAbilities.HOE_TILL, false);
         if (result == null) return false;
         level.setBlock(pos, result, Block.UPDATE_ALL);
