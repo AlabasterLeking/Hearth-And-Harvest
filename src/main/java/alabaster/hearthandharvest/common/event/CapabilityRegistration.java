@@ -23,6 +23,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import net.neoforged.neoforge.fluids.capability.templates.FluidHandlerItemStack;
+import net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper;
 import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
@@ -65,6 +66,7 @@ public class CapabilityRegistration {
                 (stack, ctx) -> new FluidHandlerItemStack(HHModDataComponents.JUG_FLUID, stack, JugBlockItem.JUG_CAPACITY),
                 HHModItems.JUG.get());
         event.registerItem(Capabilities.FluidHandler.ITEM, CapabilityRegistration::filledBottleHandler, bottleCandidates());
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> new FluidBucketWrapper(stack), HHModItems.GOAT_MILK_BUCKET.get());
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> new EmptyBottleFluidHandler(stack), Items.GLASS_BOTTLE);
         event.registerItem(Capabilities.FluidHandler.ITEM,
                 (stack, ctx) -> HHFluidHandling.isWaterBottle(stack) ? new BottleFluidHandler(stack, Fluids.WATER) : null,
