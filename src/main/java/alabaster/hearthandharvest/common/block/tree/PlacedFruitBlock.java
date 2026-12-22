@@ -43,6 +43,7 @@ public class PlacedFruitBlock extends Block {
             Block.box(2.0D, 0.0D, 2.0D, 14.0D, 8.0D, 14.0D),
             Block.box(2.0D, 0.0D, 2.0D, 14.0D, 12.0D, 14.0D)
     };
+    private static final VoxelShape SINGLE_PROJECTILE_SHAPE = Block.box(5.0D, 0.0D, 5.0D, 11.0D, 12.0D, 11.0D);
     private final Supplier<Item> fruit;
 
     public PlacedFruitBlock(Supplier<Item> fruit, Properties properties) {
@@ -81,8 +82,10 @@ public class PlacedFruitBlock extends Block {
 
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        if (context instanceof EntityCollisionContext entityContext && entityContext.getEntity() instanceof Projectile) return getShape(state, level, pos, context);
-        return Shapes.empty();
+        if (!(context instanceof EntityCollisionContext entityContext) || !(entityContext.getEntity() instanceof Projectile)) return Shapes.empty();
+        Vec3 offset = state.getOffset(level, pos);
+        VoxelShape shape = state.getValue(COUNT) == 1 ? SINGLE_PROJECTILE_SHAPE : SHAPES[MAX_COUNT - 1];
+        return shape.move(offset.x, offset.y, offset.z);
     }
 
     @Override
