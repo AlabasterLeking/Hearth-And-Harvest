@@ -13,6 +13,7 @@ import net.mehvahdjukaar.every_compat.modules.farmersdelight.FarmersDelightModul
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceGenTask;
 import net.mehvahdjukaar.moonlight.api.set.wood.VanillaWoodTypes;
 import net.mehvahdjukaar.moonlight.api.set.wood.WoodType;
+import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,7 +25,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.tags.BlockTags;
 import vectorwing.farmersdelight.common.registry.ModBlockEntityTypes;
 import vectorwing.farmersdelight.common.tag.ModTags;
@@ -53,7 +53,7 @@ public class HHEveryCompatModule extends EveryCompatModule {
                         "half_cabinet",
                         () -> (HalfCabinetBlock) HHModBlocks.OAK_HALF_CABINET.get(),
                         () -> VanillaWoodTypes.OAK,
-                        w -> new HalfCabinetBlock(BlockBehaviour.Properties.ofFullCopy(w.planks))
+                        w -> new HalfCabinetBlock(Utils.copyPropertySafe(w.planks))
                 )
                 .requiresChildren(TRAPDOOR, SLAB)
                 .addTile(ModBlockEntityTypes.CABINET)
@@ -90,7 +90,7 @@ public class HHEveryCompatModule extends EveryCompatModule {
                         "bottle_rack",
                         () -> (BottleRackBlock) HHModBlocks.OAK_BOTTLE_RACK.get(),
                         () -> VanillaWoodTypes.OAK,
-                        w -> new BottleRackBlock(BlockBehaviour.Properties.ofFullCopy(w.planks))
+                        w -> new BottleRackBlock(Utils.copyPropertySafe(w.planks))
                 )
                 .addTile(HHModBlockEntities.BOTTLE_RACK)
                 .setTab(tab)
