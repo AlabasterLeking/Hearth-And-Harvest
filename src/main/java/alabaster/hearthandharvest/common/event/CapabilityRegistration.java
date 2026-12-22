@@ -5,8 +5,10 @@ import alabaster.hearthandharvest.common.block.entity.StompingBasinBlockEntity;
 import alabaster.hearthandharvest.common.fluid.BottleFluidHandler;
 import alabaster.hearthandharvest.common.fluid.EmptyBottleFluidHandler;
 import alabaster.hearthandharvest.common.fluid.HHFluidHandling;
+import alabaster.hearthandharvest.common.fluid.WateringCanFluidHandler;
 import alabaster.hearthandharvest.common.fluid.WineBottleFluidHandler;
 import alabaster.hearthandharvest.common.item.JugBlockItem;
+import alabaster.hearthandharvest.common.item.WateringCanItem;
 import alabaster.hearthandharvest.common.item.WineBottleItem;
 import alabaster.hearthandharvest.common.registry.HHDataMaps;
 import alabaster.hearthandharvest.common.registry.HHModBlockEntities;
@@ -58,6 +60,7 @@ public class CapabilityRegistration {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HHModBlockEntities.TREE_TAPPER.get(), (be, side) -> be.tank);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HHModBlockEntities.BASIN.get(), (be, side) -> be.tank);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HHModBlockEntities.SPRINKLER.get(), (be, side) -> be.tank);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HHModBlockEntities.WATERING_CAN.get(), (be, side) -> be.getFluidHandler());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, HHModBlockEntities.KEG.get(), (be, side) -> be.getFluidHandler(side));
     }
 
@@ -65,6 +68,7 @@ public class CapabilityRegistration {
         event.registerItem(Capabilities.FluidHandler.ITEM,
                 (stack, ctx) -> new FluidHandlerItemStack(HHModDataComponents.JUG_FLUID, stack, JugBlockItem.JUG_CAPACITY),
                 HHModItems.JUG.get());
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> new WateringCanFluidHandler(stack), wateringCans());
         event.registerItem(Capabilities.FluidHandler.ITEM, CapabilityRegistration::filledBottleHandler, bottleCandidates());
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> new FluidBucketWrapper(stack), HHModItems.GOAT_MILK_BUCKET.get());
         event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ctx) -> new EmptyBottleFluidHandler(stack), Items.GLASS_BOTTLE);
@@ -80,6 +84,10 @@ public class CapabilityRegistration {
         return stack.getItem() instanceof WineBottleItem wine
                 ? new WineBottleFluidHandler(stack, wine, fluid)
                 : new BottleFluidHandler(stack, fluid);
+    }
+
+    private static Item[] wateringCans() {
+        return HHModItems.ITEMS.getEntries().stream().map(holder -> (Item) holder.get()).filter(item -> item instanceof WateringCanItem).toArray(Item[]::new);
     }
 
     private static Item[] bottleCandidates() {

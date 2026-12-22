@@ -22,8 +22,6 @@ public enum WateringCanProvider implements IBlockComponentProvider {
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
         if (!(accessor.getBlockEntity() instanceof WateringCanBlockEntity wateringCan)) return;
         ItemStack can = wateringCan.getCan();
-        int water = can.getOrDefault(HHModDataComponents.WATER_LEVEL, 0);
-        tooltip.add(HHTextUtils.getTranslation("jade.watering_can.water", water, WateringCanItem.MAX_WATER).withStyle(ChatFormatting.AQUA));
 
         int fertilizer = can.getOrDefault(HHModDataComponents.BONEMEAL_LEVEL, 0);
         if (fertilizer > 0) {
@@ -33,7 +31,7 @@ public enum WateringCanProvider implements IBlockComponentProvider {
             tooltip.append(HHTextUtils.getTranslation("jade.watering_can.fertilizer", shown.getHoverName(), fertilizer, WateringCanItem.MAX_BONEMEAL).withStyle(ChatFormatting.GRAY));
         }
 
-        if (water < WateringCanItem.MAX_WATER && accessor.getLevel().isRainingAt(accessor.getPosition().above())) {
+        if (WateringCanItem.getWater(can) < WateringCanItem.MAX_WATER && accessor.getLevel().isRainingAt(accessor.getPosition().above())) {
             tooltip.add(HHTextUtils.getTranslation("jade.watering_can.raining").withStyle(ChatFormatting.GRAY));
         }
     }

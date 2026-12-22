@@ -22,7 +22,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
@@ -220,8 +222,9 @@ public class ScarecrowBlockEntity extends HHSyncedBlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ScarecrowBlockEntity scarecrow) {
-        if (!state.getValue(ScarecrowBlock.HAUNTED) || !(level instanceof ServerLevel server)) return;
         if ((level.getGameTime() + pos.asLong()) % 20L != 0L) return;
+        addUpper(level, pos, state);
+        if (!state.getValue(ScarecrowBlock.HAUNTED) || !(level instanceof ServerLevel server)) return;
 
         Vec3 center = Vec3.atBottomCenterOf(pos).add(0.0D, 1.5D, 0.0D);
         boolean night = isNight(level);
@@ -243,6 +246,13 @@ public class ScarecrowBlockEntity extends HHSyncedBlockEntity {
             scarecrow.vanishCrows(server, pos, state);
         }
         scarecrow.tickHarvestMoon(server, players, center);
+    }
+
+    private static void addUpper(Level level, BlockPos pos, BlockState state) {
+        if (ScarecrowBlock.isUpper(state) || ScarecrowBlock.hasUpper(level, pos)) return;
+        BlockPos above = pos.above();
+        if (above.getY() >= level.getMaxBuildHeight() || !level.getBlockState(above).canBeReplaced()) return;
+        level.setBlock(above, ScarecrowBlock.migrate(state).setValue(ScarecrowBlock.HALF, DoubleBlockHalf.UPPER), Block.UPDATE_ALL);
     }
 
     private void trackWatchers(List<ServerPlayer> players, Vec3 center, boolean night) {
@@ -408,4 +418,4 @@ public class ScarecrowBlockEntity extends HHSyncedBlockEntity {
         tag.putLong("StareUntil", stareUntil);
         return tag;
     }
-}
+}

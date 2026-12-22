@@ -12,8 +12,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -33,25 +31,12 @@ public class HorseshoeItem extends Item {
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
         if (!(target instanceof AbstractHorse horse)) return InteractionResult.PASS;
         if (!horse.isTamed()) return InteractionResult.PASS;
+        if (!HorseshoeEventHandler.getHorseshoe(horse).isEmpty()) return InteractionResult.PASS;
         if (player.level().isClientSide()) return InteractionResult.SUCCESS;
-        boolean shod = !HorseshoeEventHandler.getHorseshoe(horse).isEmpty();
-        if (shod && player.isCrouching()) {
-            ItemStack shoe = HorseshoeEventHandler.getHorseshoe(horse).copy();
-            horse.removeData(HHModAttachments.HORSESHOE_ITEM);
-            AttributeInstance speedAttr = horse.getAttribute(Attributes.MOVEMENT_SPEED);
-            if (speedAttr != null && speedAttr.hasModifier(HorseshoeEventHandler.SPEED_MODIFIER_ID))
-                speedAttr.removeModifier(HorseshoeEventHandler.SPEED_MODIFIER_ID);
-            if (!player.getInventory().add(shoe)) player.drop(shoe, false);
-            horse.level().playSound(null, horse, SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.PLAYERS, 1.0f, 0.8f);
-            return InteractionResult.SUCCESS;
-        }
-        if (!shod) {
-            horse.setData(HHModAttachments.HORSESHOE_ITEM, stack.copyWithCount(1));
-            if (!player.getAbilities().instabuild) stack.shrink(1);
-            horse.level().playSound(null, horse, SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.PLAYERS, 1.0f, 1.2f);
-            return InteractionResult.SUCCESS;
-        }
-        return InteractionResult.PASS;
+        horse.setData(HHModAttachments.HORSESHOE_ITEM, stack.copyWithCount(1));
+        if (!player.getAbilities().instabuild) stack.shrink(1);
+        horse.level().playSound(null, horse, SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.PLAYERS, 1.0f, 1.2f);
+        return InteractionResult.SUCCESS;
     }
 
     @Override

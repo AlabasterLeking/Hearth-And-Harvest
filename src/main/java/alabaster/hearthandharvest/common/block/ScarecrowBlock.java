@@ -41,9 +41,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.RotationSegment;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -57,11 +59,12 @@ public class ScarecrowBlock extends BaseEntityBlock {
     public static final BooleanProperty HAUNTED = BooleanProperty.create("haunted");
     public static final BooleanProperty SHEARED = BooleanProperty.create("sheared");
     public static final EnumProperty<LegacyFacing> LEGACY_FACING = EnumProperty.create("facing", LegacyFacing.class);
-    protected static final VoxelShape SHAPE = Block.box(4, 0, 4, 12, 32, 12);
+    public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
+    protected static final VoxelShape SHAPE = Block.box(4, 0, 4, 12, 16, 12);
 
     public ScarecrowBlock(Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(ROTATION, 0).setValue(HAUNTED, false).setValue(SHEARED, false).setValue(LEGACY_FACING, LegacyFacing.NONE));
+        registerDefaultState(stateDefinition.any().setValue(ROTATION, 0).setValue(HAUNTED, false).setValue(SHEARED, false).setValue(LEGACY_FACING, LegacyFacing.NONE).setValue(HALF, DoubleBlockHalf.LOWER));
     }
 
     @Override
@@ -79,7 +82,21 @@ public class ScarecrowBlock extends BaseEntityBlock {
         return state.setValue(ROTATION, facing.rotation).setValue(LEGACY_FACING, LegacyFacing.NONE);
     }
 
+    public static boolean isUpper(BlockState state) {
+        return state.getValue(HALF) == DoubleBlockHalf.UPPER;
+    }
+
+    public static boolean hasUpper(Level level, BlockPos pos) {
+        BlockState above = level.getBlockState(pos.above());
+        return above.getBlock() instanceof ScarecrowBlock && isUpper(above);
+    }
+
     public static void haunt(ServerLevel level, BlockPos pos, BlockState state, @Nullable ServerPlayer cause) {
+        if (isUpper(state)) {
+            pos = pos.below();
+            state = level.getBlockState(pos);
+            if (!(state.getBlock() instanceof ScarecrowBlock) || isUpper(state)) return;
+        }
         if (state.getValue(HAUNTED)) return;
         level.setBlock(pos, state.setValue(HAUNTED, true), Block.UPDATE_ALL);
         ScarecrowBlockEntity.track(level, pos);
@@ -97,6 +114,11 @@ public class ScarecrowBlock extends BaseEntityBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (isUpper(state)) {
+            BlockState lower = level.getBlockState(pos.below());
+            if (!lower.is(this) || isUpper(lower)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return useItemOn(stack, lower, level, pos.below(), player, hand, hit);
+        }
         if (!state.getValue(HAUNTED)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         boolean shearing = stack.is(Tags.Items.TOOLS_SHEAR) && !state.getValue(SHEARED);
         boolean stuffing = stack.is(Items.HAY_BLOCK) && state.getValue(SHEARED);
@@ -141,7 +163,43 @@ public class ScarecrowBlock extends BaseEntityBlock {
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (isUpper(state)) return;
         if (state.getValue(HAUNTED)) ScarecrowBlockEntity.track(level, pos);
+        if (hasUpper(level, pos)) {
+            BlockState upper = state.setValue(HALF, DoubleBlockHalf.UPPER);
+            if (level.getBlockState(pos.above()) != upper) level.setBlock(pos.above(), upper, Block.UPDATE_ALL);
+        }
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!isUpper(state)) level.setBlock(pos.above(), state.setValue(HALF, DoubleBlockHalf.UPPER), Block.UPDATE_ALL);
+    }
+
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (!level.isClientSide && player.isCreative() && isUpper(state)) {
+            BlockState lower = level.getBlockState(pos.below());
+            if (lower.is(this) && !isUpper(lower)) level.destroyBlock(pos.below(), false, player);
+        }
+        return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!level.isClientSide && !state.is(newState.getBlock())) {
+            boolean upper = isUpper(state);
+            BlockPos otherPos = upper ? pos.below() : pos.above();
+            BlockState other = level.getBlockState(otherPos);
+            if (other.is(this) && isUpper(other) != upper) level.destroyBlock(otherPos, upper);
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
+    @Override
+    public PushReaction getPistonPushReaction(BlockState state) {
+        return PushReaction.BLOCK;
     }
 
     @Override
@@ -163,17 +221,26 @@ public class ScarecrowBlock extends BaseEntityBlock {
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.ENTITYBLOCK_ANIMATED;
+        return isUpper(state) ? RenderShape.INVISIBLE : RenderShape.ENTITYBLOCK_ANIMATED;
     }
 
+    @Nullable
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockPos pos = context.getClickedPos();
+        Level level = context.getLevel();
+        if (pos.getY() >= level.getMaxBuildHeight() - 1 || !level.getBlockState(pos.above()).canBeReplaced(context)) return null;
         return defaultBlockState().setValue(ROTATION, RotationSegment.convertToSegment(context.getRotation() + 180.0F));
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (isUpper(state)) {
+            BlockState lower = level.getBlockState(pos.below());
+            if (!lower.is(this) || isUpper(lower)) return InteractionResult.PASS;
+            return useWithoutItem(lower, level, pos.below(), player, hit);
+        }
         if (!level.isClientSide) {
             BlockState current = migrate(state);
             level.setBlock(pos, current.setValue(ROTATION, (current.getValue(ROTATION) + 1) % 16), Block.UPDATE_ALL);
@@ -197,18 +264,19 @@ public class ScarecrowBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(ROTATION, HAUNTED, SHEARED, LEGACY_FACING);
+        builder.add(ROTATION, HAUNTED, SHEARED, LEGACY_FACING, HALF);
     }
 
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new ScarecrowBlockEntity(pos, state);
+        return isUpper(state) ? null : new ScarecrowBlockEntity(pos, state);
     }
 
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (isUpper(state)) return null;
         BlockEntityTicker<ScarecrowBlockEntity> ticker = level.isClientSide ? ScarecrowBlockEntity::clientTick : ScarecrowBlockEntity::serverTick;
         return createTickerHelper(type, HHModBlockEntities.SCARECROW.get(), ticker);
     }
@@ -233,4 +301,4 @@ public class ScarecrowBlock extends BaseEntityBlock {
             return name;
         }
     }
-}
+}

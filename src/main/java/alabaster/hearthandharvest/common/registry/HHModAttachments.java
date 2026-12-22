@@ -55,5 +55,6 @@ public class HHModAttachments {
     public static final Supplier<AttachmentType<ItemStack>> HORSESHOE_ITEM =
             ATTACHMENT_TYPES.register("horseshoe_item",
                     () -> AttachmentType.builder(() -> ItemStack.EMPTY)
-                            .serialize(ItemStack.OPTIONAL_CODEC).build());
+                            .serialize(ItemStack.OPTIONAL_CODEC)
+                            .sync(ItemStack.OPTIONAL_STREAM_CODEC).build());
 }

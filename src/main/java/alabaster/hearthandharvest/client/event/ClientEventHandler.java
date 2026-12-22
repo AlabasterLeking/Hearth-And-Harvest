@@ -45,11 +45,17 @@ import net.minecraft.world.item.Items;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.level.FoliageColor;
 import net.minecraft.world.level.GrassColor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.model.HorseModel;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -57,6 +63,7 @@ import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
+import java.util.List;
 
 @SuppressWarnings("unused")
 @EventBusSubscriber(modid = HearthAndHarvest.MODID, value = Dist.CLIENT)
@@ -188,6 +195,16 @@ public class ClientEventHandler {
                 renderer.addLayer(new CrowOnShoulderLayer(renderer, event.getEntityModels()));
             }
         }
+        for (EntityType<? extends AbstractHorse> type : List.of(EntityType.HORSE, EntityType.DONKEY, EntityType.MULE, EntityType.SKELETON_HORSE, EntityType.ZOMBIE_HORSE)) {
+            addHorseshoeLayer(event, type);
+        }
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static void addHorseshoeLayer(EntityRenderersEvent.AddLayers event, EntityType<? extends AbstractHorse> type) {
+        if (event.getRenderer(type) instanceof LivingEntityRenderer renderer && renderer.getModel() instanceof HorseModel) {
+            renderer.addLayer(new HorseshoeLayer(renderer, event.getEntityModels()));
+        }
     }
 
     @SubscribeEvent
@@ -203,6 +220,13 @@ public class ClientEventHandler {
         );
 
         event.registerItem(new WateringCanClientExtensions(), WateringCans.itemArray());
+
+        event.registerBlock(new IClientBlockExtensions() {
+            @Override
+            public boolean areBreakingParticlesTinted(BlockState state, ClientLevel level, BlockPos pos) {
+                return false;
+            }
+        }, HHModBlocks.TRELLIS.get(), HHModBlocks.CROP_TRELLIS.get());
 
         event.registerItem(
                 new IClientItemExtensions() {
@@ -373,6 +397,7 @@ public class ClientEventHandler {
         event.registerLayerDefinition(CrowModel.LAYER_LOCATION, CrowModel::createBodyLayer);
         event.registerLayerDefinition(ThrownPitchforkModel.LAYER_LOCATION, ThrownPitchforkModel::createBodyLayer);
         event.registerLayerDefinition(ManurePileModel.LAYER_LOCATION, ManurePileModel::createBodyLayer);
+        event.registerLayerDefinition(HorseshoeLayer.LAYER_LOCATION, HorseshoeLayer::createBodyLayer);
     }
 
     @SubscribeEvent

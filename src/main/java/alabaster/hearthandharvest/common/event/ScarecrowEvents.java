@@ -165,7 +165,7 @@ public class ScarecrowEvents {
                 for (int z = 0; z < 16; z++) {
                     for (int x = 0; x < 16; x++) {
                         BlockState state = section.getBlockState(x, y, z);
-                        if (!state.is(HHModBlocks.SCARECROW.get())) continue;
+                        if (!state.is(HHModBlocks.SCARECROW.get()) || ScarecrowBlock.isUpper(state)) continue;
                         BlockPos pos = chunk.getPos().getWorldPosition().offset(x, baseY + y, z);
                         BlockState migrated = ScarecrowBlock.migrate(state);
                         if (migrated != state) chunk.setBlockState(pos, migrated, false);
@@ -216,4 +216,4 @@ public class ScarecrowEvents {
         }
         return true;
     }
-}
+}

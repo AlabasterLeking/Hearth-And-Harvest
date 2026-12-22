@@ -1,14 +1,19 @@
 package alabaster.hearthandharvest.common.block;
 
 import alabaster.hearthandharvest.common.block.entity.WateringCanBlockEntity;
+import alabaster.hearthandharvest.common.fluid.HHFluidHandling;
+import alabaster.hearthandharvest.common.item.WateringCanItem;
 import alabaster.hearthandharvest.common.item.WateringCans;
 import alabaster.hearthandharvest.common.registry.HHModBlockEntities;
+import alabaster.hearthandharvest.common.tag.HHModTags;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -84,6 +89,35 @@ public class WateringCanBlock extends BaseEntityBlock {
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!(newState.getBlock() instanceof WateringCanBlock)) super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof WateringCanBlockEntity can ? HHFluidHandling.comparatorOutput(can.getFluidHandler()) : 0;
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (!(level.getBlockEntity(pos) instanceof WateringCanBlockEntity can)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        ItemStack contents = can.getCan();
+        boolean fertilizer = stack.is(HHModTags.BONEMEAL_SUBSTITUTES);
+        ItemStack remainder = WateringCanItem.absorb(contents, fertilizer ? stack : stack.copyWithCount(1), player);
+        if (remainder != null) {
+            if (!level.isClientSide()) {
+                can.setCan(contents);
+                if (!fertilizer) HHFluidHandling.giveResult(player, hand, stack, remainder);
+                else if (!player.getAbilities().instabuild) player.setItemInHand(hand, remainder);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        }
+        if (HHFluidHandling.testFilling(stack, can.getFluidHandler()).getFirst() <= 0) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (level.isClientSide()) return ItemInteractionResult.SUCCESS;
+        return HHFluidHandling.useOnTank(level, pos, player, hand, can.getFluidHandler(), null);
     }
 
     @Override

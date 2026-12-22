@@ -223,6 +223,7 @@ public class CornMazeStructurePiece extends StructurePiece {
                                     .setValue(ScarecrowBlock.ROTATION, RotationSegment.convertToSegment(face));
                             if (random.nextFloat() < Config.CORN_MAZE_HAUNTED_SCARECROW_CHANCE.get()) scarecrow = scarecrow.setValue(ScarecrowBlock.HAUNTED, true);
                             level.setBlock(placePos, scarecrow, 2);
+                            if (box.isInside(placePos.above())) level.setBlock(placePos.above(), scarecrow.setValue(ScarecrowBlock.HALF, DoubleBlockHalf.UPPER), 2);
                         } else if (roll < 0.9f) {
                             level.setBlock(placePos, Blocks.HAY_BLOCK.defaultBlockState(), 2);
                         }
@@ -358,4 +359,4 @@ public class CornMazeStructurePiece extends StructurePiece {
                     .setValue(LanternBlock.HANGING, true), 2);
         }
     }
-}
+}

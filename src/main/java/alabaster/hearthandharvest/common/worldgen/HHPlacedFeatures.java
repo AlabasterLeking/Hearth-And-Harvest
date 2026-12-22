@@ -56,7 +56,7 @@ public class HHPlacedFeatures {
         context.register(APPLE_TREE, new PlacedFeature(
                 configuredFeatures.getOrThrow(HHConfiguredFeatures.APPLE_TREE),
                 List.of(
-                        PlacementUtils.countExtra(0, 0.1F, 1),
+                        RarityFilter.onAverageOnceEvery(40),
                         InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(0),
                         PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,
@@ -80,7 +80,7 @@ public class HHPlacedFeatures {
         context.register(APPLE_ORCHARD, new PlacedFeature(
                 configuredFeatures.getOrThrow(HHConfiguredFeatures.APPLE_ORCHARD),
                 List.of(
-                        RarityFilter.onAverageOnceEvery(160),
+                        RarityFilter.onAverageOnceEvery(400),
                         InSquarePlacement.spread(),
                         HeightmapPlacement.onHeightmap(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
                         BiomeFilter.biome()

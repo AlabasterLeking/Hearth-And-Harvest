@@ -51,8 +51,9 @@ import javax.annotation.Nullable;
 
 public class WateringCanItem extends Item {
 
-    // Maximum water and bone meal charges.
-    public static final int MAX_WATER = 64;
+    // Maximum water in millibuckets and bone meal charges.
+    public static final int MAX_WATER = 2 * HHFluidHandling.MB_BUCKET;
+    public static final int WATER_PER_USE = 16;
     public static final int MAX_BONEMEAL = 32;
     private static final int POUR_DELAY = 6;
     private static final int POUR_INTERVAL = 20;
@@ -74,7 +75,7 @@ public class WateringCanItem extends Item {
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
-        return getWaterCharge(stack) > 0;
+        return getWater(stack) > 0;
     }
 
     @Override
@@ -84,7 +85,7 @@ public class WateringCanItem extends Item {
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        return Math.round(13.0F * getWaterCharge(stack) / MAX_WATER);
+        return Math.round(13.0F * getWater(stack) / MAX_WATER);
     }
 
     public static int getFertilizerBarWidth(ItemStack stack) {
@@ -106,39 +107,10 @@ public class WateringCanItem extends Item {
     }
 
     @Override
-    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
-        Player player = context.getPlayer();
-        if (player == null || player.isSecondaryUseActive() || getWaterCharge(stack) >= MAX_WATER) return InteractionResult.PASS;
-        Level level = context.getLevel();
-        BlockPos pos = context.getClickedPos();
-        BlockState state = level.getBlockState(pos);
-        if (state.is(Blocks.WATER_CAULDRON)) {
-            if (!level.isClientSide()) {
-                LayeredCauldronBlock.lowerFillLevel(state, level, pos);
-                fill(level, pos, stack, MAX_WATER);
-            }
-            return InteractionResult.sidedSuccess(level.isClientSide());
-        }
-        if (level.getFluidState(pos).is(FluidTags.WATER)) {
-            if (!level.isClientSide()) fill(level, pos, stack, MAX_WATER);
-            return InteractionResult.sidedSuccess(level.isClientSide());
-        }
-        IFluidHandler handler = level.getCapability(Capabilities.FluidHandler.BLOCK, pos, context.getClickedFace());
-        if (handler == null) return InteractionResult.PASS;
-        FluidStack request = new FluidStack(Fluids.WATER, toMillibuckets(MAX_WATER - getWaterCharge(stack)));
-        FluidStack available = handler.drain(request, IFluidHandler.FluidAction.SIMULATE);
-        if (available.isEmpty()) return InteractionResult.PASS;
-        if (!level.isClientSide()) {
-            FluidStack drained = handler.drain(request, IFluidHandler.FluidAction.EXECUTE);
-            fill(level, pos, stack, toCharges(drained.getAmount()));
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide());
-    }
-
-    @Override
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
-        if (player == null || !player.isSecondaryUseActive()) return InteractionResult.PASS;
+        if (player == null) return InteractionResult.PASS;
+        if (!player.isSecondaryUseActive()) return fillFromCauldron(context);
         BlockPlaceContext placeContext = new BlockPlaceContext(context);
         if (!placeContext.canPlace()) return InteractionResult.PASS;
         Level level = context.getLevel();
@@ -151,6 +123,21 @@ public class WateringCanItem extends Item {
             level.playSound(null, pos, SoundEvents.COPPER_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
             level.gameEvent(player, GameEvent.BLOCK_PLACE, pos);
             if (!player.getAbilities().instabuild) context.getItemInHand().shrink(1);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    private InteractionResult fillFromCauldron(UseOnContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        BlockState state = level.getBlockState(pos);
+        ItemStack stack = context.getItemInHand();
+        int missing = MAX_WATER - getWater(stack);
+        if (missing <= 0 || !state.is(Blocks.WATER_CAULDRON)) return InteractionResult.PASS;
+        if (!level.isClientSide()) {
+            int layers = Math.min(state.getValue(LayeredCauldronBlock.LEVEL), Mth.positiveCeilDiv(missing * LayeredCauldronBlock.MAX_FILL_LEVEL, HHFluidHandling.MB_BUCKET));
+            for (int i = 0; i < layers; i++) LayeredCauldronBlock.lowerFillLevel(level.getBlockState(pos), level, pos);
+            fill(level, pos, stack, layers * HHFluidHandling.MB_BUCKET / LayeredCauldronBlock.MAX_FILL_LEVEL);
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
@@ -200,35 +187,28 @@ public class WateringCanItem extends Item {
                 BlockState targetState = level.getBlockState(pos);
 
                 if (level.getFluidState(pos).is(FluidTags.WATER)) {
-                    if (getWaterCharge(canStack) < MAX_WATER) {
+                    if (getWater(canStack) < MAX_WATER) {
                         if (!level.isClientSide()) fill(level, pos, canStack, MAX_WATER);
                         return InteractionResultHolder.sidedSuccess(canStack, level.isClientSide());
                     }
                 }
 
                 // Extinguish fire or any LIT block
-                if (isExtinguishable(targetState)) {
-                    if (getWaterCharge(canStack) > 0) {
-                        if (!level.isClientSide()) {
-                            if (targetState.getBlock() == Blocks.FIRE) {
-                                level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
-                            } else {
-                                level.setBlock(pos, targetState.setValue(CampfireBlock.LIT, false), 3);
-                            }
-                            level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 1.0F, 1.0F);
-                            consumeWater(canStack);
-                        }
-                        return InteractionResultHolder.sidedSuccess(canStack, level.isClientSide());
+                if (isExtinguishable(targetState) && getWater(canStack) > 0) {
+                    if (!level.isClientSide()) {
+                        extinguish(level, pos, targetState, player);
+                        consumeWater(canStack);
                     }
+                    return InteractionResultHolder.sidedSuccess(canStack, level.isClientSide());
                 }
             }
 
-            if (player.isInWater() && getWaterCharge(canStack) < MAX_WATER) {
+            if (player.isInWater() && getWater(canStack) < MAX_WATER) {
                 if (!level.isClientSide()) fill(level, player.blockPosition(), canStack, MAX_WATER);
                 return InteractionResultHolder.sidedSuccess(canStack, level.isClientSide());
             }
 
-            if (getWaterCharge(canStack) > 0) {
+            if (getWater(canStack) > 0) {
                 player.startUsingItem(hand);
                 if (!level.isClientSide()) {
                     level.playSound(null, player.blockPosition(), SoundEvents.BUCKET_EMPTY, SoundSource.PLAYERS, 0.5F, 1.4F);
@@ -279,7 +259,7 @@ public class WateringCanItem extends Item {
     }
 
     @Nullable
-    private ItemStack absorb(ItemStack can, ItemStack other, Player player) {
+    public static ItemStack absorb(ItemStack can, ItemStack other, Player player) {
         if (other.isEmpty()) return null;
         if (other.is(HHModTags.BONEMEAL_SUBSTITUTES)) {
             int current = getBoneMealCharge(can);
@@ -290,15 +270,15 @@ public class WateringCanItem extends Item {
             player.playSound(SoundEvents.BONE_MEAL_USE, 0.8F, 1.0F);
             return other.copyWithCount(other.getCount() - added);
         }
-        int missing = MAX_WATER - getWaterCharge(can);
+        int missing = MAX_WATER - getWater(can);
         if (missing <= 0 || other.getCount() != 1) return null;
         ItemStack container = other.copy();
         IFluidHandlerItem handler = container.getCapability(Capabilities.FluidHandler.ITEM);
         if (handler == null) return null;
-        FluidStack drained = handler.drain(new FluidStack(Fluids.WATER, toMillibuckets(missing)), IFluidHandler.FluidAction.EXECUTE);
+        FluidStack drained = handler.drain(new FluidStack(Fluids.WATER, missing), IFluidHandler.FluidAction.EXECUTE);
         if (drained.isEmpty()) drained = handler.drain(new FluidStack(Fluids.WATER, HHFluidHandling.MB_BUCKET), IFluidHandler.FluidAction.EXECUTE);
         if (drained.isEmpty()) return null;
-        addWater(can, toCharges(drained.getAmount()));
+        addWater(can, drained.getAmount());
         player.playSound(SoundEvents.BUCKET_FILL, 1.0F, 1.0F);
         return handler.getContainer();
     }
@@ -307,7 +287,7 @@ public class WateringCanItem extends Item {
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
         if (level.isClientSide() || level.getGameTime() % RAIN_FILL_INTERVAL != 0) return;
         if (!level.isRainingAt(BlockPos.containing(entity.getEyePosition()))) return;
-        if (Config.WATERING_CAN_RAIN_FILL.get()) addWater(stack, 1);
+        if (Config.WATERING_CAN_RAIN_FILL.get()) addWater(stack, WATER_PER_USE);
         if (!Config.WATERING_CAN_WEATHERING.get() || !(entity instanceof Player player) || player.isUsingItem() || level.random.nextFloat() >= RAIN_OXIDATION_CHANCE) return;
         WateringCans.next(this).ifPresent(next -> replace(player.getInventory(), stack, stack.transmuteCopy(next, 1)));
     }
@@ -324,10 +304,18 @@ public class WateringCanItem extends Item {
     }
 
     public static boolean addWater(ItemStack stack, int amount) {
-        int water = stack.getOrDefault(HHModDataComponents.WATER_LEVEL, 0);
+        int water = getWater(stack);
         if (water >= MAX_WATER) return false;
-        stack.set(HHModDataComponents.WATER_LEVEL, Math.min(MAX_WATER, water + amount));
+        setWater(stack, water + amount);
         return true;
+    }
+
+    public static int getWater(ItemStack stack) {
+        return stack.getOrDefault(HHModDataComponents.WATER_LEVEL, 0);
+    }
+
+    public static void setWater(ItemStack stack, int amount) {
+        stack.set(HHModDataComponents.WATER_LEVEL, Mth.clamp(amount, 0, MAX_WATER));
     }
 
     private void fill(Level level, BlockPos pos, ItemStack stack, int amount) {
@@ -335,18 +323,10 @@ public class WateringCanItem extends Item {
         level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.PLAYERS, 1.0F, 1.0F);
     }
 
-    private static int toMillibuckets(int charges) {
-        return Mth.positiveCeilDiv(charges * HHFluidHandling.MB_BUCKET, MAX_WATER);
-    }
-
-    private static int toCharges(int millibuckets) {
-        return Mth.positiveCeilDiv(millibuckets * MAX_WATER, HHFluidHandling.MB_BUCKET);
-    }
-
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remainingUseDuration) {
         if (!(entity instanceof Player player)) return;
-        if (getWaterCharge(stack) <= 0) {
+        if (getWater(stack) <= 0) {
             player.stopUsingItem();
             return;
         }
@@ -403,6 +383,7 @@ public class WateringCanItem extends Item {
             soilPos.set(plantPos.getX(), plantPos.getY() - 1, plantPos.getZ());
 
             if (harden(level, plantPos) | harden(level, soilPos)) watered = true;
+            if (extinguishAt(level, plantPos) | extinguishAt(level, soilPos)) watered = true;
 
             BlockState soilState = level.getBlockState(soilPos);
             if (soilState.hasProperty(FarmBlock.MOISTURE)) {
@@ -449,20 +430,34 @@ public class WateringCanItem extends Item {
         return true;
     }
 
-    private boolean isExtinguishable(BlockState state) {
-        // Check for blocks with the LIT property
-        if (state.hasProperty(CampfireBlock.LIT) && state.getValue(CampfireBlock.LIT)) {
-            return true; // Campfires or any block with LIT property
+    private static boolean isExtinguishable(BlockState state) {
+        if (state.is(BlockTags.FIRE)) return true;
+        if (state.getBlock() instanceof CampfireBlock) return state.getValue(CampfireBlock.LIT);
+        return state.getBlock() instanceof AbstractCandleBlock && AbstractCandleBlock.isLit(state);
+    }
+
+    private static void extinguish(Level level, BlockPos pos, BlockState state, @Nullable Player player) {
+        if (state.is(BlockTags.FIRE)) {
+            level.removeBlock(pos, false);
+        } else if (state.getBlock() instanceof CampfireBlock) {
+            CampfireBlock.dowse(player, level, pos, state);
+            level.setBlock(pos, state.setValue(CampfireBlock.LIT, false), Block.UPDATE_ALL);
+        } else if (state.getBlock() instanceof AbstractCandleBlock) {
+            AbstractCandleBlock.extinguish(player, state, level, pos);
+            return;
         }
-        if (state.getBlock() == Blocks.FIRE) {
-            return true; // Fire block
-        }
-        return false;
+        level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.7F, 1.6F);
+    }
+
+    private static boolean extinguishAt(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (!isExtinguishable(state)) return false;
+        extinguish(level, pos, state, null);
+        return true;
     }
 
     private void consumeWater(ItemStack stack) {
-        int water = stack.getOrDefault(HHModDataComponents.WATER_LEVEL, 0);
-        stack.set(HHModDataComponents.WATER_LEVEL, Math.max(0, water - 1));
+        setWater(stack, getWater(stack) - WATER_PER_USE);
     }
 
     private void consumeFertilizer(ItemStack stack, int used) {
@@ -474,29 +469,25 @@ public class WateringCanItem extends Item {
         }
     }
 
-    private int getWaterCharge(ItemStack stack) {
-        return stack.getOrDefault(HHModDataComponents.WATER_LEVEL, 0);
-    }
-
-    private int getBoneMealCharge(ItemStack stack) {
+    private static int getBoneMealCharge(ItemStack stack) {
         return stack.getOrDefault(HHModDataComponents.BONEMEAL_LEVEL, 0);
     }
 
-    private void setBoneMealCharge(ItemStack stack, int value) {
+    private static void setBoneMealCharge(ItemStack stack, int value) {
         stack.set(HHModDataComponents.BONEMEAL_LEVEL, value);
     }
 
-    private Item getFertilizerItem(ItemStack stack) {
+    private static Item getFertilizerItem(ItemStack stack) {
         return stack.getOrDefault(HHModDataComponents.FERTILIZER_ITEM, Items.AIR);
     }
 
-    private void setFertilizerItem(ItemStack stack, Item item) {
+    private static void setFertilizerItem(ItemStack stack, Item item) {
         stack.set(HHModDataComponents.FERTILIZER_ITEM, item);
     }
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
-        int waterLevel = getWaterCharge(stack);
+        int waterLevel = getWater(stack);
         int boneMealLevel = getBoneMealCharge(stack);
         Item fertilizerItem = getFertilizerItem(stack);
 
@@ -507,7 +498,7 @@ public class WateringCanItem extends Item {
 
         tooltipComponents.add(
                 Component.translatable("tooltip.hearthandharvest.watering_can.water")
-                        .append(Component.literal(": " + waterLevel + " / " + MAX_WATER))
+                        .append(Component.literal(": " + waterLevel + " / " + MAX_WATER + " mB"))
                         .withStyle(ChatFormatting.AQUA, ChatFormatting.ITALIC)
         );
         tooltipComponents.add(

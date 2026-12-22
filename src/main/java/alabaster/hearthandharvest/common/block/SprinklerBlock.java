@@ -93,7 +93,7 @@ public class SprinklerBlock extends BaseEntityBlock {
                     : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
-        if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection()))
+        if (HHFluidHandling.useOnTank(level, pos, player, hand, be.tank, null).consumesAction())
             return ItemInteractionResult.sidedSuccess(false);
 
         if (fertilizer && be.addFertilizer(stack, player.getAbilities().instabuild) > 0)
