@@ -5,6 +5,7 @@ import alabaster.hearthandharvest.common.block.trellis.LegacyTrellisPlant;
 import alabaster.hearthandharvest.common.block.trellis.TrellisBlock;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -19,8 +20,21 @@ import java.util.List;
 
 public class TrellisPlantModel extends BakedModelWrapper<BakedModel> {
 
-    public TrellisPlantModel(BakedModel original) {
+    private final TextureAtlasSprite particle;
+
+    public TrellisPlantModel(BakedModel original, TextureAtlasSprite particle) {
         super(original);
+        this.particle = particle;
+    }
+
+    @Override
+    public TextureAtlasSprite getParticleIcon() {
+        return particle;
+    }
+
+    @Override
+    public TextureAtlasSprite getParticleIcon(ModelData data) {
+        return particle;
     }
 
     @Override
