@@ -164,6 +164,9 @@ dependencies {
     // Create
     compileOnly "curse.maven:create-328085:${create_version}"
 
+    // Quark
+    compileOnly "maven.modrinth:quark:${quark_version}"
+
     // Every Compat
     compileOnly "curse.maven:selene-499980:${moonlight_version}"
     compileOnly "curse.maven:every-compat-628539:${ec_version}"

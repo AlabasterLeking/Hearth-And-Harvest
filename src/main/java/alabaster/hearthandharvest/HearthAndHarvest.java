@@ -19,6 +19,7 @@ import alabaster.hearthandharvest.common.registry.*;
 import alabaster.hearthandharvest.common.tag.HHModTags;
 import alabaster.hearthandharvest.common.worldgen.VillageCrops;
 import alabaster.hearthandharvest.integration.CreateCompat;
+import alabaster.hearthandharvest.integration.QuarkCompat;
 import alabaster.hearthandharvest.integration.ThirstWasTakenCompat;
 import alabaster.hearthandharvest.integration.everycompat.EveryCompatPlugin;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -116,6 +117,10 @@ public class HearthAndHarvest {
 
         if (ModList.get().isLoaded("create")) {
             NeoForge.EVENT_BUS.register(CreateCompat.class);
+        }
+
+        if (ModList.get().isLoaded("quark")) {
+            NeoForge.EVENT_BUS.register(QuarkCompat.class);
         }
     }
 

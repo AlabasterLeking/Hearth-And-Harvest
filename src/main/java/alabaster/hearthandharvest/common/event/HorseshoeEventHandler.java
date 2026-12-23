@@ -25,8 +25,8 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 @EventBusSubscriber(modid = HearthAndHarvest.MODID)
 public class HorseshoeEventHandler {
 
-    public static final ResourceLocation SPEED_MODIFIER_ID =
-            ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "horseshoe_speed");
+    public static final ResourceLocation EFFICIENCY_MODIFIER_ID =
+            ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "horseshoe_efficiency");
 
     public static ItemStack getHorseshoe(AbstractHorse horse) {
         return horse.hasData(HHModAttachments.HORSESHOE_ITEM) ? horse.getData(HHModAttachments.HORSESHOE_ITEM) : ItemStack.EMPTY;
@@ -55,29 +55,17 @@ public class HorseshoeEventHandler {
         if (!(event.getEntity() instanceof AbstractHorse horse)) return;
         if (horse.level().isClientSide()) return;
 
-        AttributeInstance speedAttr = horse.getAttribute(Attributes.MOVEMENT_SPEED);
+        AttributeInstance efficiency = horse.getAttribute(Attributes.MOVEMENT_EFFICIENCY);
         if (getHorseshoe(horse).isEmpty()) {
-            if (speedAttr != null && speedAttr.hasModifier(SPEED_MODIFIER_ID))
-                speedAttr.removeModifier(SPEED_MODIFIER_ID);
+            if (efficiency != null) efficiency.removeModifier(EFFICIENCY_MODIFIER_ID);
             return;
         }
 
         if (!horse.hasEffect(MobEffects.FIRE_RESISTANCE))
             horse.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 0, false, false));
 
-        if (speedAttr == null) return;
-        double bonus = 0.0D;
-        if (horse.onGround()) {
-            float factor = horse.level().getBlockState(horse.blockPosition().below()).getBlock().getSpeedFactor();
-            if (factor < 1.0f) bonus = (1.0f / factor) - 1.0f;
-        }
-        AttributeModifier current = speedAttr.getModifier(SPEED_MODIFIER_ID);
-        if (bonus > 0.0D) {
-            if (current == null || current.amount() != bonus)
-                speedAttr.addOrUpdateTransientModifier(new AttributeModifier(SPEED_MODIFIER_ID, bonus, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-        } else if (current != null) {
-            speedAttr.removeModifier(SPEED_MODIFIER_ID);
-        }
+        if (efficiency != null && !efficiency.hasModifier(EFFICIENCY_MODIFIER_ID))
+            efficiency.addTransientModifier(new AttributeModifier(EFFICIENCY_MODIFIER_ID, 1.0D, AttributeModifier.Operation.ADD_VALUE));
     }
 
     @SubscribeEvent

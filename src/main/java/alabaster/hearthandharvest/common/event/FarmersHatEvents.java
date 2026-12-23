@@ -17,9 +17,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.CocoaBlock;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.NetherWartBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -34,17 +37,23 @@ public class FarmersHatEvents {
         Player player = event.getPlayer();
         if (player == null) return;
         if (!(event.getLevel() instanceof ServerLevel level)) return;
-        if (!player.getItemBySlot(EquipmentSlot.HEAD).is(HHModItems.FARMERS_HAT.get())) return;
-
-        BlockState state = event.getState();
-        if ((state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state))
-                || (state.getBlock() instanceof IHarvestable h && h.isHarvestReady(state, level, event.getPos()))) {
-            dropXp(level, event.getPos());
-            damageHat(player);
-        }
+        onHarvest(level, event.getPos(), event.getState(), player);
     }
 
-    @SubscribeEvent
+    public static void onHarvest(ServerLevel level, BlockPos pos, BlockState state, Player player) {
+        if (!player.getItemBySlot(EquipmentSlot.HEAD).is(HHModItems.FARMERS_HAT.get()) || !isFullyGrown(state, level, pos)) return;
+        dropXp(level, pos);
+        damageHat(player);
+    }
+
+    private static boolean isFullyGrown(BlockState state, Level level, BlockPos pos) {
+        if (state.getBlock() instanceof IHarvestable harvestable && harvestable.isHarvestReady(state, level, pos)) return true;
+        if (state.getBlock() instanceof CropBlock crop) return crop.isMaxAge(state);
+        if (state.getBlock() instanceof NetherWartBlock) return state.getValue(NetherWartBlock.AGE) == NetherWartBlock.MAX_AGE;
+        return state.getBlock() instanceof CocoaBlock && state.getValue(CocoaBlock.AGE) == CocoaBlock.MAX_AGE;
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         if (event.getHand() != InteractionHand.MAIN_HAND) return;
         Level level = event.getLevel();
