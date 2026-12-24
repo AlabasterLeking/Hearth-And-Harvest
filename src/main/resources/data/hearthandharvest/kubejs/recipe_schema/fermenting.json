@@ -1,0 +1,97 @@
+{
+  "keys": [
+    {
+      "name": "result_fluid",
+      "role": "output",
+      "type": "fluid_stack",
+      "default_optional": true
+    },
+    {
+      "name": "input_fluid",
+      "role": "input",
+      "type": "flat_sized_fluid_ingredient",
+      "default_optional": true
+    },
+    {
+      "name": "ingredients",
+      "role": "input",
+      "type": {
+        "type": "list",
+        "component": "ingredient",
+        "spread": "sized_ingredient",
+        "min": 0
+      },
+      "default_optional": true
+    },
+    {
+      "name": "result_item",
+      "role": "output",
+      "type": "item_stack",
+      "default_optional": true
+    },
+    {
+      "name": "experience",
+      "role": "output",
+      "type": {
+        "type": "float",
+        "min": 0.0
+      },
+      "function_names": [
+        "xp",
+        "experience"
+      ],
+      "optional": 0.0
+    },
+    {
+      "name": "ferment_time",
+      "role": "input",
+      "type": "ticks",
+      "function_names": [
+        "time",
+        "fermentTime"
+      ],
+      "optional": 600
+    },
+    {
+      "name": "recipe_book_tab",
+      "type": "string",
+      "default_optional": true,
+      "excluded": true
+    }
+  ],
+  "unique": [
+    "result_fluid"
+  ],
+  "constructors": [
+    {
+      "keys": [
+        "result_fluid",
+        "input_fluid"
+      ]
+    },
+    {
+      "keys": [
+        "result_fluid",
+        "input_fluid",
+        "ingredients"
+      ]
+    },
+    {
+      "keys": [
+        "result_fluid",
+        "input_fluid",
+        "ingredients",
+        "experience"
+      ]
+    },
+    {
+      "keys": [
+        "result_fluid",
+        "input_fluid",
+        "ingredients",
+        "experience",
+        "ferment_time"
+      ]
+    }
+  ]
+}

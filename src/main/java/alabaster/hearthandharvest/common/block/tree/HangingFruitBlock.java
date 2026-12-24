@@ -45,7 +45,6 @@ public class HangingFruitBlock extends Block implements BonemealableBlock, IHarv
     public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
     public static final int MAX_AGE = 3;
     public static final BooleanProperty PLACED = BooleanProperty.create("placed");
-    private static final int GROWTH_CHANCE = 4;
     public static final VoxelShape[] APPLE_SHAPES = new VoxelShape[]{
             Block.box(7.0D, 12.0D, 7.0D, 9.0D, 16.0D, 9.0D),
             Block.box(6.0D, 9.0D, 6.0D, 10.0D, 16.0D, 10.0D),
@@ -60,13 +59,15 @@ public class HangingFruitBlock extends Block implements BonemealableBlock, IHarv
     };
     private final Supplier<Item> fruit;
     private final int maxCount;
+    private final int growthChance;
     private final Predicate<Level> ripeningSeason;
     private final VoxelShape[] shapes;
 
-    public HangingFruitBlock(Supplier<Item> fruit, int maxCount, Predicate<Level> ripeningSeason, VoxelShape[] shapes, Properties properties) {
+    public HangingFruitBlock(Supplier<Item> fruit, int maxCount, int growthChance, Predicate<Level> ripeningSeason, VoxelShape[] shapes, Properties properties) {
         super(properties.offsetType(OffsetType.XZ));
         this.fruit = fruit;
         this.maxCount = maxCount;
+        this.growthChance = growthChance;
         this.ripeningSeason = ripeningSeason;
         this.shapes = shapes;
         registerDefaultState(stateDefinition.any().setValue(AGE, 0).setValue(PLACED, false));
@@ -115,7 +116,7 @@ public class HangingFruitBlock extends Block implements BonemealableBlock, IHarv
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (canGrow(level, state) && CommonHooks.canCropGrow(level, pos, state, random.nextInt(GROWTH_CHANCE) == 0)) {
+        if (canGrow(level, state) && CommonHooks.canCropGrow(level, pos, state, random.nextInt(growthChance) == 0)) {
             level.setBlock(pos, state.setValue(AGE, state.getValue(AGE) + 1), Block.UPDATE_CLIENTS);
             CommonHooks.fireCropGrowPost(level, pos, state);
         }

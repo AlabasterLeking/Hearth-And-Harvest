@@ -187,9 +187,9 @@ public class HHModBlocks {
     public static final Supplier<Block> APPLE_LEAVES = BLOCKS.register("apple_leaves",
             () -> new FruitLeavesBlock(() -> HHModBlocks.HANGING_APPLE.get(), () -> HHModBlocks.HANGING_GOLDEN_APPLE.get(), 250, Block.Properties.ofFullCopy(Blocks.OAK_LEAVES)));
     public static final Supplier<Block> HANGING_APPLE = BLOCKS.register("hanging_apple",
-            () -> new HangingFruitBlock(() -> Items.APPLE, 1, SereneSeasonsCompat::isAutumn, HangingFruitBlock.APPLE_SHAPES, Block.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
+            () -> new HangingFruitBlock(() -> Items.APPLE, 1, 6, SereneSeasonsCompat::isAutumn, HangingFruitBlock.APPLE_SHAPES, Block.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final Supplier<Block> HANGING_GOLDEN_APPLE = BLOCKS.register("hanging_golden_apple",
-            () -> new HangingFruitBlock(() -> Items.GOLDEN_APPLE, 1, SereneSeasonsCompat::isAutumn, HangingFruitBlock.APPLE_SHAPES, Block.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
+            () -> new HangingFruitBlock(() -> Items.GOLDEN_APPLE, 1, 6, SereneSeasonsCompat::isAutumn, HangingFruitBlock.APPLE_SHAPES, Block.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final Supplier<Block> PLACED_APPLE = BLOCKS.register("placed_apple",
             () -> new PlacedFruitBlock(() -> Items.APPLE, Block.Properties.of().mapColor(MapColor.COLOR_RED).noCollission().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final Supplier<Block> PLACED_GOLDEN_APPLE = BLOCKS.register("placed_golden_apple",
@@ -207,7 +207,7 @@ public class HHModBlocks {
     public static final Supplier<Block> FRUITING_CHERRY_LEAVES = BLOCKS.register("fruiting_cherry_leaves",
             () -> new FruitLeavesBlock(() -> HHModBlocks.HANGING_CHERRIES.get(), Block.Properties.ofFullCopy(Blocks.CHERRY_LEAVES)));
     public static final Supplier<Block> HANGING_CHERRIES = BLOCKS.register("hanging_cherries",
-            () -> new HangingFruitBlock(() -> HHModItems.CHERRY.get(), 3, SereneSeasonsCompat::isSummer, HangingFruitBlock.CHERRY_SHAPES, Block.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
+            () -> new HangingFruitBlock(() -> HHModItems.CHERRY.get(), 3, 4, SereneSeasonsCompat::isSummer, HangingFruitBlock.CHERRY_SHAPES, Block.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.SWEET_BERRY_BUSH).noOcclusion().pushReaction(PushReaction.DESTROY)));
     public static final Supplier<Block> FRUITING_CHERRY_SAPLING = BLOCKS.register("fruiting_cherry_sapling",
             () -> new SaplingBlock(HHTreeGrowers.FRUITING_CHERRY, Block.Properties.ofFullCopy(Blocks.CHERRY_SAPLING)));
     public static final Supplier<Block> POTTED_FRUITING_CHERRY_SAPLING = BLOCKS.register("potted_fruiting_cherry_sapling",

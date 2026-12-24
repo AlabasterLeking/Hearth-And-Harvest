@@ -1,0 +1,43 @@
+{
+  "keys": [
+    {
+      "name": "ingredients",
+      "role": "input",
+      "type": {
+        "type": "list",
+        "component": "ingredient",
+        "spread": "sized_ingredient"
+      }
+    },
+    {
+      "name": "result_fluid",
+      "role": "output",
+      "type": "fluid_stack",
+      "default_optional": true
+    },
+    {
+      "name": "result_item",
+      "role": "output",
+      "type": "item_stack",
+      "default_optional": true
+    }
+  ],
+  "unique": [
+    "result_fluid"
+  ],
+  "constructors": [
+    {
+      "keys": [
+        "result_fluid",
+        "ingredients"
+      ]
+    },
+    {
+      "keys": [
+        "result_fluid",
+        "ingredients",
+        "result_item"
+      ]
+    }
+  ]
+}
