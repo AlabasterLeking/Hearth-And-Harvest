@@ -44,7 +44,7 @@ public class HHDataMaps {
             ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "fluid_bottle"),
             Registries.FLUID,
             BuiltInRegistries.ITEM.byNameCodec()
-    ).build();
+    ).synced(BuiltInRegistries.ITEM.byNameCodec(), false).build();
 
     public static final DataMapType<Item, VintageStyle> VINTAGE_STYLE = DataMapType.builder(
             ResourceLocation.fromNamespaceAndPath(HearthAndHarvest.MODID, "vintage_style"),

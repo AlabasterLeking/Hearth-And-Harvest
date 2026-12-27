@@ -1,5 +1,6 @@
 package alabaster.hearthandharvest.common.block.tree;
 
+import alabaster.hearthandharvest.common.event.FarmersHatEvents;
 import alabaster.hearthandharvest.common.block.IHarvestable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -135,7 +136,10 @@ public class HangingFruitBlock extends Block implements BonemealableBlock, IHarv
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!isHarvestReady(state)) return InteractionResult.PASS;
-        if (!level.isClientSide) harvestBlock(state, level, pos, player, ItemStack.EMPTY);
+        if (level instanceof ServerLevel serverLevel) {
+            FarmersHatEvents.onHarvest(serverLevel, pos, state, player);
+            harvestBlock(state, level, pos, player, ItemStack.EMPTY);
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 

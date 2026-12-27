@@ -71,7 +71,7 @@ public class StayNearSaltGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        if (saltPos == null) return false;
+        if (saltPos == null || mob.getNavigation().isDone()) return false;
 
         int stayRange = Config.SALT_ANIMAL_RADIUS.get();
         double threshold = licking ? 4.0 : (double) (stayRange * stayRange);
@@ -107,6 +107,9 @@ public class StayNearSaltGoal extends Goal {
             nextLickTime = now + Config.SALT_LICK_INTERVAL.get();
         } else if (licking) {
             nextLickTime = now + Config.SALT_LICK_INTERVAL.get() / 4;
+        } else if (saltPos != null && mob.getNavigation().isDone()) {
+            saltPos = null;
+            searchCooldown = SEARCH_INTERVAL;
         }
         licking = false;
         mob.getNavigation().stop();

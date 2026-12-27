@@ -6,8 +6,10 @@ import alabaster.hearthandharvest.common.registry.HHModEntities;
 import alabaster.hearthandharvest.common.registry.HHModSounds;
 import alabaster.hearthandharvest.common.registry.HHModTriggers;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -24,6 +26,11 @@ public class ThrownCleaver extends ThrownTool {
     @Override
     protected HHSimpleTrigger killTrigger() {
         return HHModTriggers.CLEAVER_KILL.get();
+    }
+
+    @Override
+    protected DamageSource playerDamageSource(Player player) {
+        return new DamageSource(super.playerDamageSource(player).typeHolder(), this, player);
     }
 
     @Override

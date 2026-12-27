@@ -3,6 +3,7 @@ package alabaster.hearthandharvest.common.block.trellis;
 import alabaster.hearthandharvest.Config;
 import alabaster.hearthandharvest.common.block.IHarvestable;
 import alabaster.hearthandharvest.common.block.entity.TrellisBlockEntity;
+import alabaster.hearthandharvest.common.event.FarmersHatEvents;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import alabaster.hearthandharvest.integration.SereneSeasonsCompat;
 import net.minecraft.core.BlockPos;
@@ -422,7 +423,10 @@ public class TrellisBlock extends Block implements BonemealableBlock, EntityBloc
         }
 
         if (plant != null && plant.canHarvest(getAge(level, pos, state))) {
-            if (!level.isClientSide()) harvestBlock(state, level, pos, player, ItemStack.EMPTY);
+            if (level instanceof ServerLevel serverLevel) {
+                FarmersHatEvents.onHarvest(serverLevel, pos, state, player);
+                harvestBlock(state, level, pos, player, ItemStack.EMPTY);
+            }
             return ItemInteractionResult.sidedSuccess(level.isClientSide());
         }
 

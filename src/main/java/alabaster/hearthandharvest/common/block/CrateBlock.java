@@ -262,7 +262,8 @@ public class CrateBlock extends Block implements EntityBlock {
             }
         } else {
             if (!level.isClientSide) {
-                player.addItem(current.copy());
+                ItemStack taken = current.copy();
+                if (!player.addItem(taken)) popResource(level, pos, taken);
             }
             rack.setItem(slot, ItemStack.EMPTY);
             level.sendBlockUpdated(pos, state, state, 3);

@@ -1,7 +1,9 @@
 package alabaster.hearthandharvest.common.block;
 
+import alabaster.hearthandharvest.common.event.FarmersHatEvents;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -57,6 +59,7 @@ public class CottonBlock extends CropBlock implements IHarvestable
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (isHarvestReady(state)) {
+            if (level instanceof ServerLevel serverLevel) FarmersHatEvents.onHarvest(serverLevel, pos, state, player);
             harvestBlock(state, level, pos, player, ItemStack.EMPTY);
             return InteractionResult.SUCCESS;
         } else {

@@ -39,6 +39,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 
 import javax.annotation.Nullable;
@@ -246,24 +247,35 @@ public class KegBlock extends BaseEntityBlock {
         }
     }
 
-    private void dissolveMultiblock(Level level, BlockPos brokenPos, MultiblockPart brokenPart) {
+    private boolean dissolveMultiblock(Level level, BlockPos brokenPos, MultiblockPart brokenPart) {
         BlockPos corner = brokenPart == MultiblockPart.CONTROLLER
                 ? brokenPos
                 : findController(level, brokenPos);
-        if (corner == null) return;
+        if (corner == null) return false;
 
-        for (BlockPos p : cubePositions(corner)) {
+        List<BlockPos> positions = cubePositions(corner);
+        List<KegBlockEntity> kegs = new ArrayList<>();
+        for (BlockPos p : positions) {
+            if (level.getBlockEntity(p) instanceof KegBlockEntity keg) kegs.add(keg);
+        }
+        kegs.forEach(KegBlockEntity::dissolve);
+        if (level.getBlockEntity(corner) instanceof KegBlockEntity controller) controller.spillInto(kegs);
+
+        for (BlockPos p : positions) {
             BlockState bs = level.getBlockState(p);
             if (!bs.is(this)) continue;
-
             level.setBlock(p, bs.setValue(MULTIBLOCK_PART, MultiblockPart.NONE).setValue(CELL, 0), Block.UPDATE_ALL);
-            if (level.getBlockEntity(p) instanceof KegBlockEntity keg) keg.dissolve();
         }
+        return true;
+    }
+
+    public void repair(Level level, BlockPos pos, BlockState state) {
+        if (!dissolveMultiblock(level, pos, state.getValue(MULTIBLOCK_PART))) level.setBlock(pos, state.setValue(MULTIBLOCK_PART, MultiblockPart.NONE).setValue(CELL, 0), Block.UPDATE_ALL);
     }
 
     @Nullable
     private BlockPos findController(Level level, BlockPos memberPos) {
-        if (level.getBlockEntity(memberPos) instanceof KegBlockEntity keg && keg.controller() != null)
+        if (level.getBlockEntity(memberPos) instanceof KegBlockEntity keg && keg.isMember() && keg.controller() != null)
             return keg.controller().getBlockPos();
         for (int dx = 0; dx >= -1; dx--) {
             for (int dy = 0; dy >= -1; dy--) {
@@ -394,6 +406,9 @@ public class KegBlock extends BaseEntityBlock {
             MultiblockPart part = state.getValue(MULTIBLOCK_PART);
             if (!level.isClientSide && part != MultiblockPart.NONE) {
                 dissolveMultiblock(level, pos, part);
+            }
+            if (level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof KegBlockEntity keg) {
+                keg.popExperience(serverLevel, Vec3.atCenterOf(pos));
             }
             super.onRemove(state, level, pos, newState, moving);
         }

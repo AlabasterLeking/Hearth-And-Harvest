@@ -149,6 +149,8 @@ public class HearthAndHarvest {
             pot.addPlant(BuiltInRegistries.BLOCK.getKey(HHModBlocks.PINK_MUM.get()), HHModBlocks.POTTED_PINK_MUM);
             pot.addPlant(BuiltInRegistries.BLOCK.getKey(HHModBlocks.WHITE_MUM.get()), HHModBlocks.POTTED_WHITE_MUM);
             pot.addPlant(BuiltInRegistries.BLOCK.getKey(HHModBlocks.CINNAMON_SAPLING.get()), HHModBlocks.POTTED_CINNAMON_SAPLING);
+            pot.addPlant(BuiltInRegistries.BLOCK.getKey(HHModBlocks.APPLE_SAPLING.get()), HHModBlocks.POTTED_APPLE_SAPLING);
+            pot.addPlant(BuiltInRegistries.BLOCK.getKey(HHModBlocks.FRUITING_CHERRY_SAPLING.get()), HHModBlocks.POTTED_FRUITING_CHERRY_SAPLING);
         });
     }
 

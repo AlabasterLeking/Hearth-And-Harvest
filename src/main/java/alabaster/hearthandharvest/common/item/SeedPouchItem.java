@@ -154,12 +154,14 @@ public class SeedPouchItem extends Item {
 
         if (slotItem.isEmpty()) {
             if (contents == null || contents.count() == 0) return false;
-            int toExtract = Math.min(contents.count(), new ItemStack(contents.seedType()).getMaxStackSize());
-            slot.set(new ItemStack(contents.seedType(), toExtract));
+            ItemStack extracted = new ItemStack(contents.seedType());
+            if (!slot.mayPlace(extracted)) return false;
+            int toExtract = Math.min(contents.count(), slot.getMaxStackSize(extracted));
+            slot.set(extracted.copyWithCount(toExtract));
             updatePouch(pouch, contents.seedType(), contents.count() - toExtract);
             playRemoveSound(player);
             return true;
-        } else if (canAdd(pouch, slotItem)) {
+        } else if (slot.allowModification(player) && canAdd(pouch, slotItem)) {
             int current = contents != null ? contents.count() : 0;
             int available = SeedPouchContents.MAX_COUNT - current;
             if (available <= 0) return false;

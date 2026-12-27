@@ -4,6 +4,7 @@ import alabaster.hearthandharvest.common.advancement.HHSimpleTrigger;
 import alabaster.hearthandharvest.common.registry.HHModTriggers;
 import alabaster.hearthandharvest.HearthAndHarvest;
 import alabaster.hearthandharvest.common.block.IHarvestable;
+import alabaster.hearthandharvest.common.block.tree.HangingFruitBlock;
 import alabaster.hearthandharvest.common.registry.HHModEnchantments;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import alabaster.hearthandharvest.common.tag.HHModTags;
@@ -47,26 +48,29 @@ public class FarmersHatEvents {
     }
 
     private static boolean isFullyGrown(BlockState state, Level level, BlockPos pos) {
+        if (isPlacedFruit(state)) return false;
         if (state.getBlock() instanceof IHarvestable harvestable && harvestable.isHarvestReady(state, level, pos)) return true;
         if (state.getBlock() instanceof CropBlock crop) return crop.isMaxAge(state);
         if (state.getBlock() instanceof NetherWartBlock) return state.getValue(NetherWartBlock.AGE) == NetherWartBlock.MAX_AGE;
         return state.getBlock() instanceof CocoaBlock && state.getValue(CocoaBlock.AGE) == CocoaBlock.MAX_AGE;
     }
 
+    public static boolean isPlacedFruit(BlockState state) {
+        return state.getBlock() instanceof HangingFruitBlock && state.getValue(HangingFruitBlock.PLACED);
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-        if (event.getHand() != InteractionHand.MAIN_HAND) return;
+        if (event.getHand() != InteractionHand.MAIN_HAND || event.getUseBlock().isFalse()) return;
         Level level = event.getLevel();
         if (level.isClientSide()) return;
         Player player = event.getEntity();
         if (!player.getItemBySlot(EquipmentSlot.HEAD).is(HHModItems.FARMERS_HAT.get())) return;
+        if (player.isSecondaryUseActive() && !(player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty())) return;
 
         BlockState state = level.getBlockState(event.getPos());
-        boolean harvestable = (state.getBlock() instanceof IHarvestable h && h.isHarvestReady(state, level, event.getPos()))
-                || (state.is(HHModTags.RIGHT_CLICK_HARVESTABLE)
-                && state.getBlock() instanceof CropBlock crop
-                && crop.isMaxAge(state));
-        if (!harvestable) return;
+        if (state.getBlock() instanceof IHarvestable || !state.is(HHModTags.RIGHT_CLICK_HARVESTABLE)) return;
+        if (!(state.getBlock() instanceof CropBlock crop) || !crop.isMaxAge(state)) return;
 
         var tool = player.getItemInHand(event.getHand());
         if (tool.getItem() instanceof HoeItem) {

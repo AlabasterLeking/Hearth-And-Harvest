@@ -181,7 +181,7 @@ public class FertilizerBagItem extends Item {
 
     @Override
     public boolean overrideStackedOnOther(ItemStack bag, Slot slot, ClickAction action, Player player) {
-        if (action != ClickAction.SECONDARY) return false;
+        if (action != ClickAction.SECONDARY || !slot.allowModification(player)) return false;
         ItemStack fertilizer = slot.getItem();
         int used = fertilizerToAdd(bag, fertilizer);
         if (used <= 0) return false;

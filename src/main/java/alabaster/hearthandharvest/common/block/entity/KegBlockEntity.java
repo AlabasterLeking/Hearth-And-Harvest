@@ -1,5 +1,6 @@
 package alabaster.hearthandharvest.common.block.entity;
 
+import alabaster.hearthandharvest.common.block.KegBlock;
 import alabaster.hearthandharvest.common.block.MultiblockPart;
 import net.minecraft.world.Containers;
 import alabaster.hearthandharvest.common.block.entity.container.KegMenu;
@@ -14,6 +15,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -23,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.FluidActionResult;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
@@ -68,6 +71,7 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider {
     private int fermentTimeTotal;
     private int mode = MODE_DRAIN;
     private boolean fermenting;
+    private float storedExperience;
 
     public KegBlockEntity(BlockPos pos, BlockState state) {
         super(HHModBlockEntities.KEG.get(), pos, state);
@@ -128,6 +132,11 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider {
             inventoryChanged();
         }
 
+        @Override
+        public int fill(FluidStack resource, FluidAction action) {
+            return getFluidAmount() >= capacity ? 0 : super.fill(resource, action);
+        }
+
         void setEffectiveCapacity(int value) {
             this.capacity = value;
         }
@@ -161,6 +170,7 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider {
             member.moveContentsInto(this);
         }
 
+        invalidateCapabilities();
         inventoryChanged();
     }
 
@@ -169,6 +179,7 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider {
         this.controllerPos = controllerPos;
         this.fermentTime = 0;
         this.fermenting = false;
+        invalidateCapabilities();
         inventoryChanged();
     }
 
@@ -178,16 +189,34 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider {
         this.fermentTime = 0;
         this.fermenting = false;
 
-        trimTank(inputTank);
-        trimTank(outputTank);
+        inputTank.setEffectiveCapacity(TANK_CAPACITY);
+        outputTank.setEffectiveCapacity(TANK_CAPACITY);
+        invalidateCapabilities();
         inventoryChanged();
     }
 
-    private void trimTank(ResizableFluidTank tank) {
-        tank.setEffectiveCapacity(TANK_CAPACITY);
-        if (tank.getFluidAmount() > TANK_CAPACITY) {
-            tank.setFluid(tank.getFluid().copyWithAmount(TANK_CAPACITY));
+    public void spillInto(List<KegBlockEntity> kegs) {
+        for (KegBlockEntity keg : kegs) {
+            if (keg == this) continue;
+            spillTank(inputTank, keg.inputTank);
+            spillTank(outputTank, keg.outputTank);
         }
+        inventoryChanged();
+    }
+
+    private static void spillTank(ResizableFluidTank from, ResizableFluidTank to) {
+        int overflow = from.getFluidAmount() - TANK_CAPACITY;
+        if (overflow <= 0) return;
+        int moved = to.fill(from.getFluid().copyWithAmount(overflow), IFluidHandler.FluidAction.EXECUTE);
+        if (moved > 0) from.setFluid(from.getFluid().copyWithAmount(from.getFluidAmount() - moved));
+    }
+
+    public void popExperience(ServerLevel level, Vec3 pos) {
+        int amount = Mth.floor(storedExperience);
+        if (level.random.nextFloat() < Mth.frac(storedExperience)) amount++;
+        storedExperience = 0.0F;
+        if (amount > 0) ExperienceOrb.award(level, pos, amount);
+        setChanged();
     }
 
     private void moveContentsInto(KegBlockEntity target) {
@@ -202,6 +231,8 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider {
 
         moveFluidInto(inputTank, target.inputTank);
         moveFluidInto(outputTank, target.outputTank);
+        target.storedExperience += storedExperience;
+        storedExperience = 0.0F;
         inventoryChanged();
     }
 
@@ -274,11 +305,19 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider {
     }
 
     public static void fermentingTick(Level level, BlockPos pos, BlockState state, KegBlockEntity keg) {
-        if (level.isClientSide || keg.isMember()) return;
+        if (level.isClientSide) return;
+        boolean formed = state.getValue(KegBlock.MULTIBLOCK_PART) != MultiblockPart.NONE;
+        if (formed != (keg.role != MultiblockPart.NONE)) {
+            if (formed) ((KegBlock) state.getBlock()).repair(level, pos, state);
+            else keg.dissolve();
+            return;
+        }
+        if (keg.isMember()) return;
 
         keg.handleContainerSlot();
 
         boolean wasFermenting = keg.fermenting;
+        int previousTime = keg.fermentTime;
         RecipeHolder<KegRecipe> match = keg.findRecipe();
 
         if (match != null && keg.canOutput(match.value())) {
@@ -295,7 +334,7 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider {
 
         if (wasFermenting != keg.fermenting) {
             keg.inventoryChanged();
-        } else {
+        } else if (keg.fermentTime != previousTime) {
             keg.setChanged();
         }
     }
@@ -423,6 +462,7 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider {
         }
 
         storeResult(recipe.getResultItem().copy());
+        storedExperience += recipe.getExperience();
         inventoryChanged();
     }
 
@@ -444,6 +484,7 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider {
         fermentTimeTotal = tag.getInt("FermentTimeTotal");
         mode = Mth.clamp(tag.getInt("Mode"), 0, MODE_NAMES.length - 1);
         fermenting = tag.getBoolean("Fermenting");
+        storedExperience = tag.getFloat("Experience");
         role = MultiblockPart.byName(tag.getString("MultiblockRole"));
         controllerPos = tag.contains("ControllerPos") ? BlockPos.of(tag.getLong("ControllerPos")) : null;
 
@@ -458,6 +499,15 @@ public class KegBlockEntity extends SyncedBlockEntity implements MenuProvider {
         writeShared(tag, registries);
         tag.putInt("FermentTime", fermentTime);
         tag.putInt("FermentTimeTotal", fermentTimeTotal);
+        tag.putFloat("Experience", storedExperience);
+    }
+
+    @Override
+    public void removeComponentsFromTag(CompoundTag tag) {
+        super.removeComponentsFromTag(tag);
+        tag.remove("MultiblockRole");
+        tag.remove("ControllerPos");
+        tag.remove("Experience");
     }
 
     private CompoundTag writeShared(CompoundTag tag, HolderLookup.Provider registries) {

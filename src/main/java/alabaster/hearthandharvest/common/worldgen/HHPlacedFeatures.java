@@ -44,7 +44,7 @@ public class HHPlacedFeatures {
         context.register(CINNAMON_TREE, new PlacedFeature(
                 configuredFeatures.getOrThrow(HHConfiguredFeatures.CINNAMON_TREE),
                 List.of(
-                        PlacementUtils.countExtra(1, 0.5F, 1),
+                        RarityFilter.onAverageOnceEvery(40),
                         InSquarePlacement.spread(),
                         SurfaceWaterDepthFilter.forMaxDepth(0),
                         PlacementUtils.HEIGHTMAP_OCEAN_FLOOR,

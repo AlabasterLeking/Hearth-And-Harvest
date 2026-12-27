@@ -78,8 +78,9 @@ public class VintageMarkModel extends BakedModelWrapper<BakedModel> {
         @Nullable
         @Override
         public BakedModel resolve(BakedModel model, ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity, int seed) {
-            BakedModel resolved = original.getOverrides().resolve(original, stack, level, entity, seed);
-            if (resolved == null) resolved = original;
+            BakedModel target = model instanceof VintageMarkModel ? original : model;
+            BakedModel resolved = original.getOverrides().resolve(target, stack, level, entity, seed);
+            if (resolved == null) resolved = target;
 
             ResourceLocation mark = VintageHelper.markTexture(stack);
             if (mark == null) return resolved;

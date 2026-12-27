@@ -31,13 +31,6 @@ public abstract class WaterBottleMixin {
         }
 
         PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
-        if (contents != null) {
-            if (contents.is(Potions.WATER)) {
-                return 16;
-            }
-            return 1;
-        }
-
-        return 1;
+        return contents != null && contents.is(Potions.WATER) ? Math.max(original, 16) : original;
     }
 }

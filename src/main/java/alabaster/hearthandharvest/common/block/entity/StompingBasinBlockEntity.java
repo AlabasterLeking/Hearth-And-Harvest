@@ -334,12 +334,14 @@ public class StompingBasinBlockEntity extends HHSyncedBlockEntity  {
             member.markUpdated();
         }
 
+        invalidateCapabilities();
         markUpdated();
     }
 
     public void formAsMember(BlockPos controllerPos) {
         this.role = MultiblockPart.MEMBER;
         this.controllerPos = controllerPos;
+        invalidateCapabilities();
         markUpdated();
     }
 
@@ -383,12 +385,14 @@ public class StompingBasinBlockEntity extends HHSyncedBlockEntity  {
 
         }
 
+        invalidateCapabilities();
         markUpdated();
     }
 
     public void dissolveAsMember() {
         this.role = MultiblockPart.NONE;
         this.controllerPos = null;
+        invalidateCapabilities();
         markUpdated();
     }
 

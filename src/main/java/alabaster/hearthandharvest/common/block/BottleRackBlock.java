@@ -108,7 +108,8 @@ public class BottleRackBlock extends Block implements EntityBlock {
             }
         } else {
             if (!level.isClientSide) {
-                player.addItem(current.copy());
+                ItemStack taken = current.copy();
+                if (!player.addItem(taken)) popResource(level, pos, taken);
             }
             rack.setItem(slot, ItemStack.EMPTY);
             level.sendBlockUpdated(pos, state, state, 3);
@@ -146,13 +147,9 @@ public class BottleRackBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, BlockEntity blockEntity, ItemStack tool) {
-        if (blockEntity instanceof BottleRackBlockEntity rack) {
-            for (int i = 0; i < rack.getContainerSize(); i++) {
-                Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), rack.getItem(i));
-            }
-        }
-        super.playerDestroy(level, player, pos, state, blockEntity, tool);
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        Containers.dropContentsOnDestroy(state, newState, level, pos);
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Nullable

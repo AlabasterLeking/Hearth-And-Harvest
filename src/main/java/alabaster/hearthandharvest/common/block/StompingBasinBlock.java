@@ -279,10 +279,8 @@ public class StompingBasinBlock extends BaseEntityBlock {
             if (!level.isClientSide && part != MultiblockPart.NONE) {
                 dissolveMultiblock(level, pos, part);
             }
-            if (part != MultiblockPart.MEMBER) {
-                if (level.getBlockEntity(pos) instanceof StompingBasinBlockEntity basin) {
-                    basin.dropContents();
-                }
+            if (level.getBlockEntity(pos) instanceof StompingBasinBlockEntity basin) {
+                basin.dropContents();
             }
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
@@ -294,7 +292,7 @@ public class StompingBasinBlock extends BaseEntityBlock {
             controllerPos = brokenPos;
         } else {
             StompingBasinBlockEntity memberBE = getBE(level, brokenPos);
-            controllerPos = memberBE != null ? memberBE.getControllerPos() : findControllerByState(level, brokenPos);
+            controllerPos = memberBE != null && memberBE.getControllerPos() != null ? memberBE.getControllerPos() : findControllerByState(level, brokenPos);
             if (controllerPos == null) return;
         }
 
@@ -312,14 +310,13 @@ public class StompingBasinBlock extends BaseEntityBlock {
 
         StompingBasinBlockEntity controllerBE = getBE(level, controllerPos);
         if (controllerBE != null) controllerBE.dissolve(survivors);
+        survivors.forEach(StompingBasinBlockEntity::dissolveAsMember);
 
         for (BlockPos p : quadrants) {
             if (p.equals(brokenPos)) continue;
             BlockState bs = level.getBlockState(p);
             if (bs.is(this) && bs.getValue(MULTIBLOCK_PART) != MultiblockPart.NONE) {
                 level.setBlock(p, bs.setValue(MULTIBLOCK_PART, MultiblockPart.NONE), 3);
-                StompingBasinBlockEntity be = getBE(level, p);
-                if (be != null) be.dissolveAsMember();
             }
         }
     }

@@ -6,6 +6,7 @@ import alabaster.hearthandharvest.common.registry.HHModTriggers;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.AbstractCauldronBlock;
 import net.minecraft.world.level.block.Block;
@@ -134,7 +136,15 @@ public class SapCauldronBlock extends AbstractCauldronBlock {
             if (newLevel > 1) {
                 level.scheduleTick(pos, this, 480); // Schedule the next tick after 1200 ticks (1 minute)
             }
+        } else if (currentLevel > 1) {
+            level.scheduleTick(pos, this, 480);
         }
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (direction == Direction.DOWN && state.getValue(SAP_LEVEL) > 1) level.scheduleTick(pos, this, 480);
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
     @Override

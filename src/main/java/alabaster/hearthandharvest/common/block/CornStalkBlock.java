@@ -1,6 +1,7 @@
 package alabaster.hearthandharvest.common.block;
 
 import alabaster.hearthandharvest.Config;
+import alabaster.hearthandharvest.common.event.FarmersHatEvents;
 import alabaster.hearthandharvest.common.registry.HHModItems;
 import alabaster.hearthandharvest.common.tag.HHCommonTags;
 import alabaster.hearthandharvest.common.tag.HHModTags;
@@ -162,13 +163,6 @@ public class CornStalkBlock extends Block implements BonemealableBlock, IHarvest
     public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor world, BlockPos pos, BlockPos neighborPos) {
         if (direction == Direction.DOWN || direction == Direction.UP) {
             if (!this.canSurvive(state, world, pos)) {
-                if (world instanceof Level level && !level.isClientSide()) {
-                    switch (state.getValue(SECTION)) {
-                        case MIDDLE, TOP -> dropFromTable(level, pos, state, this.getLootTable(), ItemStack.EMPTY, null);
-                        default -> {
-                        }
-                    }
-                }
                 return Blocks.AIR.defaultBlockState();
             }
         }
@@ -426,6 +420,7 @@ public class CornStalkBlock extends Block implements BonemealableBlock, IHarvest
 
         if (level.isClientSide) return ItemInteractionResult.sidedSuccess(true);
 
+        if (level instanceof ServerLevel serverLevel) FarmersHatEvents.onHarvest(serverLevel, pos, state, player);
         harvestBlock(state, level, pos, player, ItemStack.EMPTY);
         return ItemInteractionResult.sidedSuccess(false);
     }

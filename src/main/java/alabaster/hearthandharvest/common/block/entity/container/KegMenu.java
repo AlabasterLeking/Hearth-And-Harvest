@@ -25,6 +25,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
@@ -200,6 +201,7 @@ public class KegMenu extends RecipeBookMenu<RecipeWrapper, KegRecipe> {
             } else {
                 slot.setChanged();
             }
+            slot.onTake(player, stack);
         }
         return result;
     }
@@ -269,8 +271,17 @@ public class KegMenu extends RecipeBookMenu<RecipeWrapper, KegRecipe> {
     }
 
     private static class KegResultSlot extends SlotItemHandler {
+        private final KegBlockEntity blockEntity;
+
         KegResultSlot(KegBlockEntity blockEntity, int slot, int x, int y) {
             super(blockEntity.getInventory(), slot, x, y);
+            this.blockEntity = blockEntity;
+        }
+
+        @Override
+        public void onTake(Player player, ItemStack stack) {
+            super.onTake(player, stack);
+            if (player.level() instanceof ServerLevel level) blockEntity.popExperience(level, player.position());
         }
 
         @Override

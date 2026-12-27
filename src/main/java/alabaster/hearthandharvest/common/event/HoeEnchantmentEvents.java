@@ -150,7 +150,7 @@ public class HoeEnchantmentEvents {
             level.setBlock(pos, state.getBlock().defaultBlockState(), Block.UPDATE_ALL);
         }
         level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player));
-        if (player.getItemBySlot(EquipmentSlot.HEAD).is(HHModItems.FARMERS_HAT.get()))
+        if (!FarmersHatEvents.isPlacedFruit(state) && player.getItemBySlot(EquipmentSlot.HEAD).is(HHModItems.FARMERS_HAT.get()))
             FarmersHatEvents.dropXp((ServerLevel) level, pos);
     }
 

@@ -41,6 +41,10 @@ public abstract class ThrownTool extends ThrownItemProjectile {
         return this.dealtDamage;
     }
 
+    protected DamageSource playerDamageSource(Player player) {
+        return this.damageSources().playerAttack(player);
+    }
+
     protected void onHurtEntity(Entity entity) {
     }
 
@@ -95,7 +99,7 @@ public abstract class ThrownTool extends ThrownItemProjectile {
         Entity entity = result.getEntity();
         Entity owner = this.getOwner();
         DamageSource source;
-        if (owner instanceof Player player) source = this.damageSources().playerAttack(player);
+        if (owner instanceof Player player) source = playerDamageSource(player);
         else if (owner instanceof LivingEntity living) source = this.damageSources().mobAttack(living);
         else source = this.damageSources().thrown(this, owner != null ? owner : this);
         float damage = (float)(this.getDeltaMovement().length() * this.getBaseDamage());

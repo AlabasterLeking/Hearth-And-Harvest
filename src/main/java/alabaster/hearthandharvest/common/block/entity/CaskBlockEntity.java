@@ -324,7 +324,6 @@ public class CaskBlockEntity extends SyncedBlockEntity implements MenuProvider, 
     public void awardUsedRecipes(Player player, List<ItemStack> items) {
         List<RecipeHolder<?>> usedRecipes = getUsedRecipesAndPopExperience(player.level(), player.position());
         player.awardRecipes(usedRecipes);
-        usedRecipeTracker.clear();
     }
 
     public List<RecipeHolder<?>> getUsedRecipesAndPopExperience(Level level, Vec3 pos) {
@@ -336,6 +335,7 @@ public class CaskBlockEntity extends SyncedBlockEntity implements MenuProvider, 
                 splitAndSpawnExperience(serverLevel, pos, entry.getIntValue(), ((CaskRecipe) recipe.value()).getExperience());
             });
         }
+        usedRecipeTracker.clear();
 
         return list;
     }
@@ -446,6 +446,7 @@ public class CaskBlockEntity extends SyncedBlockEntity implements MenuProvider, 
     public void removeComponentsFromTag(CompoundTag tag) {
         tag.remove("CustomName");
         tag.remove("meal");
+        tag.remove("RecipesUsed");
     }
 
     private ItemStackHandler createHandler() {
