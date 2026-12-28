@@ -346,8 +346,8 @@ public class HHFoodValues {
             .nutrition(2).saturationModifier(0.2f).fast().build();
     public static final FoodProperties TRAIL_MIX = new FoodProperties.Builder()
             .nutrition(5).saturationModifier(0.5f)
-            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, MEDIUM_DURATION, 0), 1.0F)
-            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, SHORT_DURATION, 0), 1.0F)
+            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, SHORT_DURATION, 0), 1.0F)
+            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F)
             .fast().build();
     public static final FoodProperties ROASTED_PEANUTS = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.5f).build();

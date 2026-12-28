@@ -10,8 +10,7 @@ import net.neoforged.neoforge.client.event.ModelEvent;
 @EventBusSubscriber(modid = HearthAndHarvest.MODID, value = Dist.CLIENT)
 public class VintageMarkEvents {
     @SubscribeEvent
-    public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
+    public static void onBakingCompleted(ModelEvent.BakingCompleted event) {
         VintageMarkModel.clearCaches();
-        event.getModels().replaceAll((location, model) -> "inventory".equals(location.variant()) ? new VintageMarkModel(model) : model);
     }
 }

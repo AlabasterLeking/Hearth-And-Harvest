@@ -17,7 +17,8 @@
   ],
   "client": [
     "HideBreakProgressMixin",
-    "PlayerModelChickenArmsMixin"
+    "PlayerModelChickenArmsMixin",
+    "VintageMarkMixin"
   ],
   "injectors": {
     "defaultRequire": 1
