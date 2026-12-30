@@ -5,8 +5,6 @@
   <img src="http://cf.way2muchnoise.eu/full_1212197_downloads.svg" alt="Curseforge Downloads">
 </a>
 
-
-<p dir="auto"><img style="display: block; margin-left: auto; margin-right: auto;" src="https://raw.githubusercontent.com/AlabasterLeking/Hearth-and-Harvest/NeoForge-1.21.1/HearthAndHarvestBanner.png" alt="Hearth and Harvest" width="544" height="128" /></p>
 <p style="text-align: left;"><span style="font-size: 14px;"><strong>Hearth and Harvest</strong> is a mod that expands upon the cooking system from <strong>Farmer's Delight.</strong></span></p>
 <p><span style="font-size: 14px;">It introduces more food into the game, as well as storage blocks, decorations, and functional blocks.</span><span style="font-size: 14px;"><br /></span></p>
 <p><span style="font-size: 14px;">🎮 <strong>Discord:</strong></span></p>
